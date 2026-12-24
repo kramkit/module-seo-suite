@@ -1,0 +1,235 @@
+.kkseo-workspace {
+    --kk-ink: #173638;
+    --kk-sea: #00675c;
+    --kk-muted: #52696c;
+    --kk-edge: #d6e2e0;
+    --kk-foam: #e8f6f1;
+    --kk-paper: #f6f9f9;
+}
+.kkseo-workspace .page-title {color: var(--kk-ink); letter-spacing: -.035em; font-weight: 600}
+.kkseo-workspace .kk-away, .kkseo-workspace [hidden].kk-search, .kkseo-workspace [hidden].kk-listing,
+.kkseo-workspace .kk-pills [hidden], .kkseo-workspace .kk-look[hidden] {display: none !important}
+.kk-switch, .kk-pills, .kk-toolbar {display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin: 0 0 1.8rem}
+.kk-switch {gap: 0 1.8rem; border-bottom: 1px solid var(--kk-edge); margin-bottom: 2.4rem}
+.kk-switch > a {color: var(--kk-muted); font-weight: 600; padding: 1.4rem 0; border-bottom: 3px solid transparent}
+.kk-switch > a:is(:hover,[aria-current]) {color: var(--kk-sea); text-decoration: none; border-color: currentColor}
+.kk-stamp {display: inline-flex; padding: .7rem; width: 3.2rem; height: 3.2rem; background: #17413f; align-items: end; justify-content: center; gap: 2px; border-radius: 9px}
+.kk-stamp i {background: #8fedbe; height: 55%; width: 4px; border-radius: 2px; transform: skew(-12deg)}
+.kk-stamp i:nth-child(2) {height: 100%}
+.kk-stamp i:last-child {height: 77%}
+.kkseo-workspace .page-content :is(.kk-panel,.kk-fields,.kk-toolbar,.kk-fold) :is(.action-primary,.action-secondary,button),
+.kkseo-workspace .page-content .kk-look {border-radius: 6px; text-underline-offset: 3px}
+.kkseo-workspace .page-content :is(.kk-panel,.kk-fields,.kk-toolbar,.kk-fold,.admin__data-grid-wrap) .action-primary {
+    color: #fff; background: var(--kk-sea); border-color: var(--kk-sea); text-decoration: none; box-shadow: none;
+}
+.kkseo-workspace .page-content .action-primary:not(:disabled):hover {background: var(--kk-ink); color: #fff}
+.kkseo-workspace .page-content :is(a,button,summary):focus-visible,
+.kkseo-workspace .section-config tr[tabindex]:focus {outline: 3px solid #218c85; outline-offset: 2px}
+.kk-pills {gap: .5rem}
+.kkseo-workspace .kk-pills :is(button,a) {font-weight: 600; background: #fff; border: 1px solid var(--kk-edge); color: var(--kk-ink); padding: .85rem 1.2rem; text-decoration: none; border-radius: 6px}
+.kkseo-workspace .kk-pills :is([aria-pressed=true],[aria-current],:hover), .kkseo-workspace .kk-toolbar [aria-pressed=true] {
+    background: var(--kk-foam); color: var(--kk-sea); border-color: var(--kk-sea);
+}
+.kk-toolbar {gap: 1.2rem}
+.kk-toolbar > label {font-weight: 600}
+.kk-toolbar .admin__control-text {width: auto; max-width: 100%}
+.kk-dashboard {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,34rem),1fr)); gap: 1.8rem; margin-bottom: 2rem}
+.kk-panel, .kk-listing, .kk-fold, .kkseo-workspace .kk-fields {
+    min-width: 0; border: 1px solid var(--kk-edge); background: white; border-radius: 12px; padding: 2rem; color: var(--kk-ink);
+}
+.kk-hero {grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    background: #113d3c; color: #fff; gap: 2rem; border-radius: 14px; padding: clamp(2rem,3vw,4rem)}
+.kkseo-workspace .kk-hero h2 {color: #fff; font-weight: 600; letter-spacing: -.03em; font-size: 2.8rem; margin: 1.2rem 0 .6rem}
+.kk-hero p {max-width: 55ch; color: #d2e8e3; margin: 0}
+.kk-state {background: #d1f5df; border-radius: 5px; padding: .5rem .9rem; font-size: 1.25rem; font-weight: 600; color: var(--kk-ink)}
+.kk-total {font-variant-numeric: tabular-nums; color: #d2e8e3}
+.kk-total strong {display: block; font-size: 4.8rem; line-height: 1.2; color: white; font-weight: 500; letter-spacing: -.04em}
+.kk-total small {font-size: 2.4rem; color: #93e8c1}
+.kk-panel h2 {font-size: 1.85rem; font-weight: 600; margin: 0 0 1.6rem; color: var(--kk-ink)}
+.kk-issue-list {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem}
+.kk-issue-list a, .kk-distribution {color: var(--kk-sea); padding: 1.4rem; border-radius: .7rem; font-weight: 600}
+.kk-issue-list a {background: var(--kk-paper); display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap}
+.kk-issue-list + p {font-size: 1.3rem; margin: 1rem 0 0; color: var(--kk-muted)}
+.kk-distribution {display: grid; grid-template-columns: minmax(0,1fr) 35% auto; align-items: center; gap: 1.6rem; padding-inline: .6rem}
+.kk-issue-list a:hover, .kk-distribution:hover {background: var(--kk-foam); color: var(--kk-ink)}
+.kk-distribution meter {width: 100%; height: 1.4rem}
+.kk-distribution meter::-webkit-meter-bar {background: #e3ecea; border: 0}
+.kk-distribution meter::-webkit-meter-optimum-value {background: #198376}
+.kk-distribution meter::-moz-meter-bar {background: #198376}
+.kk-distribution span {text-align: right; font-variant-numeric: tabular-nums}
+.kkseo-workspace .kk-fields {margin-bottom: 1.6rem; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); align-items: end; gap: 1.5rem}
+.kkseo-workspace .kk-fields::after, .kkseo-workspace .kk-fields::before {display: none}
+.kkseo-workspace .kk-fields > .admin__field {margin: 0; padding: 0; min-width: 0}
+.kkseo-workspace .kk-fields :is(.admin__field-label,.admin__field-control) {margin: 0; width: 100%; padding: 0; float: none; text-align: left}
+.kkseo-workspace .kk-fields :is(.admin__field-label,label[for]) {display: block; font-weight: 600; margin-bottom: .65rem; line-height: 1.4}
+.kkseo-workspace .kk-fields :is(.admin__control-select,.admin__control-text) {width: 100%; margin: 0; min-width: 0; border-radius: 5px}
+.kkseo-workspace .kk-fields > :is(p,legend), .kkseo-workspace .kk-fields .admin__field:last-child {grid-column: 1 / -1}
+.kkseo-workspace .kk-fields .admin__field:last-child .admin__field-control, .kkseo-workspace .kk-fields > .admin__field:last-child {display: flex; flex-wrap: wrap; align-items: center; gap: 1rem}
+.kkseo-workspace .kk-planner {grid-template-columns: repeat(auto-fit,minmax(min(100%,26rem),1fr))}
+.kk-fold {margin-bottom: 1.6rem; padding: 1.5rem 2rem}
+.kk-fold > summary {cursor: pointer; color: var(--kk-sea); font-weight: 600}
+.kk-fold[open] > summary {margin-bottom: 1.5rem}
+.kk-fold > .admin__fieldset, .kk-fold .kk-fields {padding: 0; border: 0; margin: 0}
+.kkseo-workspace .admin__data-grid-wrap {overflow-x: auto; margin: 1.5rem 0}
+.kkseo-workspace .data-grid .data-grid-th {background: #244749; border-color: #3d5c5d; padding: 1.4rem 1.2rem; font-weight: 600}
+.kkseo-workspace .data-grid tbody :is(td,th) {padding: 1.4rem 1.2rem; text-align: left; line-height: 1.5; overflow-wrap: anywhere; vertical-align: top; min-width: 8rem; border-color: var(--kk-edge)}
+.kkseo-workspace .data-grid [data-meta] {min-width: 17rem}
+.kkseo-workspace .data-grid [data-meta=meta_description] {min-width: 24rem}
+.kkseo-workspace .data-grid textarea {min-height: 7rem; resize: vertical}
+.kkseo-workspace .data-grid tbody .kk-selected > * {background: var(--kk-foam)}
+.kkseo-workspace .kk-changed > td:first-child {box-shadow: inset 4px 0 #c7771d}
+.kkseo-workspace .kk-look {display: block; border: 0; padding: .5rem 0; margin-top: .6rem; color: var(--kk-sea); background: transparent; text-align: left; font-size: 1.25rem; text-decoration: underline}
+.kk-listing {background: var(--kk-paper); margin: 1.5rem 0}
+.kk-listing-body {display: flex; gap: 2rem; align-items: start; flex-wrap: wrap}
+.kk-listing .kk-toolbar span {flex: 1 1 18rem; color: var(--kk-muted); font-size: 1.3rem}
+.kk-snippet {width: min(100%,620px); border: 1px solid var(--kk-edge); padding: 1.8rem; background: white; border-radius: .8rem; font: 14px/1.55 Arial,sans-serif; overflow-wrap: anywhere}
+.kk-mobile .kk-snippet {width: min(100%,360px)}
+.kk-snippet small {font-size: 13px}
+.kk-snippet h3,.kk-snippet p {display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden}
+.kk-snippet h3 {margin: .4rem 0; color: #174495; font-size: 20px; font-weight: normal; -webkit-line-clamp: 2}
+.kk-snippet p {margin: 0; color: #474e58; -webkit-line-clamp: 3}
+.kk-lengths {display: flex; gap: 2rem; flex-wrap: wrap}
+.kk-lengths strong {color: var(--kk-sea); margin-left: .5rem}
+.kk-lengths span {display: block; color: var(--kk-muted); font-size: 1.2rem}
+.kk-lengths .kk-outside strong {color: #a04709}
+.kk-search {margin-bottom: 2rem}
+.kk-search > label {display: block; margin-bottom: .6rem; font-weight: 600}
+.kk-search .kk-toolbar {margin: 0}
+.kk-search .kk-toolbar input {flex: 1; min-width: 10rem}
+#kk-matches {max-height: 260px; overflow-y: auto}
+#kk-matches > button {display: block; width: 100%; padding: 1rem; text-align: left; background: white; border: 0; color: var(--kk-sea); font-weight: 400}
+#kk-matches > button:is(:hover,:focus) {background: var(--kk-foam)}
+.kkseo-workspace .section-config {border-color: var(--kk-edge)}
+.kkseo-workspace .section-config .entry-edit-head a {color: var(--kk-ink)}
+.kkseo-workspace .section-config tr[tabindex]:focus {background: var(--kk-foam)}
+.kkseo-workspace .kk-doc {width: 100%; font: 1.4rem/1.6 monospace; padding: 1.5rem; resize: vertical}
+.kk-diff {padding: 1rem 1.5rem; font-family: monospace; overflow-wrap: anywhere; white-space: pre-wrap}
+.kk-diff.add {background: #e2f5eb; color: #0d5638}
+.kk-diff.remove {background: #fff0e9; color: #803b22}
+.kk-language {display: grid; gap: .6rem; margin-bottom: 1.2rem}
+.kk-fold pre {overflow-x: auto; max-height: 30rem}
+.kk-doc + .kk-fold {margin-top: 1.5rem}
+.kkseo-workspace .kk-rule-editor {min-width: 0; padding: 0; margin: 0 0 1rem}
+.kk-rule {background: var(--kk-paper); border: 1px solid var(--kk-edge); margin: .8rem 0; border-radius: .6rem; padding: 1.2rem}
+.kk-rule summary {color: var(--kk-sea); cursor: pointer; font-weight: 600; overflow-wrap: anywhere}
+.kk-rule-inputs {display: grid; gap: 1.2rem; margin-top: 1.4rem}
+.kk-rule-inputs details {border-block: 1px solid var(--kk-edge); padding-block: 1rem}
+.kk-rule-inputs details > p {margin: 1.2rem 0 0}
+.kk-rule-inputs > p {margin: 0}
+.kk-rule-inputs label {display: block; color: var(--kk-ink); white-space: normal}
+.kk-rule-inputs :is(input:not([type=checkbox]),select) {display: block; width: 100%; margin-top: .4rem}
+.kk-rule-inputs > button {justify-self: start}
+.kkseo-workspace .section-config .entry-edit-head a::before {content: none}
+.kkseo-workspace .section-config .entry-edit-head > a::after {
+    content: ""; float: right; width: .8rem; height: .8rem; margin: .5rem .8rem 0;
+    border-right: 2px solid var(--kk-sea); border-bottom: 2px solid var(--kk-sea); transform: rotate(45deg)
+}
+.kkseo-workspace .section-config .entry-edit-head > a.open::after {transform: rotate(225deg)}
+.kkseo-workspace .section-config fieldset.config {background: var(--kk-paper); padding: 1.5rem 2rem; margin-bottom: 1.5rem; border-radius: 0 0 10px 10px}
+.kkseo-workspace .section-config .config > .form-list {width: 100%; max-width: 115rem}
+.kkseo-workspace .section-config .config > .form-list > tbody > tr > td {padding-block: 1.2rem; vertical-align: top}
+.kkseo-workspace .section-config .config > .form-list > tbody > tr > td.label {
+    width: 32%; padding-inline: 0 2.8rem; text-align: start; white-space: normal; overflow-wrap: anywhere
+}
+.kkseo-workspace .section-config .config > .form-list > tbody > tr > td.label label {display: block; text-align: start; font-weight: 600; padding-top: .6rem}
+.kkseo-workspace .section-config .config > .form-list > tbody > tr > td.value {width: auto; padding-inline-end: 1.2rem}
+.kkseo-workspace .section-config td.value > :is(input[type=text],select,textarea) {width: 100%; border-radius: 4px; min-width: 0; max-width: 66rem}
+.kkseo-workspace .section-config td.value > p.note {line-height: 1.5; max-width: 66rem; color: var(--kk-muted)}
+.kkseo-workspace .section-config .config > .form-list > tbody > tr + tr > td {border-top: 1px solid var(--kk-edge)}
+@media (max-width: 960px) {
+    .kkseo-workspace .section-config .config > .form-list > tbody > tr > :is(td.label,td.value,td.use-default) {display: block; padding: .7rem 0; width: 100%; border: 0}
+    .kkseo-workspace .section-config .config > .form-list > tbody > tr + tr > td.label {border-top: 1px solid var(--kk-edge)}
+}
+.kkseo-workspace .kk-checks {display: flex; flex-wrap: wrap; gap: 1rem 2.4rem}
+.kk-checks label {display: flex; align-items: center; gap: .7rem}
+.kk-pairs {margin-bottom: 1rem}
+.kk-pairs [hidden], .kk-rule [hidden] {display: none !important}
+.kk-pair {padding: 1.2rem; margin-bottom: 1rem; background: var(--kk-paper); border-radius: .6rem; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: 1rem; align-items: start}
+.kk-pair .admin__control-text, .kk-pair small {display: block; width: 100%; margin-top: .6rem; overflow-wrap: anywhere}
+.kk-pair small {color: var(--kk-muted)}
+.kk-pair label:has([data-active]), .kk-pair button {margin-top: 2.2rem}
+.kk-structured p {white-space: pre-line; overflow-wrap: anywhere; color: var(--kk-sea); margin: 1rem 0}
+.kk-structured + textarea {font-family: monospace; min-height: 16rem; resize: vertical}
+.kk-conditions > label {margin: 1rem 0}
+.kk-conditions > div > p {display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); align-items: end; padding: 1.2rem; background: var(--kk-foam); border-radius: .6rem}
+.kk-conditions > div button {justify-self: start; white-space: normal}
+.kk-impact {background: white; border: 1px solid var(--kk-edge); border-radius: .7rem; margin-block: 1.6rem; padding: 1.5rem; color: var(--kk-ink)}
+.kk-impact summary {font-weight: 600; cursor: pointer; color: var(--kk-sea); overflow-wrap: anywhere}
+.kk-impact p {margin: 1rem 0; overflow-wrap: anywhere; white-space: normal}
+.kk-impact p:empty, .kk-impact-actions:empty {display: none}
+.kk-impact-controls {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: 1rem; margin-block: 1.4rem}
+.kk-impact-controls :is(select,input) {display: block; width: 100%; margin-top: .5rem}
+.kk-impact-actions {display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0}
+.kk-impact-actions button:last-child {margin-inline-start: auto}
+.kk-impact [role=status] {font-weight: 600}
+.kk-impact-card {border-top: 1px solid var(--kk-edge); padding: 1rem 0}
+.kk-impact-card summary span {display: inline-block; font-size: 1.2rem; background: var(--kk-paper); padding: .3rem .6rem; border-radius: .4rem; margin: .2rem .4rem}
+.kk-impact-card summary .kk-impact-note {background: #fff1d2; color: #77410b}
+.kk-impact-field {background: var(--kk-paper); margin-top: .8rem; padding: 1rem; border-radius: .5rem}
+.kk-impact-field strong {display: block}
+.kk-impact-field small {display: block; margin-block: .4rem; font-size: 1.2rem; color: var(--kk-muted)}
+.kk-impact-field button {margin-inline-start: .4rem; padding: .25rem .5rem; font-size: 1.2rem}
+.kk-impact-field .kk-winner {background: var(--kk-sea); color: white; border-color: var(--kk-sea)}
+.kk-impact-field .kk-proposed {background: var(--kk-foam); padding: .8rem; margin-bottom: 0}
+.kk-impact [hidden] {display: none !important}
+.kk-impact [role=status]:empty {
+    display: block; position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)
+}
+.kk-impact > button + button {margin-inline-start: .6rem}
+.kk-impact :is(.kk-impact-catalog,.kk-impact-drilldown,.kk-impact-preview):not(:empty) {margin-top: 1.6rem}
+.kk-impact :is(.kk-impact-catalog,.kk-impact-drilldown) {background: var(--kk-paper); border-radius: .6rem}
+.kk-impact :is(.kk-impact-catalog,.kk-impact-drilldown):not(:empty) {padding: 1.2rem}
+.kk-impact h3 {margin: 0; font-size: 1.5rem; line-height: 1.5}
+.kk-impact h3:focus {outline: 2px solid var(--kk-sea); outline-offset: 3px}
+.kk-impact-totals, .kk-impact-duplicates-list {list-style: none; padding: 0; margin: .8rem 0 0}
+.kk-impact-totals {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .6rem}
+.kk-impact-totals li {background: white; border: 1px solid var(--kk-edge); border-radius: .5rem; padding: .7rem .9rem}
+.kk-impact :is(.kk-impact-totals,.kk-impact-duplicates-list) li {margin: 0; min-width: 0}
+.kk-impact :is(.kk-impact-totals,.kk-impact-duplicates-list) li span {display: block; color: var(--kk-muted); font-size: 1.2rem}
+.kk-impact :is(.kk-impact-totals,.kk-impact-duplicates-list) button {
+    background: transparent; border: 0; padding: .2rem 0; color: var(--kk-sea); text-align: start;
+    text-decoration: underline; white-space: normal; overflow-wrap: anywhere; max-width: 100%
+}
+.kk-impact-duplicates-list li + li {border-top: 1px solid var(--kk-edge)}
+.kk-impact .kk-impact-duplicates-list li {padding: .55rem 0}
+.kk-impact-match {background: #fff8e9; margin-top: .8rem; padding: 1rem; border-radius: .5rem}
+.kk-impact-match > button {margin-top: .6rem}
+.kk-impact-navigation button:last-child {margin-inline-start: 0}
+.kk-impact-preview .kk-impact-navigation button:last-child {margin-inline-start: auto}
+
+.kk-repair-fields {
+    display: grid;
+    grid-template-columns: minmax(12rem, 18rem) minmax(16rem, 42rem);
+    gap: 1rem 1.5rem;
+    align-items: start;
+}
+.kk-repair-fields p,
+.kk-repair-fields fieldset,
+.kk-repair-fields button {
+    grid-column: 2;
+}
+.kk-repair-fields fieldset label {
+    display: inline-block;
+    margin-right: 1.5rem;
+}
+@media (max-width: 700px) {
+    .kk-repair-fields { grid-template-columns: minmax(0, 1fr); }
+    .kk-repair-fields p,
+    .kk-repair-fields fieldset,
+    .kk-repair-fields button { grid-column: 1; }
+}
+.kk-repair-progress {padding: 1.2rem; margin: 1rem 0; background: var(--kk-paper); border-radius: .5rem}
+.kk-repair-progress progress {width: min(100%, 36rem)}
+
+.kk-repair-progress {
+    background: #f5f8fa;
+    border-left: 3px solid #1979a9;
+    margin: 1.5rem 0;
+    padding: 1.5rem 2rem;
+}
+.kk-repair-progress progress {
+    accent-color: #1979a9;
+    display: block;
+    margin: 1rem 0;
+    width: min(100%, 64rem);
+}

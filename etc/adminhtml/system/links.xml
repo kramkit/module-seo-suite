@@ -1,0 +1,146 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="links" translate="label" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Links and Redirects</label>
+        <field id="redirects_enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Enable Manual Redirects</label>
+            <comment>Applies to exact and advanced manual redirect rules.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="external_hosts" translate="label comment" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Allowed External Domains</label>
+            <comment>Exact domains only. Advanced targets use external:https://shop.example.org/path. Empty disables external links.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+        </field>
+        <field id="redirects" translate="label comment" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>One-to-one URL changes</label>
+            <comment>One rule per line. /old-path | /new-path | 301</comment>
+            <frontend_model>KramKit\SeoSuite\Block\Adminhtml\LinkEditor</frontend_model>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+        </field>
+        <field id="advanced_redirects" translate="label comment" type="textarea" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Advanced Redirects</label>
+            <comment>Source | target | status | priority | first UTC date | last UTC date | enabled. Paths and product, category or CMS selectors are supported.</comment>
+            <frontend_model>KramKit\SeoSuite\Block\Adminhtml\LinkEditor</frontend_model>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+        </field>
+        <field id="keep_sources" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Keep Redirect Sources after Deletion</label>
+            <comment>Keep existing product, category and CMS source paths while their advanced redirect rule still applies.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="deleted_enabled" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Forward visits to removed products</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="deleted_mode" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Deleted Product Destination Mode</label>
+            <comment>Choose product for the old URL’s category or priority for your preferred category.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+            <depends><field id="deleted_enabled">1</field></depends>
+        </field>
+        <field id="deleted_priority" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Preferred Category ID</label>
+            <comment>Enter 0 to reuse an active category the item belonged to.</comment>
+            <validate>validate-digits</validate>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+            <depends><field id="deleted_enabled">1</field></depends>
+        </field>
+        <field id="deleted_status" translate="label comment" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Deleted Product Redirect Status</label>
+            <comment>301 or 302.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+            <depends><field id="deleted_enabled">1</field></depends>
+        </field>
+        <field id="deleted_retention" translate="label comment" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Deleted Product Redirect Retention</label>
+            <comment>Keep the redirect for 30–365 days after removal.</comment>
+            <validate>validate-digits validate-number-range number-range-30-365</validate>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+            <depends><field id="deleted_enabled">1</field></depends>
+        </field>
+        <field id="crosslinks_enabled" translate="label comment" type="select" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Turn matched phrases into links</label>
+            <comment>Applies to simple and advanced crosslink rules.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="keywords" translate="label comment" type="textarea" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Crosslink Phrases</label>
+            <comment>One rule per line. Phrase | /target-path</comment>
+            <frontend_model>KramKit\SeoSuite\Block\Adminhtml\LinkEditor</frontend_model>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+        </field>
+        <field id="advanced_keywords" translate="label comment" type="textarea" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Advanced Crosslinks</label>
+            <comment>Phrase | target | content scopes | priority | rule limit | title | target window | relations | excluded paths.</comment>
+            <frontend_model>KramKit\SeoSuite\Block\Adminhtml\LinkEditor</frontend_model>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+        </field>
+        <field id="default_status" translate="label comment" type="select" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Enable Simple Crosslink Rules</label>
+            <comment>Advanced crosslink rules use their own rule limits.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="default_target" translate="label comment" type="text" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Simple Crosslink Target Window</label>
+            <comment>Use _self, _blank or an empty value.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+        </field>
+        <field id="default_rel" translate="label comment" type="text" sortOrder="160" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Simple Crosslink Relations</label>
+            <comment>Separate values by commas. Supported relations: nofollow, noopener, noreferrer, sponsored, ugc.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+        </field>
+        <field id="default_priority" translate="label comment" type="text" sortOrder="170" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Simple Crosslink Priority</label>
+            <comment>Default 50. Higher values take precedence.</comment>
+            <validate>validate-digits validate-number-range number-range-0-100</validate>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+        </field>
+        <field id="default_quota" translate="label comment" type="text" sortOrder="180" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Simple Crosslink Quota per Phrase</label>
+            <comment>Each phrase gets one link by default. Enter 0 to skip simple rules.</comment>
+            <validate>validate-digits validate-number-range number-range-0-50</validate>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+        </field>
+        <field id="limit" translate="label comment" type="text" sortOrder="190" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Crosslinks per Content Fragment</label>
+            <comment>Use 0 to disable crosslinks. The maximum is 50.</comment>
+            <validate>validate-digits validate-number-range number-range-0-50</validate>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+        </field>
+        <field id="limit_landing" translate="label comment" type="text" sortOrder="200" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Crosslinks per Landing or Brand Content Fragment</label>
+            <comment>Leave blank to use the general fragment limit. Use 0 to disable this content scope.</comment>
+            <validate>validate-digits validate-number-range number-range-0-50</validate>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+        </field>
+        <field id="limit_cms_page" translate="label comment" type="text" sortOrder="210" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Crosslinks per CMS Page</label>
+            <comment>Leave blank to use the general fragment limit. Use 0 to disable this content scope.</comment>
+            <validate>validate-digits validate-number-range number-range-0-50</validate>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+        </field>
+        <field id="limit_cms_block" translate="label comment" type="text" sortOrder="220" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Crosslinks per CMS Block</label>
+            <comment>Leave blank to use the general fragment limit. Use 0 to disable this content scope.</comment>
+            <validate>validate-digits validate-number-range number-range-0-50</validate>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+        </field>
+        <field id="limit_category" translate="label comment" type="text" sortOrder="230" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Link cap for category text</label>
+            <comment>Leave blank to use the general fragment limit. Use 0 to disable this content scope.</comment>
+            <validate>validate-digits validate-number-range number-range-0-50</validate>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+        </field>
+        <field id="limit_product" translate="label comment" type="text" sortOrder="240" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Crosslinks per Product Description</label>
+            <comment>Leave blank to use the general fragment limit. Use 0 to disable this content scope.</comment>
+            <validate>validate-digits validate-number-range number-range-0-50</validate>
+            <backend_model>KramKit\SeoSuite\Model\Link\ConfigBackend</backend_model>
+        </field>
+    </group>
+</include>

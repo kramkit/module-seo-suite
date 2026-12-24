@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="kramkitseo_navigation"/>
+    <body>
+        <referenceContainer name="content">
+            <block class="KramKit\SeoSuite\Block\Adminhtml\Faq" name="kramkit.seo.faq.edit"
+                   template="KramKit_SeoSuite::faq/edit.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

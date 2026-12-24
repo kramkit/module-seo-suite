@@ -1,0 +1,63 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \KramKit\SeoSuite\Block\Faq\Accordion $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$questions = $block->entries();
+$ask = $block->askUrl($questions);
+if ($questions === [] && $ask === '') {
+    return;
+}
+$limit = $block->answersLimit();
+$voting = $block->feature('votes');
+$allOpen = $block->feature('answers_open');
+$single = !$allOpen && $block->feature('single_open');
+$firstOpen = $block->feature('open_first');
+$showBlocks = $block->feature('show_block_titles');
+$groupName = 'faq-' . $block->getNameInLayout();
+$schema = $block->schema($questions);
+?>
+<section class="kramkit-seo-faq" aria-label="<?= $escaper->escapeHtmlAttr($block->titleText()) ?>">
+    <h2 class="kramkit-seo-heading"><?= $escaper->escapeHtml($block->titleText()) ?></h2>
+    <?php if ($block->descriptionText() !== ''): ?>
+        <p class="kramkit-seo-description"><?= $escaper->escapeHtml($block->descriptionText()) ?></p>
+    <?php endif ?>
+    <?php foreach ($questions as $index => $row): ?>
+        <details class="kramkit-seo-question" id="<?= $escaper->escapeHtmlAttr(
+            $block->getNameInLayout() === 'kramkit.seo.faq.page' || $block->getNameInLayout() === 'kramkit.seo.faq.landing'
+                ? 'faq-question-' . $row['question_id']
+                : $groupName . '-' . $row['question_id']
+        ) ?>" <?= $single ? 'name="' . $escaper->escapeHtmlAttr($groupName) . '"' : '' ?>
+                 <?= $allOpen || ($firstOpen && $index === 0) ? 'open' : '' ?>>
+            <summary class="kramkit-seo-question-summary">
+                <span><?= $escaper->escapeHtml($row['question']) ?></span>
+                <?php if ($showBlocks && $row['group_title'] !== ''): ?>
+                    <small class="kramkit-seo-question-group"><?= $escaper->escapeHtml($row['group_title']) ?></small>
+                <?php endif ?>
+            </summary>
+            <div class="kramkit-seo-answers">
+                <?php foreach ($row['answers'] as $answerIndex => $answer): ?>
+                    <?php if ($limit > 0 && $answerIndex === $limit): ?>
+                        <details class="kramkit-seo-more" <?= $allOpen ? 'open' : '' ?>><summary><?= $escaper->escapeHtml(__('More Answers')) ?></summary>
+                    <?php endif ?>
+                    <p><?= /* @noEscape */ nl2br($escaper->escapeHtml($answer['text'])) ?></p>
+                    <?php if ($voting): ?>
+                        <p class="kramkit-seo-vote"><a href="<?= $escaper->escapeUrl($block->getUrl(
+                            'kramkitseo/faq/feedback',
+                            ['answer' => $answer['id'], '_nosid' => true]
+                        )) ?>"><?= $escaper->escapeHtml(__('Was this answer helpful?')) ?></a></p>
+                    <?php endif ?>
+                <?php endforeach ?>
+                <?php if ($limit > 0 && count($row['answers']) > $limit): ?>
+                    </details>
+                <?php endif ?>
+            </div>
+        </details>
+    <?php endforeach ?>
+    <?php if ($ask !== ''): ?>
+        <p class="kramkit-seo-ask"><a href="<?= $escaper->escapeUrl($ask) ?>"><?= $escaper->escapeHtml(__('Ask a Question')) ?></a></p>
+    <?php endif ?>
+</section>
+<?= /* @noEscape */ \KramKit\SeoSuite\Plugin\FaqOutput::script($schema) ?>

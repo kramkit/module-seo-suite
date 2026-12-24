@@ -1,0 +1,116 @@
+<?php
+/** @var \KramKit\SeoSuite\Block\Adminhtml\Drafts $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$storeId = $block->storeId();
+$drafts = $block->drafts();
+$labels = [
+    'meta_title' => __('Search result title'), 'meta_description' => __('Search snippet text'),
+    'meta_keywords' => __('Keyword list'), 'h1' => __('Heading'),
+    'description' => __('Full description'), 'short_description' => __('Product summary'),
+    'product' => __('Product page'), 'category' => __('Category'),
+    'generate' => __('Write new text'), 'improve' => __('Improve'),
+    'running' => __('Running'), 'published' => __('Published'), 'pending' => __('Queued'),
+    'failed' => __('Failed'), 'rejected' => __('Rejected'), 'ready' => __('Ready for review')
+];
+$save = $block->getUrl('*/*/save');
+?>
+<div class="kk-toolbar">
+    <?php foreach ($block->stores() as $store): ?>
+        <a class="action-<?= (int) $store->getId() === $storeId ? 'primary' : 'secondary' ?>"
+           href="<?= $escaper->escapeUrl($block->getUrl('*/*/index', ['store' => $store->getId()])) ?>">
+            <?= $escaper->escapeHtml($store->getName()) ?>
+        </a>
+    <?php endforeach; ?>
+</div>
+<details class="kk-fold" <?= !$drafts ? 'open' : '' ?>>
+<summary><?= $escaper->escapeHtml(__('Request text suggestions')) ?></summary>
+<form method="post" data-mage-init='{"KramKit_SeoSuite/js/draft-fields":{}}' action="<?= $escaper->escapeUrl($save) ?>">
+    <input name="form_key" type="hidden" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+    <input name="store" type="hidden" value="<?= (int) $storeId ?>">
+    <fieldset class="admin__fieldset kk-fields">
+        <legend class="admin__legend visually-hidden"><?= $escaper->escapeHtml(__('Request text suggestions')) ?></legend>
+        <p><?= $escaper->escapeHtml(__('The configured provider receives the name and selected fields. Improvement also sends the existing text. Requests can incur charges. Review each suggestion before publishing.')) ?></p>
+        <label><?= $escaper->escapeHtml(__('Page type')) ?>
+            <select name="type" class="admin__control-select">
+                <option value="product"><?= $escaper->escapeHtml(__('Product page')) ?></option>
+                <option value="category"><?= $escaper->escapeHtml(__('Category')) ?></option>
+            </select>
+        </label>
+        <label><?= $escaper->escapeHtml(__('IDs (up to 25)')) ?>
+            <input class="admin__control-text" name="ids" required pattern="[0-9, ]+">
+        </label>
+        <label><?= $escaper->escapeHtml(__('Field')) ?>
+            <select class="admin__control-select" name="field">
+                <?php foreach (\KramKit\SeoSuite\Model\Draft\Prompt::LENGTHS as $field => $limit): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($field) ?>"><?= $escaper->escapeHtml($labels[$field] ?? $field) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+        <label><?= $escaper->escapeHtml(__('Operation')) ?>
+            <select name="operation" class="admin__control-select">
+                <option value="generate"><?= $escaper->escapeHtml(__('Write new text')) ?></option>
+                <option value="improve"><?= $escaper->escapeHtml(__('Improve')) ?></option>
+            </select>
+        </label>
+        <button class="action-primary" type="submit"><?= $escaper->escapeHtml(__('Queue Requests')) ?></button>
+    </fieldset>
+</form>
+</details>
+<div class="admin__data-grid-wrap"><table class="data-grid">
+    <thead><tr>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Request')) ?></th>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Review state')) ?></th>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Original')) ?></th>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Review')) ?></th>
+    </tr></thead>
+    <tbody>
+    <?php if (!$drafts): ?>
+        <tr><td colspan="4"><?= $escaper->escapeHtml(__('No requests in this store view.')) ?></td></tr>
+    <?php endif; ?>
+    <?php foreach ($drafts as $row): ?>
+        <?php $publish = $row['status'] === 'ready' && $block->canPublish($row); ?>
+        <tr>
+            <td><?= $escaper->escapeHtml(($labels[$row['entity_type']] ?? $row['entity_type']) . ' #' . $row['entity_id'] . ' · ' . ($labels[$row['field']] ?? $row['field'])) ?><br>
+                <?= $escaper->escapeHtml($row['model'] . ' · ' . ($labels[$row['operation']] ?? $row['operation'])) ?><br>
+                <?= $escaper->escapeHtml($row['created_at'] . ' UTC') ?></td>
+            <td><?= $escaper->escapeHtml(($labels[$row['status']] ?? $row['status']) . ' · ' . $row['attempts']) ?><br>
+                <?= $escaper->escapeHtml($row['message'] ?? '') ?></td>
+            <td><?= $escaper->escapeHtml((string) $row['source_text']) ?></td>
+            <td>
+                <form method="post" action="<?= $escaper->escapeUrl($save) ?>">
+                    <input name="form_key" type="hidden" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+                    <input name="store" type="hidden" value="<?= (int) $storeId ?>">
+                    <input name="draft" type="hidden" value="<?= (int) $row['draft_id'] ?>">
+                    <?php foreach (json_decode((string) $row['suggestions'], true) ?? [] as $i => $option): ?>
+                        <p><label>
+                            <?php if ($publish): ?>
+                                <input type="radio" name="choice" value="<?= (int) $i ?>">
+                            <?php endif; ?>
+                            <?= $escaper->escapeHtml($option) ?>
+                        </label></p>
+                    <?php endforeach; ?>
+                    <?php if ($publish): ?>
+                        <button type="submit" name="operation" value="apply" class="action-primary">
+                            <?= $escaper->escapeHtml(__('Publish Selected Text')) ?>
+                        </button>
+                    <?php endif; ?>
+                    <?php if (in_array($row['status'], ['pending', 'ready'], true)): ?>
+                        <button type="submit" name="operation" value="reject">
+                            <?= $escaper->escapeHtml(__('Discard')) ?>
+                        </button>
+                    <?php endif; ?>
+                </form>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table></div>
+<p>
+    <?php foreach ([-1 => __('Previous'), 1 => __('Next')] as $step => $label): ?>
+        <?php if ($block->page() + $step > 0 && ($step < 0 || count($drafts) === 25)): ?>
+            <a href="<?= $escaper->escapeUrl($block->getUrl('*/*/index', ['store' => $storeId, 'p' => $block->page() + $step])) ?>">
+                <?= $escaper->escapeHtml($label) ?>
+            </a>
+        <?php endif; ?>
+    <?php endforeach; ?>
+</p>

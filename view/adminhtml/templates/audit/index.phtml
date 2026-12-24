@@ -1,0 +1,358 @@
+<?php
+
+declare(strict_types=1);
+
+use KramKit\SeoSuite\Block\Adminhtml\Audit;
+use KramKit\SeoSuite\Model\Audit\Editor;
+
+/** @var Audit $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$filters = $block->filters();
+$store = $block->store();
+$storeId = (int) $store?->getId();
+$default = $store !== null && $storeId === 0;
+$editor = $filters['mode'] === 'editor';
+$canEdit = $editor && $block->canEdit();
+$repairFields = ['meta_title' => 'title', 'meta_description' => 'description', 'heading' => 'h1'];
+$canRepair = !$editor && $storeId > 0 && $block->canRepair()
+    && in_array($filters['issue'], ['', 'duplicate'], true)
+    && ($filters['field'] === '' || isset($repairFields[$filters['field']]));
+$entityLabels = ['product' => __('Product page'), 'category' => __('Category'), 'cms' => __('CMS Page')];
+$fieldLabels = [
+    'meta_title' => __('Search result title'),
+    'meta_description' => __('Search snippet text'),
+    'meta_keywords' => __('Keyword list'),
+    'name' => __('Page name'),
+    'heading' => __('Content Heading'),
+    'request_path' => __('URL Path'),
+];
+$issueLabels = [
+    'missing' => __('Missing'),
+    'too_short' => __('Too short'),
+    'too_long' => __('Too long'),
+    'duplicate' => __('Duplicate'),
+];
+$indexUrl = $block->getUrl('kramkitseo/audit/index');
+$viewUrl = $block->getUrl('kramkitseo/audit/view');
+$savedViews = $block->savedViews();
+?>
+<form action="<?= $escaper->escapeUrl($indexUrl) ?>" method="get">
+    <div class="admin__fieldset kk-fields">
+        <div class="admin__field">
+            <label class="admin__field-label" for="audit-store"><?= $escaper->escapeHtml(__('Selected store view')) ?></label>
+            <div class="admin__field-control">
+                <select class="admin__control-select" name="store" id="audit-store" required>
+                    <?php if ($store === null): ?>
+                        <option value="" selected disabled><?= $escaper->escapeHtml(__('Select an available metadata grid scope.')) ?></option>
+                    <?php endif ?>
+                    <option value="0" <?= $default ? 'selected' : '' ?>>
+                        <?= $escaper->escapeHtml(__('Default Category Values (All Store Views)')) ?>
+                    </option>
+                    <?php foreach ($block->stores() as $option): ?>
+                        <option value="<?= (int) $option->getId() ?>" <?= (int) $option->getId() === $storeId ? 'selected' : '' ?>>
+                            <?= $escaper->escapeHtml($option->getName() . ' [' . $option->getCode() . ']') ?>
+                        </option>
+                    <?php endforeach ?>
+                </select>
+            </div>
+        </div>
+        <?php
+        $selectors = [
+            'mode' => [__('View'), ['report' => __('Findings'), 'editor' => __('Metadata Grid')]],
+            'type' => [__('Kind of page'), ['' => __('All types')] + $entityLabels],
+        ];
+        ?>
+        <?php foreach ($selectors as $param => [$caption, $choices]): ?>
+            <div>
+                <label for="audit-<?= $escaper->escapeHtmlAttr($param) ?>"><?= $escaper->escapeHtml($caption) ?></label>
+                <select class="admin__control-select" name="<?= $escaper->escapeHtmlAttr($param) ?>"
+                        id="audit-<?= $escaper->escapeHtmlAttr($param) ?>">
+                    <?php foreach ($choices as $value => $label): ?>
+                        <option value="<?= $escaper->escapeHtmlAttr($value) ?>" <?= $filters[$param] === $value ? 'selected' : '' ?>>
+                            <?= $escaper->escapeHtml($label) ?>
+                        </option>
+                    <?php endforeach ?>
+                </select>
+            </div>
+        <?php endforeach ?>
+        <?php if (!$editor): ?>
+            <div class="admin__field">
+                <label class="admin__field-label" for="audit-issue"><?= $escaper->escapeHtml(__('Finding')) ?></label>
+                <div class="admin__field-control">
+                    <select class="admin__control-select" name="issue" id="audit-issue">
+                        <option value=""><?= $escaper->escapeHtml(__('All findings')) ?></option>
+                        <?php foreach ($issueLabels as $issue => $label): ?>
+                            <option value="<?= $escaper->escapeHtmlAttr($issue) ?>" <?= $filters['issue'] === $issue ? 'selected' : '' ?>>
+                                <?= $escaper->escapeHtml($label) ?>
+                            </option>
+                        <?php endforeach ?>
+                    </select>
+                </div>
+            </div>
+            <div class="admin__field">
+                <label class="admin__field-label" for="audit-field"><?= $escaper->escapeHtml(__('Field')) ?></label>
+                <div class="admin__field-control">
+                    <select class="admin__control-select" name="field" id="audit-field">
+                        <option value=""><?= $escaper->escapeHtml(__('All fields')) ?></option>
+                        <?php foreach ($fieldLabels as $field => $label): ?>
+                            <?php if ($field === 'meta_keywords' && !$block->hasKeywordFindings($store)) { continue; } ?>
+                            <option value="<?= $escaper->escapeHtmlAttr($field) ?>" <?= $filters['field'] === $field ? 'selected' : '' ?>>
+                                <?= $escaper->escapeHtml($label) ?>
+                            </option>
+                        <?php endforeach ?>
+                    </select>
+                </div>
+            </div>
+        <?php endif ?>
+        <div class="admin__field">
+            <label class="admin__field-label" for="audit-q"><?= $escaper->escapeHtml(
+                $default ? __('ID, Name or Metadata') : __('ID, Name, URL or Metadata')
+            ) ?></label>
+            <div class="admin__field-control">
+                <input class="admin__control-text" id="audit-q" name="q" value="<?= $escaper->escapeHtmlAttr($filters['q']) ?>"
+                       type="search" maxlength="200">
+            </div>
+        </div>
+        <div class="admin__field">
+            <div class="admin__field-control">
+                <button class="action-primary" type="submit"><?= $escaper->escapeHtml(__('Show Results')) ?></button>
+                <?php if ($store !== null): ?>
+                    <a class="action-secondary"
+                       href="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/audit/export', ['store' => $storeId] + $filters)) ?>">
+                        <?= $escaper->escapeHtml(__('Export CSV')) ?>
+                    </a>
+                <?php endif ?>
+            </div>
+        </div>
+    </div>
+</form>
+<?php if ($store !== null || $savedViews !== []): ?>
+    <details class="kk-fold">
+        <summary><?= $escaper->escapeHtml(__('Saved Grid Views')) ?></summary>
+        <?php if ($store !== null): ?>
+            <form action="<?= $escaper->escapeUrl($viewUrl) ?>" method="post">
+                <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+                <input type="hidden" name="operation" value="save">
+                <input type="hidden" name="store" value="<?= $storeId ?>">
+                <?php foreach (['mode', 'type', 'issue', 'field'] as $filter): ?>
+                    <input type="hidden" name="<?= $escaper->escapeHtmlAttr($filter) ?>"
+                           value="<?= $escaper->escapeHtmlAttr($filters[$filter]) ?>">
+                <?php endforeach ?>
+                <label for="audit-view-title"><?= $escaper->escapeHtml(__('View Name')) ?></label>
+                <input class="admin__control-text" id="audit-view-title" name="view_title" type="text"
+                       maxlength="255" required>
+                <button class="action-secondary" type="submit"><?= $escaper->escapeHtml(__('Save Current View')) ?></button>
+            </form>
+        <?php endif ?>
+        <?php foreach ($savedViews as $view): ?>
+            <form action="<?= $escaper->escapeUrl($viewUrl) ?>" method="post">
+                <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+                <input type="hidden" name="operation" value="delete">
+                <input type="hidden" name="view_id" value="<?= $escaper->escapeHtmlAttr($view['id']) ?>">
+                <a href="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/audit/index', $view['filters'])) ?>">
+                    <?= $escaper->escapeHtml($view['name']) ?>
+                </a>
+                <button class="action-secondary" type="submit"
+                        aria-label="<?= $escaper->escapeHtmlAttr(__('Delete saved view %1', $view['name'])) ?>">
+                    <?= $escaper->escapeHtml(__('Remove saved view')) ?>
+                </button>
+            </form>
+        <?php endforeach ?>
+    </details>
+<?php endif ?>
+<?php if ($store === null): ?>
+    <div class="message message-notice"><?= $escaper->escapeHtml(__('Select an available metadata grid scope.')) ?></div>
+<?php else: ?>
+    <?php if ($default): ?>
+        <p><?= $escaper->escapeHtml(__('Default category values are inherited by store views without overrides.')) ?></p>
+    <?php endif ?>
+    <?php $grid = $block->grid($store, $filters); ?>
+    <?php if ($canRepair && $grid['rows']): ?>
+        <form class="kk-toolbar" id="kk-repair-selection" method="get"
+              action="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/templates/index')) ?>">
+            <?php foreach ([
+                'repair' => '1', 'store' => $storeId, 'type' => $filters['type'], 'q' => $filters['q'],
+                'field' => $repairFields[$filters['field']] ?? '', 'source' => 'stored',
+            ] as $key => $value): ?>
+                <input type="hidden" name="<?= $escaper->escapeHtmlAttr($key) ?>"
+                       value="<?= $escaper->escapeHtmlAttr((string) $value) ?>">
+            <?php endforeach ?>
+            <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Fix duplicate metadata')) ?></button>
+            <span><?= $escaper->escapeHtml(__('Select pages below or leave all boxes clear to review every matching page.')) ?></span>
+        </form>
+    <?php endif ?>
+    <?php if ($canEdit && $grid['rows'] !== []): ?>
+        <form action="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/audit/preview')) ?>" method="post">
+            <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+            <input type="hidden" name="store" value="<?= $storeId ?>">
+            <p><?= $escaper->escapeHtml(__('Select the rows you changed, then preview before saving.')) ?></p>
+    <?php endif ?>
+    <?php if ($grid['rows'] !== []): ?>
+        <?php $limits = $block->previewLimits($storeId); ?>
+        <div class="kk-listing" hidden data-mage-init='{"KramKit_SeoSuite/js/listing":{}}'>
+            <div class="kk-toolbar">
+                <strong><?= $escaper->escapeHtml(__('Search preview')) ?></strong>
+                <span><?= $escaper->escapeHtml(__('Illustration based on the grid values. Search engines may display different text.')) ?></span>
+                <button type="button" class="action-secondary" data-size aria-pressed="false"><?= $escaper->escapeHtml(__('Mobile width')) ?></button>
+                <button type="button" class="action-secondary" data-dismiss><?= $escaper->escapeHtml(__('Close')) ?></button>
+            </div>
+            <div class="kk-listing-body">
+                <div class="kk-snippet" dir="auto">
+                    <small data-url></small>
+                    <h3 data-copy="meta_title"></h3>
+                    <p data-copy="meta_description"></p>
+                </div>
+                <div class="kk-lengths" aria-live="polite">
+                    <?php foreach (['meta_title', 'meta_description'] as $metric): ?>
+                        <div data-length="<?= $escaper->escapeHtmlAttr($metric) ?>" data-low="<?= (int) $limits[$metric][0] ?>"
+                             data-high="<?= (int) $limits[$metric][1] ?>">
+                            <?= $escaper->escapeHtml($fieldLabels[$metric]) ?> <strong></strong>
+                            <span><?= $escaper->escapeHtml(__('Target %1–%2 characters', ...$limits[$metric])) ?></span>
+                        </div>
+                    <?php endforeach ?>
+                </div>
+            </div>
+        </div>
+    <?php endif ?>
+    <div class="admin__data-grid-wrap">
+        <table class="data-grid">
+            <thead>
+                <tr>
+                    <?php if ($canEdit): ?>
+                        <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Select')) ?></th>
+                    <?php endif ?>
+                    <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Item')) ?></th>
+                    <?php if (!$default): ?>
+                        <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('URL Path')) ?></th>
+                    <?php endif ?>
+                    <?php foreach (array_keys(Editor::FIELDS) as $field): ?>
+                        <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml($fieldLabels[$field]) ?></th>
+                    <?php endforeach ?>
+                    <?php if (!$editor): ?>
+                        <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Findings')) ?></th>
+                    <?php endif ?>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if ($grid['rows'] === []): ?>
+                    <tr><td colspan="<?= 4 + (int) !$default + (int) ($canEdit || !$editor) ?>"><?= $escaper->escapeHtml(__('No results match these filters.')) ?></td></tr>
+                <?php endif ?>
+                <?php foreach ($grid['rows'] as $index => $row): ?>
+                    <?php
+                    $type = $row['entity_type'];
+                    $id = $row['entity_id'];
+                    $key = $type . '-' . $id;
+                    $edit = $block->editUrl($type, $id, $storeId);
+                    $selectable = $canRepair && empty($row['shared']) && array_filter(
+                        $row['findings'] ?? [],
+                        static fn (array $finding) => $finding['issue'] === 'duplicate' && isset($repairFields[$finding['field']])
+                    );
+                    ?>
+                    <tr data-kk-item="<?= $escaper->escapeHtmlAttr((string) $row['name']) ?>"
+                        data-path="<?= $escaper->escapeHtmlAttr((string) ($row['request_path'] ?? '')) ?>"
+                        class="<?= $index % 2 ? '_odd-row' : '' ?>">
+                        <?php if ($canEdit): ?>
+                            <td><input type="checkbox" name="selected[]" value="<?= $escaper->escapeHtmlAttr($key) ?>"
+                                       aria-label="<?= $escaper->escapeHtmlAttr(__('Select %1 #%2', $entityLabels[$type], $id)) ?>"></td>
+                        <?php endif ?>
+                        <th scope="row">
+                            <?php if ($selectable): ?>
+                                <input type="checkbox" name="selected[]" form="kk-repair-selection"
+                                       value="<?= $escaper->escapeHtmlAttr($type . ':' . $id) ?>"
+                                       aria-label="<?= $escaper->escapeHtmlAttr(__('Select %1 #%2', $entityLabels[$type], $id)) ?>">
+                            <?php endif ?>
+                            <?= $escaper->escapeHtml($entityLabels[$type]) ?> #<?= (int) $id ?>
+                            <?php if (isset($row['level'])): ?>
+                                <small><?= $escaper->escapeHtml(__('Level %1', $row['level'])) ?></small>
+                            <?php endif ?>
+                            <br>
+                            <?php if ($edit !== ''): ?>
+                                <a href="<?= $escaper->escapeUrl($edit) ?>"><?= $escaper->escapeHtml($row['name'] ?: __('Edit')) ?></a>
+                            <?php else: ?>
+                                <?= $escaper->escapeHtml($row['name'] ?? '') ?>
+                            <?php endif ?>
+                            <?php if ($canEdit && !empty($row['shared'])): ?>
+                                <br><small><?= $escaper->escapeHtml(__('Shared CMS page')) ?></small>
+                            <?php endif ?>
+                            <?php if (!$editor && !empty($row['heading'])): ?>
+                                <br><small><?= $escaper->escapeHtml(__('Content Heading: %1', $row['heading'])) ?></small>
+                            <?php endif ?>
+                            <button hidden type="button" class="kk-look" data-open-snippet aria-expanded="false">
+                                <?= $escaper->escapeHtml(__('Search preview')) ?>
+                            </button>
+                        </th>
+                        <?php if (!$default): ?>
+                            <td><?= $escaper->escapeHtml((string) ($row['request_path'] ?? '')) ?></td>
+                        <?php endif ?>
+                        <?php foreach (Editor::FIELDS as $field => $max): ?>
+                            <td data-meta="<?= $escaper->escapeHtmlAttr($field) ?>">
+                                <?php if ($canEdit): ?>
+                                    <textarea class="admin__control-textarea" rows="2"
+                                              name="<?= $escaper->escapeHtmlAttr('values[' . $key . '][' . $field . ']') ?>"
+                                              aria-label="<?= $escaper->escapeHtmlAttr(__('%1 for %2 #%3', $fieldLabels[$field], $entityLabels[$type], $id)) ?>"
+                                              ><?= $escaper->escapeHtml((string) $row[$field]) ?></textarea>
+                                <?php else: ?>
+                                    <?= $escaper->escapeHtml((string) $row[$field]) ?>
+                                <?php endif ?>
+                            </td>
+                        <?php endforeach ?>
+                        <?php if (!$editor): ?>
+                            <td>
+                                <ul>
+                                    <?php foreach ($row['findings'] as $finding): ?>
+                                        <li>
+                                            <?= $escaper->escapeHtml($fieldLabels[$finding['field']]) ?>
+                                            <?= $escaper->escapeHtml($issueLabels[$finding['issue']]) ?>
+                                            <?php if (isset($finding['length'])): ?>
+                                                <?= $escaper->escapeHtml(__(
+                                                    '(%1 characters, expected %2–%3)',
+                                                    $finding['length'],
+                                                    $finding['minimum'],
+                                                    $finding['maximum']
+                                                )) ?>
+                                            <?php endif ?>
+                                            <?php if (isset($finding['first_entity_id'])): ?>
+                                                <?php
+                                                $matchType = $finding['first_entity_type'];
+                                                $matchId = $finding['first_entity_id'];
+                                                $matchEdit = $block->editUrl($matchType, $matchId, $storeId);
+                                                $matchLabel = __('matches %1 #%2', $entityLabels[$matchType], $matchId);
+                                                ?>
+                                                <?php if ($matchEdit !== ''): ?>
+                                                    <a href="<?= $escaper->escapeUrl($matchEdit) ?>"><?= $escaper->escapeHtml($matchLabel) ?></a>
+                                                <?php else: ?>
+                                                    <?= $escaper->escapeHtml($matchLabel) ?>
+                                                <?php endif ?>
+                                                <?= $escaper->escapeHtml(__('(%1 pages in this group)', $finding['duplicate_count'])) ?>
+                                            <?php endif ?>
+                                        </li>
+                                    <?php endforeach ?>
+                                </ul>
+                            </td>
+                        <?php endif ?>
+                    </tr>
+                <?php endforeach ?>
+            </tbody>
+        </table>
+    </div>
+    <?php if ($canEdit && $grid['rows'] !== []): ?>
+            <p><button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Preview Changes')) ?></button></p>
+        </form>
+    <?php endif ?>
+    <div class="admin__data-grid-pager">
+        <?php if ($filters['p'] > 1): ?>
+            <a class="action-secondary"
+               href="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/audit/index', ['store' => $storeId, 'p' => $filters['p'] - 1] + $filters)) ?>">
+                <?= $escaper->escapeHtml(__('Previous')) ?>
+            </a>
+        <?php endif ?>
+        <?= $escaper->escapeHtml(__('Page %1', $filters['p'])) ?>
+        <?php if ($grid['has_next']): ?>
+            <a class="action-secondary"
+               href="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/audit/index', ['store' => $storeId, 'p' => $filters['p'] + 1] + $filters)) ?>">
+                <?= $escaper->escapeHtml(__('Next')) ?>
+            </a>
+        <?php endif ?>
+    </div>
+<?php endif ?>

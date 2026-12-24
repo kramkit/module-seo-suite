@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="kramkit_seo_template_job_error" label="Scheduled SEO Template Error"
+              file="template_job_error.html" type="text" module="KramKit_SeoSuite" area="frontend"/>
+    <template id="kramkit_seo_feedback" label="KramKit Extension Feedback"
+              file="feedback.html" type="text" module="KramKit_SeoSuite" area="frontend"/>
+</config>

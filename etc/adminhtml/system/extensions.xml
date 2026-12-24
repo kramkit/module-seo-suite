@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="extensions" translate="label" sortOrder="230" showInDefault="1" showInWebsite="0" showInStore="0">
+        <label>KramKit Extensions</label>
+        <field id="inventory" translate="label" type="label" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Installed tools</label>
+            <frontend_model>KramKit\SeoSuite\Block\Adminhtml\Extensions</frontend_model>
+        </field>
+        <field id="descriptions" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Load Local Package Descriptions</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="updates" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Show Release Notices</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="offers" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Show Extension Offers</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="feed" translate="label comment" type="textarea" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Approved Notices</label>
+            <comment>Local JSON list maintained by the store owner. Notifications appear in the Magento inbox on admin login.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Extensions\ConfigBackend</backend_model>
+        </field>
+        <field id="recipient" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Extension Feedback Recipient</label>
+            <comment>Leave blank to disable feedback. Review the address before sending a message from Active Extensions.</comment>
+            <validate>validate-email</validate>
+        </field>
+    </group>
+</include>

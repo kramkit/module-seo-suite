@@ -1,0 +1,292 @@
+.kramkit-seo-page {
+    --kramkit-ink: #173638;
+    --kramkit-teal: #00675c;
+    --kramkit-mint: #e8f6f1;
+    --kramkit-line: #cadfd6;
+    --kramkit-control-line: #728f89;
+    --kramkit-surface: #fff;
+    --kramkit-radius: 0.625rem;
+    --kramkit-padding: clamp(1rem, 3vw, 1.75rem);
+
+    color: var(--kramkit-ink);
+    line-height: 1.55;
+    margin-inline: auto;
+    max-inline-size: 76rem;
+    overflow-wrap: anywhere;
+}
+
+.kramkit-seo-faq-page {
+    max-inline-size: 58rem;
+}
+
+.kramkit-seo-page :is(a, button, input, select, summary):focus-visible {
+    outline: 2px solid var(--kramkit-teal);
+    outline-offset: 3px;
+}
+
+.kramkit-seo-page a {
+    color: var(--kramkit-teal);
+    text-underline-offset: 0.18em;
+}
+
+.kramkit-seo-page .kramkit-seo-heading {
+    color: inherit;
+    font-size: clamp(1.3rem, 1rem + 1vw, 1.85rem);
+    font-weight: 650;
+    line-height: 1.25;
+    margin: 0 0 1rem;
+}
+
+.kramkit-seo-page .kramkit-seo-empty {
+    background: var(--kramkit-mint);
+    border-radius: var(--kramkit-radius);
+    margin: 0 0 1.25rem;
+    padding: 1rem;
+}
+
+.kramkit-seo-filters {
+    align-items: end;
+    background: var(--kramkit-mint);
+    border: 1px solid var(--kramkit-line);
+    border-radius: var(--kramkit-radius);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    margin-block-end: 1.75rem;
+    padding: var(--kramkit-padding);
+}
+
+.kramkit-seo-filters .kramkit-seo-field {
+    flex: 1 1 11rem;
+    min-inline-size: 0;
+}
+
+.kramkit-seo-filters .kramkit-seo-field-search {
+    flex-basis: 17rem;
+}
+
+.kramkit-seo-field label {
+    display: block;
+    font-weight: 650;
+    margin-block-end: 0.375rem;
+}
+
+.kramkit-seo-field :is(input[type="search"], select),
+.kramkit-seo-filters .kramkit-seo-submit {
+    border-radius: 0.375rem;
+    box-sizing: border-box;
+    font: inherit;
+    height: auto;
+    margin: 0;
+    min-block-size: 2.875rem;
+}
+
+.kramkit-seo-field :is(input[type="search"], select) {
+    background-color: var(--kramkit-surface);
+    border: 1px solid var(--kramkit-control-line);
+    color: inherit;
+    inline-size: 100%;
+    padding-inline: 0.75rem;
+}
+
+.kramkit-seo-field select {
+    appearance: auto;
+    background-image: none;
+}
+
+.kramkit-seo-filters .kramkit-seo-submit {
+    background: var(--kramkit-teal);
+    border: 1px solid var(--kramkit-teal);
+    color: var(--kramkit-surface);
+    cursor: pointer;
+    font-weight: 650;
+    max-inline-size: 100%;
+    padding: 0.5rem 1rem;
+}
+
+.kramkit-seo-filters .kramkit-seo-submit:hover {
+    background: var(--kramkit-ink);
+    border-color: var(--kramkit-ink);
+}
+
+.kramkit-seo-page .kramkit-seo-description {
+    margin-block: -0.25rem 1.25rem;
+    max-inline-size: 65ch;
+}
+
+.kramkit-seo-page .kramkit-seo-question {
+    background-color: var(--kramkit-surface);
+    border: 1px solid var(--kramkit-line);
+    border-radius: var(--kramkit-radius);
+    margin-block-end: 0.75rem;
+    scroll-margin-block-start: 1rem;
+}
+
+.kramkit-seo-page .kramkit-seo-question-summary {
+    border-radius: var(--kramkit-radius);
+    cursor: pointer;
+    display: grid;
+    font-weight: 650;
+    gap: 0.25rem 1rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    list-style: none;
+    padding: 0.875rem 1rem;
+}
+
+.kramkit-seo-page .kramkit-seo-question-summary::-webkit-details-marker {
+    display: none;
+}
+
+.kramkit-seo-page .kramkit-seo-question-summary::after {
+    align-self: center;
+    border: solid var(--kramkit-teal);
+    border-width: 0 2px 2px 0;
+    content: "";
+    grid-area: 1 / 2;
+    inline-size: 0.55rem;
+    block-size: 0.55rem;
+    margin-inline: 0.25rem;
+    transform: rotate(45deg);
+}
+
+.kramkit-seo-page .kramkit-seo-question[open] > .kramkit-seo-question-summary {
+    border-end-end-radius: 0;
+    border-end-start-radius: 0;
+}
+
+.kramkit-seo-page .kramkit-seo-question-summary:hover,
+.kramkit-seo-page .kramkit-seo-question[open] > .kramkit-seo-question-summary {
+    background-color: var(--kramkit-mint);
+}
+
+.kramkit-seo-page .kramkit-seo-question[open] > .kramkit-seo-question-summary::after {
+    transform: rotate(225deg);
+}
+
+.kramkit-seo-page .kramkit-seo-question-group {
+    color: var(--kramkit-teal);
+    font-size: 0.875em;
+    font-weight: 500;
+}
+
+.kramkit-seo-page .kramkit-seo-answers {
+    border-block-start: 1px solid var(--kramkit-line);
+    padding: 1rem;
+}
+
+.kramkit-seo-answers p {
+    margin-block: 0 0.75rem;
+    max-inline-size: 70ch;
+}
+
+.kramkit-seo-answers p:last-child {
+    margin-block-end: 0;
+}
+
+.kramkit-seo-answers .kramkit-seo-more > summary {
+    color: var(--kramkit-teal);
+    cursor: pointer;
+    font-weight: 650;
+    padding-block: 0.375rem;
+}
+
+.kramkit-seo-page .kramkit-seo-vote {
+    font-size: 0.9em;
+}
+
+.kramkit-seo-page .kramkit-seo-ask {
+    margin-block: 1.25rem 0;
+}
+
+.kramkit-seo-sections ul,
+.kramkit-seo-page .kramkit-seo-links {
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.kramkit-seo-sections ul,
+.kramkit-seo-pagination {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.kramkit-seo-sections ul {
+    border-block-end: 1px solid var(--kramkit-line);
+    margin-block-end: 1.25rem;
+    padding-block-end: 0.5rem;
+}
+
+.kramkit-seo-sections li,
+.kramkit-seo-links li {
+    margin: 0;
+    min-inline-size: 0;
+}
+
+.kramkit-seo-directory {
+    background: var(--kramkit-surface);
+    border: 1px solid var(--kramkit-line);
+    border-radius: var(--kramkit-radius);
+    padding: var(--kramkit-padding);
+}
+
+.kramkit-seo-directory + .kramkit-seo-directory {
+    margin-block-start: 1rem;
+}
+
+.kramkit-seo-page .kramkit-seo-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+.kramkit-seo-sections :is(a, [aria-current]),
+.kramkit-seo-pagination a,
+.kramkit-seo-links a {
+    align-items: center;
+    border: 1px solid var(--kramkit-line);
+    border-radius: 0.375rem;
+    box-sizing: border-box;
+    display: flex;
+    min-block-size: 2.75rem;
+    padding: 0.45rem 0.75rem;
+}
+
+.kramkit-seo-sections a,
+.kramkit-seo-pagination a {
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.kramkit-seo-sections [aria-current="page"] {
+    background: var(--kramkit-teal);
+    border-color: var(--kramkit-teal);
+    color: var(--kramkit-surface);
+    font-weight: 650;
+}
+
+.kramkit-seo-links a {
+    block-size: 100%;
+    text-decoration: underline;
+}
+
+.kramkit-seo-page :is(.kramkit-seo-sections, .kramkit-seo-pagination, .kramkit-seo-links) a:hover {
+    background: var(--kramkit-mint);
+    text-decoration: underline;
+}
+
+.kramkit-seo-pagination {
+    gap: 0.75rem;
+    margin-block-start: 1rem;
+}
+
+@media (max-width: 36rem) {
+    .kramkit-seo-filters .kramkit-seo-field {
+        flex-basis: 100%;
+    }
+
+    .kramkit-seo-filters .kramkit-seo-submit {
+        inline-size: 100%;
+    }
+}

@@ -1,0 +1,57 @@
+{
+    "name": "kramkit/module-seo-suite",
+    "description": "KramKit SEO Suite for Magento 2 storefronts, Hyvä and Luma",
+    "type": "magento2-module",
+    "homepage": "https://kramkit.com/",
+    "license": "MIT",
+    "require": {
+        "kramkit/module-core": "^0.1",
+        "ext-ctype": "*",
+        "ext-curl": "*",
+        "ext-dom": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-xmlreader": "*",
+        "ext-xmlwriter": "*",
+        "ext-zlib": "*",
+        "magento/framework": "^103.0.9",
+        "magento/module-admin-notification": "^100.4",
+        "magento/module-backend": "^102.0",
+        "magento/module-catalog": "^104.0",
+        "magento/module-catalog-graph-ql": "^100.4",
+        "magento/module-catalog-url-rewrite": "^100.4",
+        "magento/module-cms": "^104.0",
+        "magento/module-cms-graph-ql": "^100.4",
+        "magento/module-config": "^101.0",
+        "magento/module-configurable-product": "^100.4",
+        "magento/module-cron": "^100.4",
+        "magento/module-customer": "^103.0",
+        "magento/module-eav": "^102.1",
+        "magento/module-email": "^101.1",
+        "magento/module-graph-ql": "^100.4",
+        "magento/module-inventory-sales-api": "^1.2",
+        "magento/module-remote-storage": "^100.4",
+        "magento/module-review": "^100.4",
+        "magento/module-robots": "^101.1",
+        "magento/module-sitemap": "^100.4.8",
+        "magento/module-store": "^101.1",
+        "magento/module-store-graph-ql": "^100.4",
+        "magento/module-swatches": "^100.4",
+        "magento/module-theme": "^101.1",
+        "magento/module-ui": "^101.2",
+        "magento/module-url-rewrite": "^102.0",
+        "magento/module-user": "^101.2",
+        "magento/module-webapi": "^100.4",
+        "magento/module-widget": "^101.2",
+        "php": "^8.2",
+        "symfony/console": "^6.4 || ^7.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "KramKit\\SeoSuite\\": ""
+        }
+    }
+}

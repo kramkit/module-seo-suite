@@ -1,0 +1,81 @@
+<?php
+
+declare(strict_types=1);
+
+use KramKit\SeoSuite\Block\Adminhtml\AuditPreview;
+
+/** @var AuditPreview $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$preview = $block->preview();
+$entityLabels = ['product' => __('Product page'), 'category' => __('Category'), 'cms' => __('CMS Page')];
+$fieldLabels = [
+    'meta_title' => __('Search result title'),
+    'meta_description' => __('Search snippet text'),
+    'meta_keywords' => __('Keyword list'),
+];
+?>
+<?php if ($preview === []): ?>
+    <div class="message message-notice"><?= $escaper->escapeHtml(__('This metadata preview has expired.')) ?></div>
+    <a href="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/audit/index', ['mode' => 'editor'])) ?>">
+        <?= $escaper->escapeHtml(__('Return to Metadata Grid')) ?>
+    </a>
+<?php else: ?>
+    <?php $default = (int) $preview['store'] === 0; ?>
+    <p><?= $escaper->escapeHtml(
+        $default ? __('Default Category Values (All Store Views)') : __('Store view ID: %1', $preview['store'])
+    ) ?></p>
+    <div class="admin__data-grid-wrap">
+        <table class="data-grid">
+            <thead>
+                <tr>
+                    <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Item')) ?></th>
+                    <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Field')) ?></th>
+                    <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Current Value')) ?></th>
+                    <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Proposed Value')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($preview['changes'] as $change): ?>
+                    <?php foreach ($change['after'] as $field => $value): ?>
+                        <tr>
+                            <th scope="row">
+                                <?= $escaper->escapeHtml($entityLabels[$change['entity_type']]) ?> #<?= (int) $change['entity_id'] ?>
+                                <?= $escaper->escapeHtml((string) $change['name']) ?>
+                                <?php if ($change['shared']): ?>
+                                    <small><?= $escaper->escapeHtml(__('Shared CMS page')) ?></small>
+                                <?php endif ?>
+                            </th>
+                            <td><?= $escaper->escapeHtml($fieldLabels[$field]) ?></td>
+                            <td><?= $escaper->escapeHtml((string) $change['before'][$field] === '' ? __('(empty)') : $change['before'][$field]) ?></td>
+                            <td><?= $escaper->escapeHtml($value === '' ? __('(empty)') : $value) ?></td>
+                        </tr>
+                    <?php endforeach ?>
+                <?php endforeach ?>
+            </tbody>
+        </table>
+    </div>
+    <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/audit/apply')) ?>">
+        <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+        <input type="hidden" name="token" value="<?= $escaper->escapeHtmlAttr($preview['token']) ?>">
+        <?php if ($default): ?>
+            <p>
+                <label><input type="checkbox" name="confirm_default" value="1" required>
+                    <?= $escaper->escapeHtml(__('Apply these category defaults to store views that inherit them.')) ?>
+                </label>
+            </p>
+        <?php endif ?>
+        <?php if (in_array(true, array_column($preview['changes'], 'shared'), true)): ?>
+            <p>
+                <label><input type="checkbox" name="confirm_shared" value="1" required>
+                    <?= $escaper->escapeHtml(__('Apply the listed CMS changes to every store view assigned to those pages.')) ?>
+                </label>
+            </p>
+        <?php endif ?>
+        <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Apply Previewed Changes')) ?></button>
+        <a class="action-secondary" href="<?= $escaper->escapeUrl($block->getUrl(
+            'kramkitseo/audit/index',
+            ['store' => $preview['store'], 'mode' => 'editor']
+        )) ?>"><?= $escaper->escapeHtml(__('Return to Metadata Grid')) ?></a>
+    </form>
+<?php endif ?>

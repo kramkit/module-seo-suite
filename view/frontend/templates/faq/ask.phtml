@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$type = $block->getRequest()->getParam('type', 'landing');
+$target = $block->getRequest()->getParam('target', '');
+?>
+<form method="post" action="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/faq/submit', ['_nosid' => true])) ?>">
+    <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="type" value="<?= $escaper->escapeHtmlAttr(is_string($type) ? $type : 'landing') ?>">
+    <input type="hidden" name="target" value="<?= $escaper->escapeHtmlAttr(is_string($target) ? $target : '') ?>">
+    <div hidden><input type="text" name="fax_number" value="" autocomplete="off" tabindex="-1" aria-hidden="true"></div>
+    <p><?= $escaper->escapeHtml(__('Questions are reviewed before publication. Avoid sharing personal or order information.')) ?></p>
+    <label for="faq-question"><?= $escaper->escapeHtml(__('Your Question')) ?></label>
+    <textarea id="faq-question" name="question" maxlength="255" rows="4" required><?= $escaper->escapeHtml($block->getViewModel()->read($type, $target)) ?></textarea>
+    <button type="submit"><?= $escaper->escapeHtml(__('Submit Question')) ?></button>
+</form>

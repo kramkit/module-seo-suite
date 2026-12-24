@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="audit" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Page checks</label>
+        <field id="name_length" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Name Length Range</label>
+            <comment>Enter two character counts separated by a hyphen, for example 1-70.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Audit\ConfigBackend</backend_model>
+        </field>
+        <field id="heading_length" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>CMS Content Heading Length Range</label>
+            <comment>Enter two character counts separated by a hyphen, for example 1-70.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Audit\ConfigBackend</backend_model>
+        </field>
+        <field id="request_path_length" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Target length for URL paths</label>
+            <comment>Minimum-maximum. Default 1-100 characters.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Audit\ConfigBackend</backend_model>
+        </field>
+        <field id="meta_title_length" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Target length for titles</label>
+            <comment>Minimum-maximum. Default 30-60 characters.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Audit\ConfigBackend</backend_model>
+        </field>
+        <field id="meta_description_length" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Target length for snippets</label>
+            <comment>Minimum-maximum. Default 70-160 characters.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Audit\ConfigBackend</backend_model>
+        </field>
+        <field id="meta_keywords" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Check the keyword list</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="meta_keywords_length" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Target length for keywords</label>
+            <comment>Minimum-maximum. Default 1-255 characters when enabled.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Audit\ConfigBackend</backend_model>
+            <depends><field id="meta_keywords">1</field></depends>
+        </field>
+    </group>
+</include>

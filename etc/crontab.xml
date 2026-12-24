@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="kramkit_seo_purge_redirects" instance="KramKit\SeoSuite\Model\Link\DeletedRedirects" method="purge">
+            <schedule>25 3 * * *</schedule>
+        </job>
+        <job name="kramkit_seo_llms_refresh" instance="KramKit\SeoSuite\Cron\LlmsRefresh" method="execute">
+            <config_path>kramkit_seo/llms_extra/cron_schedule</config_path>
+        </job>
+        <job name="kramkit_seo_generate_text" instance="KramKit\SeoSuite\Model\Draft\Queue" method="execute">
+            <config_path>kramkit_seo/draft/cron_schedule</config_path>
+        </job>
+        <job name="kramkit_seo_apply_templates" instance="KramKit\SeoSuite\Cron\Templates" method="execute">
+            <config_path>kramkit_seo/bulk/cron_schedule</config_path>
+        </job>
+        <job name="kramkit_seo_sitemap_refresh" instance="KramKit\SeoSuite\Cron\RichSitemapRefresh" method="execute">
+            <schedule>*/15 * * * *</schedule>
+        </job>
+        <job name="kramkit_seo_landing" instance="KramKit\SeoSuite\Cron\LandingTemplates" method="execute">
+            <schedule>17 * * * *</schedule>
+        </job>
+        <job name="kramkit_seo_expire_scans" instance="KramKit\SeoSuite\Model\Impact\ScanStorage" method="purge">
+            <schedule>*/15 * * * *</schedule>
+        </job>
+        <job name="kramkit_seo_repair_queue" instance="KramKit\SeoSuite\Model\Bulk\RepairWorker" method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
+    </group>
+</config>

@@ -1,0 +1,72 @@
+<?php
+/** @var \KramKit\SeoSuite\Block\Adminhtml\Documents $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$report = $block->report();
+$status = [
+    'disabled' => __('Switched off'), 'missing' => __('Missing'), 'published' => __('Published'),
+    'queued' => __('Queued'), 'stale' => __('Update needed')
+];
+?>
+<form class="kk-toolbar" method="get" action="<?= $escaper->escapeUrl($block->getUrl('*/*/index')) ?>">
+    <label><?= $escaper->escapeHtml(__('Selected store view')) ?>
+        <select class="admin__control-select" name="store">
+            <?php foreach ($block->stores() as $id => $store): ?>
+                <option value="<?= (int) $id ?>" <?= $block->selected() === (int) $id ? 'selected' : '' ?>>
+                    <?= $escaper->escapeHtml($store->getName()) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </label>
+    <select class="admin__control-select" name="file" aria-label="<?= $escaper->escapeHtmlAttr(__('Document')) ?>">
+        <?php foreach (\KramKit\SeoSuite\Model\Llms\Document::cases() as $file): ?>
+            <option <?= $block->file() === $file ? 'selected' : '' ?>><?= $escaper->escapeHtml($file->value) ?></option>
+        <?php endforeach; ?>
+    </select>
+    <button type="submit"><?= $escaper->escapeHtml(__('Published Version')) ?></button>
+    <button name="preview" value="1" type="submit"><?= $escaper->escapeHtml(__('Preview Changes')) ?></button>
+</form>
+<?php if ($report): ?>
+    <p><?= $escaper->escapeHtml($report['url']) ?> · <?= $escaper->escapeHtml($status[$report['status']] ?? $report['status']) ?>
+        · <?= $escaper->escapeHtml($report['generated']) ?> · <?= (int) $report['bytes'] ?> B</p>
+    <?php if ($block->canPublish() && $report['status'] !== 'disabled'): ?>
+        <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('*/*/publish')) ?>">
+            <?= $block->getBlockHtml('formkey') ?>
+            <input type="hidden" name="store" value="<?= $block->selected() ?>">
+            <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Publish All Documents')) ?></button>
+        </form>
+    <?php endif; ?>
+    <h2><?= $escaper->escapeHtml($block->getRequest()->getParam('preview') ? __('File preview') : __('Published Version')) ?></h2>
+    <textarea readonly class="admin__control-textarea kk-doc" rows="12"
+              aria-label="<?= $escaper->escapeHtmlAttr(__('Document')) ?>"><?= $escaper->escapeHtml($report['content']) ?></textarea>
+    <?php $diff = $report['changes']; ?>
+    <details class="kk-fold" <?= $block->getRequest()->getParam('preview') ? 'open' : '' ?>>
+        <summary><?= $escaper->escapeHtml(__('Changed Lines')) ?>
+            (+<?= (int) $diff['added'] ?> / −<?= (int) $diff['removed'] ?>)</summary>
+        <?php foreach (['old_lines' => '−', 'new_lines' => '+'] as $key => $sign): ?>
+            <?php foreach ($diff[$key] as $line): ?>
+                <div class="kk-diff <?= $key === 'old_lines' ? 'remove' : 'add' ?>"><?= $escaper->escapeHtml($sign . ' ' . $line) ?></div>
+            <?php endforeach ?>
+        <?php endforeach ?>
+        <?php if ($diff['added'] > 100 || $diff['removed'] > 100): ?>
+            <p><?= $escaper->escapeHtml(__('Only the first 100 lines of each change type are shown.')) ?></p>
+        <?php endif ?>
+    </details>
+    <details class="kk-fold">
+        <summary><?= $escaper->escapeHtml(__('Daily Requests')) ?></summary>
+        <table class="data-grid">
+            <thead><tr>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Day of access')) ?> (UTC)</th>
+                <th class="data-grid-th">HTTP 200</th><th class="data-grid-th">HTTP 304</th>
+            </tr></thead>
+            <tbody>
+            <?php foreach ($block->traffic($report['metrics']) as $date => $counts): ?>
+                <tr><td><?= $escaper->escapeHtml($date) ?></td>
+                    <td><?= (int) $counts[200] ?></td><td><?= (int) $counts[304] ?></td></tr>
+            <?php endforeach ?>
+            </tbody>
+        </table>
+        <details><summary><?= $escaper->escapeHtml(__('Details')) ?></summary>
+            <pre><?= $escaper->escapeHtml(json_encode($report['metrics'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?></pre>
+        </details>
+    </details>
+<?php endif; ?>

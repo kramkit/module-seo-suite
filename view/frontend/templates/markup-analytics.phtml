@@ -1,0 +1,13 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$tracking = $block->getData('tracking');
+?>
+<?php if ($tracking): ?>
+    <span hidden data-kramkit-seo-actions
+          data-selector="<?= $escaper->escapeHtmlAttr($tracking['selector']) ?>"
+          data-action="<?= $escaper->escapeHtmlAttr($tracking['action']) ?>"
+          data-type="<?= $escaper->escapeHtmlAttr($tracking['type']) ?>"
+          data-entity-id="<?= $escaper->escapeHtmlAttr($tracking['id']) ?>"></span>
+    <script src="<?= $escaper->escapeUrl($block->getViewFileUrl('KramKit_SeoSuite::js/markup-actions.js')) ?>" defer></script>
+<?php endif; ?>

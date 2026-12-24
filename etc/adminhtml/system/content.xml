@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="draft" translate="label" sortOrder="200" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Content Suggestions</label>
+        <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Enable External Text Requests</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <comment>Enable only after reviewing provider fees and allowed catalog data.</comment>
+        </field>
+        <field id="provider" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Text Provider</label>
+            <source_model>KramKit\SeoSuite\Model\Draft\Provider</source_model>
+        </field>
+        <field id="openai_key" translate="label" type="obscure" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Secret key for OpenAI</label>
+            <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+        </field>
+        <field id="gemini_key" translate="label" type="obscure" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Secret key for Gemini</label>
+            <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+        </field>
+        <field id="model" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Provider Model ID</label>
+            <comment>Use the exact model identifier from your provider.</comment>
+        </field>
+        <field id="attributes" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Catalog data sent with requests</label>
+            <comment>Comma-separated public attribute codes. Product or category name is always included.</comment>
+        </field>
+        <field id="guidance" translate="label" type="textarea" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Editorial Guidance</label>
+        </field>
+        <field id="editorial" translate="label comment" type="textarea" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Field Editorial Settings (JSON)</label>
+            <backend_model>KramKit\SeoSuite\Model\Draft\ConfigBackend</backend_model>
+            <comment>Set guidance, max_length, or variants under the entity type, operation, and field. Example: {"product":{"generate":{"meta_title":{"max_length":60,"variants":2}}}}.</comment>
+        </field>
+        <field id="variants" translate="label" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Suggestions per Request (1–5)</label>
+            <backend_model>KramKit\SeoSuite\Model\Draft\ConfigBackend</backend_model>
+        </field>
+        <field id="temperature" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Sampling Temperature (0–2, Blank for Model Default)</label>
+            <backend_model>KramKit\SeoSuite\Model\Draft\ConfigBackend</backend_model>
+        </field>
+        <field id="cron_schedule" translate="label" type="text" sortOrder="110" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Content Queue Cron Schedule</label>
+            <backend_model>KramKit\SeoSuite\Model\Draft\ConfigBackend</backend_model>
+        </field>
+        <field id="attempts" translate="label comment" type="text" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Maximum Attempts (1–5)</label>
+            <backend_model>KramKit\SeoSuite\Model\Draft\ConfigBackend</backend_model>
+            <comment>Retries apply only to rate limits and temporary provider errors.</comment>
+        </field>
+        <field id="retry_minutes" translate="label" type="text" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Maximum Retry Delay in Minutes (1–1440)</label>
+            <backend_model>KramKit\SeoSuite\Model\Draft\ConfigBackend</backend_model>
+        </field>
+        <field id="quota_hours" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Wait for quota reset (1–168 hours)</label>
+            <backend_model>KramKit\SeoSuite\Model\Draft\ConfigBackend</backend_model>
+        </field>
+        <field id="retention" translate="label" type="text" sortOrder="150" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>History Retention in Days (1–365)</label>
+            <backend_model>KramKit\SeoSuite\Model\Draft\ConfigBackend</backend_model>
+        </field>
+    </group>
+    <group id="bulk" translate="label" sortOrder="210" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Saved Template Values</label>
+        <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Allow Applying Reviewed Template Plans</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="cron_enabled" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Enable Scheduled Template Writes</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <comment>Only rules with cron set to true are eligible.</comment>
+        </field>
+        <field id="cron_schedule" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>When to apply changes (cron)</label>
+            <backend_model>KramKit\SeoSuite\Model\Draft\ConfigBackend</backend_model>
+        </field>
+    </group>
+</include>

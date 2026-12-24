@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="markup_advanced" translate="label" sortOrder="170" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Advanced Structured Data and Social Cards</label>
+        <field id="breadcrumbs" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>BreadcrumbList JSON-LD</label>
+            <comment>Build the trail from the links shoppers see.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="entity_dates" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Add creation and update dates</label>
+            <comment>Use the saved creation and modification dates when available.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="suppress_native_product" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Suppress Duplicate Product Microdata</label>
+            <comment>Remove native Product body attributes when the replacement graph is emitted.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="suppress_native_review" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Suppress Duplicate Rating Microdata</label>
+            <comment>Remove attributes from the native rating summary when the replacement rating is emitted.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="site" translate="label comment" type="textarea" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Website Profile (JSON)</label>
+            <comment>Public site name, description, social image, Facebook app ID and optional search action.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Page\Markup\ConfigBackend</backend_model>
+        </field>
+        <field id="pages" translate="label comment" type="textarea" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Category and Landing Graphs (JSON)</label>
+            <comment>Per-page toggles for descriptions, visible product lists, offers and noindex handling.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Page\Markup\ConfigBackend</backend_model>
+        </field>
+        <field id="seller" translate="label comment" type="textarea" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Organization or Local Business (JSON)</label>
+            <comment>Business type and page scope, public identity, address, contacts, profiles and opening hours.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Page\Markup\ConfigBackend</backend_model>
+        </field>
+        <field id="product" translate="label comment" type="textarea" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Product Details and Variants (JSON)</label>
+            <comment>Attribute sources, identifiers, measurements, condition, reviews, image choice and configurable offer mode.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Page\Markup\ConfigBackend</backend_model>
+        </field>
+        <field id="returns" translate="label comment" type="textarea" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Return Policy Profile (JSON)</label>
+            <comment>Countries, return window, methods, fees or a public product attribute containing a return profile.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Page\Markup\ConfigBackend</backend_model>
+        </field>
+        <field id="shipping" translate="label comment" type="textarea" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Shipping Policy Profile (JSON)</label>
+            <comment>Destination countries, rate, free-shipping attribute, delivery intervals and business days.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Page\Markup\ConfigBackend</backend_model>
+        </field>
+        <field id="analytics" translate="label comment" type="textarea" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Consent-Gated Analytics Actions (JSON)</label>
+            <comment>Enable page-specific click or view actions. The visitor consent integration must grant analytics permission.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Page\Markup\ConfigBackend</backend_model>
+        </field>
+        <field id="x_cards" translate="label comment" type="textarea" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>X Card Page Profiles (JSON)</label>
+            <comment>Per-page toggles, content sources, description length, site and creator handles.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Page\Markup\ConfigBackend</backend_model>
+        </field>
+        <field id="open_graph" translate="label comment" type="textarea" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Open Graph Page Profiles (JSON)</label>
+            <comment>Per-page toggles and sources for titles, descriptions and images.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Page\Markup\ConfigBackend</backend_model>
+        </field>
+        <field id="structured_rules" translate="label comment" type="textarea" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Custom structured data</label>
+            <comment>Target pages by type and optional path. Check that the markup describes visible content.</comment>
+            <frontend_model>KramKit\SeoSuite\Block\Adminhtml\StructuredEditor</frontend_model>
+            <backend_model>KramKit\SeoSuite\Model\Page\Markup\ConfigBackend</backend_model>
+        </field>
+    </group>
+</include>

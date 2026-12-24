@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="urls" translate="label" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Category URLs and Breadcrumbs</label>
+        <field id="external_owner" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Leave category URLs to another extension</label>
+            <comment>Pause filter and page rewrites in this store view. Saved URL rules are kept.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="breadcrumbs" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Product Breadcrumb Selection</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="breadcrumb_mode" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Product Breadcrumb Depth</label>
+            <comment>Choose native, shortest or longest.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Url\ConfigBackend</backend_model>
+        </field>
+        <field id="breadcrumb_priority" translate="label comment" type="textarea" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Breadcrumb Category Priorities</label>
+            <comment>Pair each category ID with a weight from 0 to 100. Example: 24 | 80</comment>
+            <backend_model>KramKit\SeoSuite\Model\Url\ConfigBackend</backend_model>
+        </field>
+        <field id="filters" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Friendly Filter URLs</label>
+            <comment>Move selected filters out of the query string and into the URL.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="filter_segment" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Filter Path Segment</label>
+            <backend_model>KramKit\SeoSuite\Model\Url\ConfigBackend</backend_model>
+        </field>
+        <field id="aliases" translate="label comment" type="textarea" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Filter Option Aliases</label>
+            <comment>Map one option per line, for example color | 14 | navy-blue</comment>
+            <backend_model>KramKit\SeoSuite\Model\Url\ConfigBackend</backend_model>
+        </field>
+        <field id="pager" translate="label" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Friendly Pagination URLs</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="page_segment" translate="label" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Page Path Segment</label>
+            <backend_model>KramKit\SeoSuite\Model\Url\ConfigBackend</backend_model>
+        </field>
+        <field id="redirect_query" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Redirect Query URLs to Friendly URLs</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="reverse" translate="label comment" type="select" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Redirect Friendly URLs Back to Native URLs</label>
+            <comment>Use when retiring friendly category URLs. Reverse mode takes precedence over friendly URL generation.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+    </group>
+</include>

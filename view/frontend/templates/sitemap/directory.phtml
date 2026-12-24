@@ -1,0 +1,75 @@
+<?php
+
+/** @var \KramKit\SeoSuite\Block\Sitemap\Directory $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$page = $block->getListingPage();
+?>
+<div class="kramkit-seo-page">
+    <?php if ($page !== null): ?>
+        <nav class="kramkit-seo-sections" aria-label="<?= $escaper->escapeHtmlAttr(__('Sitemap sections')) ?>">
+            <ul role="list">
+                <?php foreach ($block->getData('sections') as $section): ?>
+                    <li>
+                        <?php if ($section === $page->section): ?>
+                            <span aria-current="page"><?= $escaper->escapeHtml($section->label()) ?></span>
+                        <?php else: ?>
+                            <a href="<?= $escaper->escapeUrl($block->getSectionUrl($section)) ?>">
+                                <?= $escaper->escapeHtml($section->label()) ?>
+                            </a>
+                        <?php endif; ?>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </nav>
+
+        <section class="kramkit-seo-directory">
+            <h2 class="kramkit-seo-heading"><?= $escaper->escapeHtml($page->section->label()) ?></h2>
+            <?php if ($page->links === []): ?>
+                <p class="kramkit-seo-empty"><?= $escaper->escapeHtml(__('There are no links in this section.')) ?></p>
+            <?php else: ?>
+                <ul class="kramkit-seo-links" role="list">
+                    <?php foreach ($page->links as $link): ?>
+                        <li>
+                            <a href="<?= $escaper->escapeUrl($link['url']) ?>">
+                                <bdi><?= $escaper->escapeHtml($link['title']) ?></bdi>
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+
+            <?php if ($page->lastPage > 1): ?>
+                <nav class="kramkit-seo-pagination" aria-label="<?= $escaper->escapeHtmlAttr(__('Sitemap pagination')) ?>">
+                    <?php if ($page->number > 1): ?>
+                        <a rel="prev" href="<?= $escaper->escapeUrl($block->getSectionUrl($page->section, $page->number - 1)) ?>">
+                            <?= $escaper->escapeHtml(__('Previous')) ?>
+                        </a>
+                    <?php endif; ?>
+                    <span><?= $escaper->escapeHtml(__('Page %1 of %2', $page->number, $page->lastPage)) ?></span>
+                    <?php if ($page->number < $page->lastPage): ?>
+                        <a rel="next" href="<?= $escaper->escapeUrl($block->getSectionUrl($page->section, $page->number + 1)) ?>">
+                            <?= $escaper->escapeHtml(__('Next')) ?>
+                        </a>
+                    <?php endif; ?>
+                </nav>
+            <?php endif; ?>
+        </section>
+    <?php endif; ?>
+
+    <?php foreach (['store_links' => __('Store Views'), 'additional_links' => __('Custom destinations')] as $dataKey => $label): ?>
+        <?php if ($links = $block->getData($dataKey)): ?>
+            <section class="kramkit-seo-directory">
+                <h2 class="kramkit-seo-heading"><?= $escaper->escapeHtml($label) ?></h2>
+                <ul class="kramkit-seo-links" role="list">
+                    <?php foreach ($links as $link): ?>
+                        <li>
+                            <a href="<?= $escaper->escapeUrl($link['url']) ?>">
+                                <bdi><?= $escaper->escapeHtml($link['title']) ?></bdi>
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </section>
+        <?php endif; ?>
+    <?php endforeach; ?>
+</div>

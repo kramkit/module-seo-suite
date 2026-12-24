@@ -1,0 +1,91 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \KramKit\SeoSuite\Block\Adminhtml\RetiredPaths $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$filters = $block->filters();
+$listing = $block->listing($filters);
+$stores = $block->stores();
+$permitsEdit = $block->canEdit();
+$states = ['' => __('Any Status'), 'enabled' => __('Enabled'), 'disabled' => __('Switched off'), 'expired' => __('Expired')];
+$now = gmdate('Y-m-d H:i:s');
+?>
+<p><?= $escaper->escapeHtml(__('Review captured storefront paths and their redirect history.')) ?></p>
+<form class="kk-toolbar" method="get" action="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/retired/index')) ?>">
+    <label for="retired-q"><?= $escaper->escapeHtml(__('Source path')) ?></label>
+    <input class="admin__control-text" id="retired-q" name="q" type="search" maxlength="100"
+           value="<?= $escaper->escapeHtmlAttr($filters['q']) ?>">
+    <label for="retired-store"><?= $escaper->escapeHtml(__('Selected store view')) ?></label>
+    <select class="admin__control-select" id="retired-store" name="store">
+        <option value="0"><?= $escaper->escapeHtml(__('All Store Views')) ?></option>
+        <?php foreach ($stores as $storeId => $name): ?>
+            <option value="<?= (int) $storeId ?>" <?= $storeId === $filters['store'] ? 'selected' : '' ?>>
+                <?= $escaper->escapeHtml($name) ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+    <label for="retired-state"><?= $escaper->escapeHtml(__('Redirect state')) ?></label>
+    <select class="admin__control-select" id="retired-state" name="state">
+        <?php foreach ($states as $state => $label): ?>
+            <option value="<?= $escaper->escapeHtmlAttr($state) ?>" <?= $state === $filters['state'] ? 'selected' : '' ?>>
+                <?= $escaper->escapeHtml($label) ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+    <button class="action-secondary" type="submit"><?= $escaper->escapeHtml(__('Show Results')) ?></button>
+</form>
+<div class="admin__data-grid-wrap">
+    <table class="data-grid">
+        <thead>
+            <tr>
+                <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Source path')) ?></th>
+                <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Selected store view')) ?></th>
+                <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Redirect state')) ?></th>
+                <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Redirect responses')) ?></th>
+                <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Last response (UTC)')) ?></th>
+                <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Expires (UTC)')) ?></th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($listing['rows'] as $row): ?>
+                <?php
+                $store = (int) $row['store_id'];
+                $source = (string) $row['request_path'];
+                $state = $row['expires_at'] <= $now ? 'expired' : ($row['is_active'] ? 'enabled' : 'disabled');
+                $edit = $block->getUrl('kramkitseo/retired/edit', ['store' => $store, '_query' => ['source' => $source]]);
+                ?>
+                <tr>
+                    <th scope="row">
+                        <?php if ($permitsEdit): ?>
+                            <a href="<?= $escaper->escapeUrl($edit) ?>"><?= $escaper->escapeHtml('/' . $source) ?></a>
+                        <?php else: ?>
+                            <?= $escaper->escapeHtml('/' . $source) ?>
+                        <?php endif; ?>
+                    </th>
+                    <td><?= $escaper->escapeHtml($stores[$store] ?? (string) $store) ?></td>
+                    <td><?= $escaper->escapeHtml($states[$state]) ?></td>
+                    <td><?= (int) $row['hit_count'] ?></td>
+                    <td><?= $escaper->escapeHtml($row['last_hit_at'] ?? '—') ?></td>
+                    <td><?= $escaper->escapeHtml($row['expires_at']) ?></td>
+                </tr>
+            <?php endforeach; ?>
+            <?php if ($listing['rows'] === []): ?>
+                <tr><td colspan="6"><?= $escaper->escapeHtml(__('No retired URLs match these filters.')) ?></td></tr>
+            <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+<nav class="kk-toolbar" aria-label="<?= $escaper->escapeHtmlAttr(__('Retired product URLs')) ?>">
+    <?php if ($listing['page'] > 1): ?>
+        <a href="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/retired/index', ['p' => $listing['page'] - 1] + $filters)) ?>">
+            <?= $escaper->escapeHtml(__('Previous')) ?>
+        </a>
+    <?php endif; ?>
+    <span><?= $escaper->escapeHtml(__('Page %1 of %2', $listing['page'], $listing['pages'])) ?></span>
+    <?php if ($listing['page'] < $listing['pages']): ?>
+        <a href="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/retired/index', ['p' => $listing['page'] + 1] + $filters)) ?>">
+            <?= $escaper->escapeHtml(__('Next')) ?>
+        </a>
+    <?php endif; ?>
+</nav>

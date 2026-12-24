@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \KramKit\SeoSuite\Block\Faq\Voting $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$counts = $block->counts();
+?>
+<p><?= $escaper->escapeHtml(__('%1 of %2 votes marked this answer helpful.', $counts['up'], $counts['total'])) ?></p>
+<form method="post" action="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/faq/vote', ['_nosid' => true])) ?>">
+    <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="answer" value="<?= $block->answerId() ?>">
+    <button type="submit" name="choice" value="yes"><?= $escaper->escapeHtml(__('Helpful')) ?></button>
+    <button type="submit" name="choice" value="no"><?= $escaper->escapeHtml(__('Not Helpful')) ?></button>
+</form>

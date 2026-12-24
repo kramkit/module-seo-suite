@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <fieldset name="kramkit_seo" sortOrder="36">
+        <settings><collapsible>true</collapsible><label translate="true">KramKit SEO Suite</label></settings>
+        <field name="kramkit_seo_canonical" sortOrder="20" formElement="input">
+            <argument name="data" xsi:type="array"><item name="config" xsi:type="array"><item name="source" xsi:type="string">page</item></item></argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Canonical URL</label>
+                <dataScope>kramkit_seo_canonical</dataScope>
+            </settings>
+        </field>
+        <field name="kramkit_seo_robots" sortOrder="30" formElement="select">
+            <argument name="data" xsi:type="array"><item name="config" xsi:type="array"><item name="source" xsi:type="string">page</item></item></argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Meta Robots</label>
+                <dataScope>kramkit_seo_robots</dataScope>
+            </settings>
+            <formElements><select><settings><options class="KramKit\SeoSuite\Model\Source\Robots"/></settings></select></formElements>
+        </field>
+        <field name="kramkit_seo_exclude" sortOrder="40" formElement="multiselect">
+            <argument name="data" xsi:type="array"><item name="config" xsi:type="array"><item name="source" xsi:type="string">page</item></item></argument>
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Exclude From</label>
+                <dataScope>kramkit_seo_exclude</dataScope>
+            </settings>
+            <formElements><multiselect><settings><options class="KramKit\SeoSuite\Model\Source\Exclusions"/></settings></multiselect></formElements>
+        </field>
+    </fieldset>
+</form>

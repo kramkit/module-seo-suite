@@ -1,0 +1,107 @@
+{
+    "kramkit_seo_deleted_redirect": {
+        "column": {
+            "is_active": true,
+            "override_category_id": true,
+            "hit_count": true,
+            "last_hit_at": true,
+            "revision": true
+        }
+    },
+    "kramkit_seo_faq_target": {
+        "constraint": {
+            "PRIMARY": true
+        },
+        "index": {
+            "KRAMKIT_SEO_FAQ_TARGET_TARGET_TYPE_TARGET_VALUE": true
+        }
+    },
+    "kramkit_seo_impact_scan": {
+        "column": {
+            "scan_id": true,
+            "scan_token": true,
+            "user_id": true,
+            "store_id": true,
+            "signature": true,
+            "section": true,
+            "cursor_id": true,
+            "checked": true,
+            "expires_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_SEO_IMPACT_SCAN_SCAN_TOKEN": true
+        },
+        "index": {
+            "KRAMKIT_SEO_IMPACT_SCAN_EXPIRES_AT": true
+        }
+    },
+    "kramkit_seo_impact_value": {
+        "column": {
+            "scan_id": true,
+            "entity_type": true,
+            "entity_id": true,
+            "field_name": true,
+            "digest": true,
+            "sample": true,
+            "request_path": true,
+            "group_size": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_SEO_IMPACT_VALUE_SCAN_ID_KRAMKIT_SEO_IMPACT_SCAN_SCAN_ID": true
+        },
+        "index": {
+            "KRAMKIT_SEO_IMPACT_VALUE_SCAN_ID_FIELD_NAME_DIGEST": true
+        }
+    },
+    "kramkit_seo_repair_run": {
+        "column": {
+            "plan_key": true,
+            "user_id": true,
+            "store_id": true,
+            "status": true,
+            "items": true,
+            "context": true,
+            "revision": true,
+            "checked": true,
+            "applied": true,
+            "restored": true,
+            "fingerprint": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        },
+        "index": {
+            "KRAMKIT_SEO_REPAIR_RUN_USER_ID_UPDATED_AT": true,
+            "KRAMKIT_SEO_REPAIR_RUN_STATUS_UPDATED_AT": true
+        }
+    },
+    "kramkit_seo_repair_page": {
+        "column": {
+            "plan_key": true,
+            "ordinal": true,
+            "position": true,
+            "payload": true,
+            "checksum": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_SEO_REPAIR_PAGE_PLAN_KEY_POSITION": true,
+            "KRAMKIT_SEO_REPAIR_PAGE_PLAN_KEY_KRAMKIT_SEO_REPAIR_RUN_PLAN_KEY": true
+        }
+    },
+    "kramkit_seo_repair_value": {
+        "column": {
+            "plan_key": true,
+            "digest": true,
+            "hits": true,
+            "keeper": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_SEO_REPAIR_VALUE_PLAN_KEY_KRAMKIT_SEO_REPAIR_RUN_PLAN_KEY": true
+        }
+    }
+}

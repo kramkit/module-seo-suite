@@ -1,0 +1,182 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \KramKit\SeoSuite\Block\Adminhtml\Faq $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$kind = $block->kind();
+$isGroup = $kind === 'group';
+$id = $block->recordId();
+$record = $id === null ? false : $block->record($id);
+$scope = $block->filters()['store'];
+$back = $block->getUrl('kramkitseo/faq/index', ['kind' => $kind, 'store' => $scope]);
+$statuses = ['active' => __('Visible'), 'inactive' => __('Inactive'), 'pending' => __('Pending Review'), 'rejected' => __('Rejected')];
+?>
+<p><a href="<?= $escaper->escapeUrl($back) ?>"><?= $escaper->escapeHtml(__('Back to FAQ Records')) ?></a></p>
+<?php if ($record === false): ?>
+    <p class="message message-notice"><?= $escaper->escapeHtml(__('This FAQ record no longer exists.')) ?></p>
+<?php else: ?>
+    <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/faq/save')) ?>">
+        <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+        <input type="hidden" name="store" value="<?= $escaper->escapeHtmlAttr((string) $scope) ?>">
+        <input type="hidden" name="kind" value="<?= $escaper->escapeHtmlAttr($kind) ?>">
+        <input type="hidden" name="id" value="<?= (int) $id ?>">
+        <div class="admin__fieldset kk-panel">
+            <?php if (!empty($record['submitted'])): ?>
+                <p><?= $escaper->escapeHtml(__('Customer question from %1 %2', $record['target_type'], $record['target_value'])) ?></p>
+            <?php endif ?>
+            <div class="admin__field">
+                <label class="admin__field-label" for="faq-content"><?= $escaper->escapeHtml($isGroup ? __('Block Title') : __('FAQ Text')) ?></label>
+                <div class="admin__field-control">
+                    <textarea class="admin__control-textarea" rows="<?= $kind === 'answer' ? 6 : 2 ?>"
+                              id="faq-content" name="content" maxlength="<?= $kind === 'answer' ? 10000 : 255 ?>"
+                              required><?= $escaper->escapeHtml((string) ($record['title'] ?? $record['content'] ?? '')) ?></textarea>
+                </div>
+            </div>
+            <div class="admin__field">
+                <label class="admin__field-label" for="faq-scope"><?= $escaper->escapeHtml(__('Store Scope')) ?></label>
+                <div class="admin__field-control">
+                    <select class="admin__control-select" id="faq-scope" name="store_id">
+                        <?php foreach ($block->labels() as $storeId => $label): ?>
+                            <option value="<?= (int) $storeId ?>" <?= (int) ($record['store_id'] ?? 0) === $storeId ? 'selected' : '' ?>>
+                                <?= $escaper->escapeHtml($label) ?>
+                            </option>
+                        <?php endforeach ?>
+                    </select>
+                </div>
+            </div>
+            <?php $local = $block->translations($id, $record); ?>
+            <details class="kk-fold" <?= $local ? 'open' : '' ?>>
+                <summary><?= $escaper->escapeHtml(__('Store translations')) ?></summary>
+                <p><?= $escaper->escapeHtml(__('Leave a translation blank to use the original text.')) ?></p>
+                <?php foreach ($block->labels() as $view => $name): ?>
+                    <?php if (!$view) { continue; } ?>
+                    <label class="kk-language">
+                        <strong><?= $escaper->escapeHtml($name) ?></strong>
+                        <textarea class="admin__control-textarea" rows="<?= $kind === 'answer' ? 4 : 2 ?>"
+                                  name="localized[<?= (int) $view ?>]" maxlength="<?= $kind === 'answer' ? 10000 : 255 ?>"
+                            ><?= $escaper->escapeHtml($local[$view] ?? '') ?></textarea>
+                    </label>
+                <?php endforeach ?>
+                <input type="hidden" name="view_count" value="<?= count($block->labels()) - 1 ?>">
+            </details>
+            <?php if ($isGroup): ?>
+                <?php
+                $items = array_map(static fn (array $item): string => implode(':', $item), $record['items'] ?? []);
+                $targets = array_map(static fn (array $target): string => implode(':', $target), $record['targets'] ?? []);
+                ?>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="faq-order"><?= $escaper->escapeHtml(__('Display position')) ?></label>
+                    <div class="admin__field-control">
+                        <input class="admin__control-text" id="faq-order" name="sort_order" type="number"
+                               min="0" max="65535" value="<?= $escaper->escapeHtmlAttr((string) ($record['sort_order'] ?? 0)) ?>">
+                    </div>
+                </div>
+                <div class="admin__field">
+                    <div class="admin__field-control kk-checks">
+                        <label><input type="checkbox" name="is_active" value="1" <?= !empty($record['is_active']) ? 'checked' : '' ?>>
+                            <?= $escaper->escapeHtml(__('Active FAQ Block')) ?>
+                        </label>
+                        <label><input type="checkbox" name="on_landing" value="1" <?= !empty($record['on_landing']) ? 'checked' : '' ?>>
+                            <?= $escaper->escapeHtml(__('Show on FAQ Landing Page')) ?>
+                        </label>
+                    </div>
+                </div>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="faq-items"><?= $escaper->escapeHtml(__('Question and Answer Pairs')) ?></label>
+                    <div class="admin__field-control">
+                        <div class="kk-pairs" data-mage-init='{"KramKit_SeoSuite/js/pairs":{}}'>
+                            <textarea class="admin__control-textarea" rows="6" id="faq-items" name="items"
+                                ><?= $escaper->escapeHtml($record['_form_items'] ?? implode("\n", $items)) ?></textarea>
+                            <p data-notation><?= $escaper->escapeHtml(__('Use one question ID:answer ID:sort order:active per line, for example 12:24:10:1.')) ?></p>
+                            <?php foreach (['question', 'answer'] as $entryType): ?>
+                                <datalist id="kk-<?= $escaper->escapeHtmlAttr($entryType) ?>">
+                                    <?php foreach ($block->suggestions($entryType) as $entryId => $snippet): ?>
+                                        <option value="<?= (int) $entryId ?>" label="<?= $escaper->escapeHtmlAttr($snippet) ?>"></option>
+                                    <?php endforeach ?>
+                                </datalist>
+                            <?php endforeach ?>
+                            <div data-items></div>
+                            <button class="action-secondary" type="button" data-add hidden><?= $escaper->escapeHtml(__('Add pair')) ?></button>
+                            <template>
+                                <div class="kk-pair">
+                                    <label><?= $escaper->escapeHtml(__('Question ID')) ?>
+                                        <input type="text" inputmode="numeric" pattern="[1-9][0-9]*" required
+                                               class="admin__control-text" list="kk-question" data-question>
+                                        <small></small>
+                                    </label>
+                                    <label><?= $escaper->escapeHtml(__('Answer ID')) ?>
+                                        <input type="text" inputmode="numeric" pattern="[1-9][0-9]*" required
+                                               class="admin__control-text" list="kk-answer" data-answer>
+                                        <small></small>
+                                    </label>
+                                    <label><?= $escaper->escapeHtml(__('Display position')) ?>
+                                        <input type="number" min="0" max="65535" required class="admin__control-text" data-order>
+                                    </label>
+                                    <label><input type="checkbox" data-active> <?= $escaper->escapeHtml(__('Visible')) ?></label>
+                                    <button type="button" data-remove><?= $escaper->escapeHtml(__('Remove pair')) ?></button>
+                                </div>
+                            </template>
+                        </div>
+                        <div class="kk-toolbar">
+                            <a href="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/faq/index', ['kind' => 'question', 'store' => $scope])) ?>"
+                               target="_blank" rel="noopener"><?= $escaper->escapeHtml(__('Look Up Questions')) ?></a>
+                            <a href="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/faq/index', ['kind' => 'answer', 'store' => $scope])) ?>"
+                               target="_blank" rel="noopener"><?= $escaper->escapeHtml(__('Look Up Answers')) ?></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="faq-targets"><?= $escaper->escapeHtml(__('Page Assignments')) ?></label>
+                    <div class="admin__field-control">
+                        <textarea class="admin__control-textarea" rows="6" id="faq-targets" name="targets"
+                                  ><?= $escaper->escapeHtml($record['_form_targets'] ?? implode("\n", $targets)) ?></textarea>
+                        <p><?= $escaper->escapeHtml(__('Use one assignment per line: product:ID, category:ID, cms:ID, or path:/path.')) ?></p>
+                    </div>
+                </div>
+            <?php else: ?>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="faq-status"><?= $escaper->escapeHtml(__('Review state')) ?></label>
+                    <div class="admin__field-control">
+                        <select class="admin__control-select" id="faq-status" name="status">
+                            <?php foreach ($statuses as $key => $label): ?>
+                                <option value="<?= $escaper->escapeHtmlAttr($key) ?>" <?= ($record['status'] ?? 'inactive') === $key ? 'selected' : '' ?>>
+                                    <?= $escaper->escapeHtml($label) ?>
+                                </option>
+                            <?php endforeach ?>
+                        </select>
+                    </div>
+                </div>
+            <?php endif ?>
+        </div>
+        <button class="action-primary" type="submit"><?= $escaper->escapeHtml(__('Save FAQ Record')) ?></button>
+    </form>
+    <?php if ($id > 0): ?>
+        <?php $translationStores = $block->translationStores($record); ?>
+        <?php if ($translationStores !== []): ?>
+            <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/faq/translate')) ?>">
+                <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+                <input type="hidden" name="store" value="<?= $escaper->escapeHtmlAttr((string) $scope) ?>">
+                <input type="hidden" name="kind" value="<?= $escaper->escapeHtmlAttr($kind) ?>">
+                <input type="hidden" name="id" value="<?= (int) $id ?>">
+                <label for="faq-translate-store"><?= $escaper->escapeHtml(__('Translation Store View')) ?></label>
+                <select id="faq-translate-store" name="translate_store" class="admin__control-select">
+                    <?php foreach ($translationStores as $storeId => $label): ?>
+                        <option value="<?= (int) $storeId ?>"><?= $escaper->escapeHtml($label) ?></option>
+                    <?php endforeach ?>
+                </select>
+                <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Generate FAQ Translation Draft')) ?></button>
+            </form>
+        <?php endif ?>
+        <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/faq/delete')) ?>">
+            <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+            <input type="hidden" name="store" value="<?= $escaper->escapeHtmlAttr((string) $scope) ?>">
+            <input type="hidden" name="kind" value="<?= $escaper->escapeHtmlAttr($kind) ?>">
+            <input type="hidden" name="id" value="<?= (int) $id ?>">
+            <p><label><input type="checkbox" name="confirm_delete" value="1" required>
+                <?= $escaper->escapeHtml(__('Confirm permanent deletion')) ?></label></p>
+            <button class="action-secondary" type="submit"><?= $escaper->escapeHtml(__('Delete FAQ Record')) ?></button>
+        </form>
+    <?php endif ?>
+<?php endif ?>

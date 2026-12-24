@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="catalog_product_save_before">
+        <observer name="kramkit_validate_catalog_product" instance="KramKit\SeoSuite\Observer\ValidateEntity"/>
+    </event>
+    <event name="catalog_category_save_before">
+        <observer name="kramkit_validate_catalog_category" instance="KramKit\SeoSuite\Observer\ValidateEntity"/>
+    </event>
+    <event name="cms_page_save_before">
+        <observer name="kramkit_validate_cms_page" instance="KramKit\SeoSuite\Observer\ValidateEntity"/>
+    </event>
+    <event name="catalog_product_save_commit_after">
+        <observer name="kramkit_llms_refresh" instance="KramKit\SeoSuite\Observer\PublicationChanged"/>
+    </event>
+    <event name="catalog_product_delete_commit_after">
+        <observer name="kramkit_llms_refresh" instance="KramKit\SeoSuite\Observer\PublicationChanged"/>
+    </event>
+    <event name="catalog_category_save_commit_after">
+        <observer name="kramkit_llms_refresh" instance="KramKit\SeoSuite\Observer\PublicationChanged"/>
+    </event>
+    <event name="catalog_category_delete_commit_after">
+        <observer name="kramkit_llms_refresh" instance="KramKit\SeoSuite\Observer\PublicationChanged"/>
+    </event>
+    <event name="cms_page_save_commit_after">
+        <observer name="kramkit_llms_refresh" instance="KramKit\SeoSuite\Observer\PublicationChanged"/>
+    </event>
+    <event name="cms_page_delete_commit_after">
+        <observer name="kramkit_llms_refresh" instance="KramKit\SeoSuite\Observer\PublicationChanged"/>
+    </event>
+    <event name="model_delete_before">
+        <observer name="kramkit_keep_source" instance="KramKit\SeoSuite\Observer\PreserveSource"/>
+    </event>
+</config>

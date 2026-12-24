@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="kramkit_seo_inspect" xsi:type="object">KramKit\SeoSuite\Console\LlmsInspect</item>
+                <item name="kramkit_seo_rules_check" xsi:type="object">KramKit\SeoSuite\Console\RuleCheck</item>
+                <item name="kramkit_seo_verify" xsi:type="object">KramKit\SeoSuite\Console\Verify</item>
+                <item name="kramkit_seo_audit" xsi:type="object">KramKit\SeoSuite\Console\Audit</item>
+                <item name="kramkit_seo_links" xsi:type="object">KramKit\SeoSuite\Console\LinkRules</item>
+                <item name="kramkit_seo_llms_generate" xsi:type="object">KramKit\SeoSuite\Console\LlmsGenerateCommand</item>
+                <item name="kramkit_seo_llms_stats" xsi:type="object">KramKit\SeoSuite\Console\LlmsStatsCommand</item>
+                <item name="kramkit_seo_faq_transfer" xsi:type="object">KramKit\SeoSuite\Console\FaqTransfer</item>
+                <item name="kramkit_seo_faq_translate" xsi:type="object">KramKit\SeoSuite\Console\FaqTranslate</item>
+                <item name="kramkit_seo_landing" xsi:type="object">KramKit\SeoSuite\Console\LandingTemplates</item>
+                <item name="kramkit_seo_templates" xsi:type="object">KramKit\SeoSuite\Console\Templates</item>
+                <item name="kramkit_seo_sitemap_export" xsi:type="object">KramKit\SeoSuite\Console\RichSitemapCommand</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Sitemap\Model\ItemProvider\Composite">
+        <plugin name="kramkit_seo_sitemap" type="KramKit\SeoSuite\Model\Sitemap\XmlItems"/>
+    </type>
+    <type name="Magento\CatalogUrlRewrite\Observer\ProductProcessUrlRewriteRemovingObserver">
+        <plugin name="kramkit_seo_capture" type="KramKit\SeoSuite\Plugin\Link\CaptureDeleted"/>
+    </type>
+    <type name="Magento\Sitemap\Model\Batch\Sitemap">
+        <arguments>
+            <argument name="productConfigReader" xsi:type="object">KramKit\SeoSuite\Model\Sitemap\BatchProductConfigReader</argument>
+        </arguments>
+        <plugin name="kramkit_seo_batch_0" type="KramKit\SeoSuite\Model\Sitemap\BatchItems" sortOrder="20"/>
+    </type>
+    <type name="Magento\Sitemap\Model\ItemProvider\StoreUrl">
+        <plugin name="kramkit_seo_batch_1" type="KramKit\SeoSuite\Model\Sitemap\BatchItems" sortOrder="20"/>
+    </type>
+    <type name="Magento\Sitemap\Model\ItemProvider\Category">
+        <plugin name="kramkit_seo_batch_2" type="KramKit\SeoSuite\Model\Sitemap\BatchItems" sortOrder="20"/>
+    </type>
+    <type name="Magento\Sitemap\Model\ItemProvider\CmsPage">
+        <plugin name="kramkit_seo_batch_3" type="KramKit\SeoSuite\Model\Sitemap\BatchItems" sortOrder="20"/>
+    </type>
+    <type name="Magento\Sitemap\Model\ResourceModel\Catalog\Batch\Product">
+        <plugin name="kramkit_seo_resources_4" type="KramKit\SeoSuite\Model\Sitemap\XmlResources" sortOrder="10"/>
+        <plugin name="kramkit_seo_batch_4" type="KramKit\SeoSuite\Model\Sitemap\BatchItems" sortOrder="20"/>
+    </type>
+    <type name="Magento\Sitemap\Model\ResourceModel\Catalog\Category">
+        <plugin name="kramkit_seo_category_images" type="KramKit\SeoSuite\Model\Sitemap\CategoryImages" sortOrder="15"/>
+        <plugin name="kramkit_seo_resources_5" type="KramKit\SeoSuite\Model\Sitemap\XmlResources" sortOrder="10"/>
+    </type>
+    <type name="Magento\Sitemap\Model\ResourceModel\Catalog\Product">
+        <plugin name="kramkit_seo_resources_6" type="KramKit\SeoSuite\Model\Sitemap\XmlResources" sortOrder="10"/>
+    </type>
+    <type name="Magento\Sitemap\Model\ResourceModel\Cms\Page">
+        <plugin name="kramkit_seo_resources_7" type="KramKit\SeoSuite\Model\Sitemap\XmlResources" sortOrder="10"/>
+    </type>
+    <type name="Magento\Config\Model\Config\TypePool">
+        <arguments>
+            <argument name="sensitive" xsi:type="array">
+                <item name="kramkit_seo/draft/openai_key" xsi:type="string">1</item>
+                <item name="kramkit_seo/draft/gemini_key" xsi:type="string">1</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="KramKit\SeoSuite\Model\Sitemap\Publication">
+        <arguments>
+            <argument name="remoteFilesystem" xsi:type="object">fullRemoteFilesystem</argument>
+        </arguments>
+    </type>
+    <preference for="KramKit\SeoSuite\Api\FaqInterface" type="KramKit\SeoSuite\Model\Faq\StorefrontApi"/>
+    <preference for="KramKit\SeoSuite\Api\FaqManagementInterface" type="KramKit\SeoSuite\Model\Faq\AdminApi"/>
+    <type name="KramKit\SeoSuite\Model\Link\EntityPaths">
+        <arguments>
+            <argument name="hierarchy" xsi:type="object">KramKit\SeoSuite\Model\Url\CmsHierarchy</argument>
+            <argument name="address" xsi:type="object">KramKit\SeoSuite\Model\Url\Address</argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="faq" translate="label" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Shopper help and answers</label>
+        <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Enable Managed FAQ</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="title" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Heading above the questions</label>
+        </field>
+        <field id="description" translate="label" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Introduction for visitors</label>
+        </field>
+        <field id="show_block_titles" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Display collection headings</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="landing" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Enable FAQ Landing Page</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="search" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Let visitors search questions</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="submissions" translate="label" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Allow Customer Questions for Review</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="votes" translate="label" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Allow FAQ Answer Votes</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="single_open" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Expand One FAQ Question at a Time</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="answers_open" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Start with every answer visible</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="open_first" translate="label" type="select" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Start with the first answer visible</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="visible_answers" translate="label comment" type="text" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>FAQ Answers Before More Answers</label>
+            <comment>Set zero to show all answers when a question is expanded.</comment>
+            <validate>validate-digits</validate>
+        </field>
+        <field id="schema" translate="label" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Mark up visible answers for search engines</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="cache_lifetime" translate="label comment" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Seconds to reuse question results</label>
+            <backend_model>KramKit\SeoSuite\Model\Faq\ConfigBackend</backend_model>
+            <comment>Set zero to disable cached FAQ queries. Maximum: 86400 seconds.</comment>
+        </field>
+        <field id="inline_cms" translate="label" type="select" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Show FAQ Assignments on CMS Page Forms</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="inline_category" translate="label" type="select" sortOrder="160" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Show FAQ Assignments on Category Forms</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="inline_product" translate="label" type="select" sortOrder="170" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Show FAQ Assignments on Product Forms</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="translation_drafts" translate="label comment" type="select" sortOrder="180" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Enable FAQ Translation Drafts</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <comment>Uses the approved Content Suggestions provider. An editor must request and review each translation.</comment>
+        </field>
+        <field id="model" translate="label comment" type="text" sortOrder="190" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>FAQ Translation Model ID</label>
+            <backend_model>KramKit\SeoSuite\Model\Faq\ConfigBackend</backend_model>
+            <comment>Leave empty to use the approved Content Suggestions model.</comment>
+        </field>
+        <field id="system_context" translate="label comment" type="textarea" sortOrder="200" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>FAQ Translation System Context</label>
+            <backend_model>KramKit\SeoSuite\Model\Faq\ConfigBackend</backend_model>
+            <comment>Describe the tone and terminology to use in translated answers.</comment>
+        </field>
+        <field id="prompt_template" translate="label comment" type="textarea" sortOrder="210" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>FAQ Translation Prompt Template</label>
+            <backend_model>KramKit\SeoSuite\Model\Faq\ConfigBackend</backend_model>
+            <comment>The service replaces {{content}} with the original and {{language}} with the chosen language.</comment>
+        </field>
+        <field id="temperature" translate="label comment" type="text" sortOrder="220" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>FAQ Translation Temperature</label>
+            <backend_model>KramKit\SeoSuite\Model\Faq\ConfigBackend</backend_model>
+            <comment>Set between 0 and 2 for models supporting temperature.</comment>
+        </field>
+        <field id="max_tokens" translate="label comment" type="text" sortOrder="230" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>FAQ Translation Maximum Output Tokens</label>
+            <backend_model>KramKit\SeoSuite\Model\Faq\ConfigBackend</backend_model>
+            <comment>Set between 16 and 4096.</comment>
+        </field>
+    </group>
+</include>

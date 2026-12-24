@@ -1,0 +1,71 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \KramKit\SeoSuite\Block\Adminhtml\RetiredPaths $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$row = $block->record();
+$store = $block->filters()['store'];
+?>
+<p>
+    <a href="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/retired/index', ['store' => $store])) ?>">
+        <?= $escaper->escapeHtml(__('Retired product URLs')) ?>
+    </a>
+</p>
+<?php if ($row === null): ?>
+    <p class="message message-notice"><?= $escaper->escapeHtml(__('This retired URL no longer exists.')) ?></p>
+<?php else: ?>
+    <div class="kk-panel">
+        <h2><?= $escaper->escapeHtml('/' . $row['request_path']) ?></h2>
+        <p><?= $escaper->escapeHtml($block->stores()[$store] ?? (string) $store) ?></p>
+        <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/retired/save')) ?>">
+            <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+            <input type="hidden" name="store" value="<?= (int) $store ?>">
+            <input type="hidden" name="source" value="<?= $escaper->escapeHtmlAttr($row['request_path']) ?>">
+            <input type="hidden" name="revision" value="<?= $escaper->escapeHtmlAttr($row['revision']) ?>">
+            <div class="admin__fieldset kk-fields">
+                <div>
+                    <label for="retired-enabled"><?= $escaper->escapeHtml(__('Redirect state')) ?></label>
+                    <select class="admin__control-select" id="retired-enabled" name="enabled">
+                        <option value="1" <?= $row['is_active'] ? 'selected' : '' ?>>
+                            <?= $escaper->escapeHtml(__('Enabled')) ?>
+                        </option>
+                        <option value="0" <?= $row['is_active'] ? '' : 'selected' ?>>
+                            <?= $escaper->escapeHtml(__('Switched off')) ?>
+                        </option>
+                    </select>
+                </div>
+                <div>
+                    <label for="retired-category"><?= $escaper->escapeHtml(__('Destination category ID')) ?></label>
+                    <input class="admin__control-text" id="retired-category" name="category" type="number" min="1"
+                           max="4294967295" aria-describedby="retired-category-note"
+                           value="<?= (int) $row['override_category_id'] ?: '' ?>">
+                    <p id="retired-category-note">
+                        <?= $escaper->escapeHtml(__('Leave blank to use the store view’s automatic destination.')) ?>
+                    </p>
+                </div>
+                <p><?= $escaper->escapeHtml(__('Automatic category IDs: %1 and %2.', (int) $row['category_id'], (int) $row['fallback_category_id'])) ?></p>
+                <?php if ($row['expires_at'] <= gmdate('Y-m-d H:i:s')): ?>
+                    <p class="message message-notice"><?= $escaper->escapeHtml(__('This retired URL has expired.')) ?></p>
+                <?php endif; ?>
+                <div>
+                    <button class="action-primary" type="submit" name="operation" value="save">
+                        <?= $escaper->escapeHtml(__('Save Changes')) ?>
+                    </button>
+                </div>
+            </div>
+            <details class="kk-fold">
+                <summary><?= $escaper->escapeHtml(__('Remove retired URL')) ?></summary>
+                <p>
+                    <label>
+                        <input type="checkbox" name="confirm" value="1">
+                        <?= $escaper->escapeHtml(__('Confirm removal of this retired URL.')) ?>
+                    </label>
+                </p>
+                <button class="action-secondary" type="submit" name="operation" value="remove" formnovalidate>
+                    <?= $escaper->escapeHtml(__('Remove retired URL')) ?>
+                </button>
+            </details>
+        </form>
+    </div>
+<?php endif; ?>

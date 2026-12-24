@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="kramkit_seo_faq_block" class="KramKit\SeoSuite\Block\Faq\Widget">
+        <label translate="true">KramKit FAQ Block</label>
+        <description translate="true">Show an existing, active FAQ block.</description>
+        <parameters>
+            <parameter name="faq_group_id" xsi:type="text" required="true" visible="true">
+                <label translate="true">FAQ Block ID</label>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>

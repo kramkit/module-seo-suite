@@ -1,0 +1,72 @@
+<?php
+/** @var \KramKit\SeoSuite\Block\Adminhtml\Overview $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$store = $block->selected();
+$labels = ['product' => __('Product page'), 'category' => __('Category'), 'cms' => __('CMS Page')];
+$issues = [
+    'missing' => __('Missing'), 'duplicate' => __('Duplicate'),
+    'too_long' => __('Too long'), 'too_short' => __('Too short')
+];
+?>
+<form class="kk-toolbar" method="get" action="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/overview/index')) ?>">
+    <label for="kk-scope"><?= $escaper->escapeHtml(__('Selected store view')) ?></label>
+    <select required class="admin__control-select" name="store" id="kk-scope">
+        <?php foreach ($block->stores() as $option): ?>
+            <option value="<?= (int) $option->getId() ?>" <?= $option->getId() == $store?->getId() ? 'selected' : '' ?>>
+                <?= $escaper->escapeHtml($option->getName() . ' · ' . $option->getCode()) ?>
+            </option>
+        <?php endforeach ?>
+    </select>
+    <button class="action-primary" type="submit"><?= $escaper->escapeHtml(__('Show Results')) ?></button>
+</form>
+<?php if (!$store): ?>
+    <p><?= $escaper->escapeHtml(__('Select an available metadata grid scope.')) ?></p>
+<?php else: ?>
+    <?php
+    $data = $block->snapshot($store);
+    $audit = fn(array $filter) => $block->getUrl('kramkitseo/audit/index', ['store' => (int) $store->getId()] + $filter);
+    ?>
+    <div class="kk-dashboard">
+        <section class="kk-hero">
+            <div>
+                <span class="kk-state"><?= $escaper->escapeHtml($data['enabled'] ? __('Storefront enabled') : __('Storefront disabled')) ?></span>
+                <h2><?= $escaper->escapeHtml(__('Stored metadata')) ?></h2>
+                <p><?= $escaper->escapeHtml(__('All visible products, categories and CMS pages in this store view.')) ?></p>
+            </div>
+            <div class="kk-total">
+                <strong><?= (int) $data['affected'] ?><small> / <?= (int) $data['count'] ?></small></strong>
+                <?= $escaper->escapeHtml(__('Pages with findings')) ?>
+            </div>
+        </section>
+        <section class="kk-panel">
+            <h2><?= $escaper->escapeHtml(__('Findings')) ?></h2>
+            <div class="kk-issue-list">
+                <?php foreach ($issues as $key => $label): ?>
+                    <a href="<?= $escaper->escapeUrl($audit(['issue' => $key])) ?>">
+                        <span><?= $escaper->escapeHtml($label) ?></span>
+                        <strong><?= (int) $data['issues'][$key] ?></strong>
+                    </a>
+                <?php endforeach ?>
+            </div>
+            <p><?= $escaper->escapeHtml(__('A page can appear in more than one group.')) ?></p>
+        </section>
+        <section class="kk-panel">
+            <h2><?= $escaper->escapeHtml(__('Pages with findings')) ?></h2>
+            <?php foreach ($labels as $key => $label): ?>
+                <?php $row = $data['types'][$key]; ?>
+                <a class="kk-distribution" href="<?= $escaper->escapeUrl($audit(['type' => $key])) ?>">
+                    <?= $escaper->escapeHtml($label) ?>
+                    <meter min="0" max="<?= max(1, $row['checked']) ?>" value="<?= (int) $row['affected'] ?>"
+                           aria-label="<?= $escaper->escapeHtmlAttr($label) ?>"></meter>
+                    <span><?= (int) $row['affected'] ?> / <?= (int) $row['checked'] ?></span>
+                </a>
+            <?php endforeach ?>
+        </section>
+    </div>
+    <div class="kk-toolbar">
+        <a class="action-primary" href="<?= $escaper->escapeUrl($audit([])) ?>"><?= $escaper->escapeHtml(__('Page checks')) ?></a>
+        <?php if ($data['canEdit']): ?>
+            <a class="action-secondary" href="<?= $escaper->escapeUrl($audit(['mode' => 'editor'])) ?>"><?= $escaper->escapeHtml(__('Metadata Grid')) ?></a>
+        <?php endif ?>
+    </div>
+<?php endif ?>

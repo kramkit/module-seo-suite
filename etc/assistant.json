@@ -1,0 +1,22 @@
+{
+    "acl": "KramKit_SeoSuite::config",
+    "cache_types": ["block_html", "full_page"],
+    "fields": {
+        "open_graph": {
+            "path": "kramkit_seo/markup/og",
+            "backend_model": "KramKit\\SeoSuite\\Model\\Config\\Backend",
+            "title": "Open Graph for Categories and CMS",
+            "scopes": ["default", "websites", "stores"],
+            "value": true,
+            "reason": "Show page titles, descriptions and images when category and CMS links are shared."
+        },
+        "x_share_previews": {
+            "path": "kramkit_seo/markup/twitter",
+            "backend_model": "KramKit\\SeoSuite\\Model\\Config\\Backend",
+            "title": "Share previews on X",
+            "scopes": ["default", "websites", "stores"],
+            "value": true,
+            "reason": "Give links shared on X a card with the page title and description and an image when available."
+        }
+    }
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="landing_profiles" translate="label" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Landing and Brand Profiles</label>
+        <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Enable Landing and Brand Profiles</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="profiles" translate="label comment" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Landing and Brand Profiles JSON</label>
+            <comment>Provide a JSON list with type, key, name, title and url_key. Use publish to make a generated page public.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Landing\ConfigBackend</backend_model>
+        </field>
+        <field id="scheduled" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Apply Profiles on Schedule</label>
+            <comment>Preview the affected CMS pages before the first automatic run.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+    </group>
+</include>

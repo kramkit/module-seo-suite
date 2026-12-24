@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <kramkit_seo>
+            <landing_profiles><enabled>0</enabled><scheduled>0</scheduled></landing_profiles>
+            <general>
+                <enabled>0</enabled>
+                <overwrite>0</overwrite>
+                <title_limit>0</title_limit>
+                <description_limit>0</description_limit>
+            </general>
+            <address>
+                <slash>native</slash><home>native</home><redirect>0</redirect><cms>auto</cms>
+                <preference>shortest</preference><product>root</product>
+            </address>
+            <llms_extra>
+                <fallback>1</fallback><interval>60</interval><retention>31</retention><cron_schedule>*/5 * * * *</cron_schedule>
+            </llms_extra>
+            <indexing>
+                <canonical>1</canonical>
+                <pager>1</pager>
+                <adjacent>0</adjacent>
+                <suppress>0</suppress>
+                <search>1</search>
+                <filters>0</filters>
+                <threshold>1</threshold>
+                <multiple>1</multiple>
+                <self>0</self>
+                <parent>0</parent>
+            </indexing>
+            <languages>
+                <website>1</website>
+                <cms_id>0</cms_id>
+            </languages>
+            <markup>
+                <website>0</website>
+                <pages>0</pages>
+                <product>0</product>
+                <variants>0</variants>
+                <reviews>0</reviews>
+                <og>0</og>
+                <twitter>0</twitter>
+            </markup>
+            <faq>
+                <enabled>0</enabled><landing>0</landing><schema>0</schema>
+                <inline_product>1</inline_product><inline_category>1</inline_category><inline_cms>1</inline_cms>
+            </faq>
+            <links>
+                <crosslinks_enabled>1</crosslinks_enabled><redirects_enabled>1</redirects_enabled>
+                <default_status>1</default_status><default_quota>1</default_quota><default_priority>50</default_priority>
+                <limit>3</limit><deleted_enabled>0</deleted_enabled><deleted_status>301</deleted_status><deleted_retention>30</deleted_retention><deleted_mode>product</deleted_mode><deleted_priority>0</deleted_priority></links>
+            <sitemap>
+                <html>0</html><html_show_categories>1</html_show_categories><html_show_products>1</html_show_products>
+                <html_show_pages>1</html_show_pages><html_stores>0</html_stores><html_sort>id</html_sort>
+                <html_depth>0</html_depth><xml>0</xml><xml_only_salable>0</xml_only_salable>
+                <xml_category_images>0</xml_category_images>
+                <xml_rich>0</xml_rich><xml_rich_hreflang>0</xml_rich_hreflang><xml_rich_video>0</xml_rich_video>
+            </sitemap>
+            <llms>
+                <enabled>0</enabled><full>0</full><manifest>0</manifest><only_salable>0</only_salable>
+                <full_sku>0</full_sku><full_price>0</full_price><full_availability>0</full_availability>
+                <full_image>0</full_image><links_only>0</links_only><categories>1</categories><products>1</products>
+                <pages>1</pages><limit>100</limit><refresh_hours>24</refresh_hours>
+                <statistics>0</statistics><robots>0</robots>
+            </llms>
+            <urls>
+                <filters>0</filters><pager>0</pager><redirect_query>0</redirect_query><reverse>0</reverse>
+                <breadcrumbs>0</breadcrumbs><filter_segment>l</filter_segment><page_segment>p</page_segment>
+                <breadcrumb_mode>native</breadcrumb_mode>
+            </urls>
+            <draft>
+                <enabled>0</enabled><provider>openai</provider><attempts>1</attempts>
+                <cron_schedule>*/5 * * * *</cron_schedule><retry_minutes>120</retry_minutes><quota_hours>24</quota_hours>
+                <variants>1</variants><retention>30</retention>
+                <openai_key backend_model="Magento\Config\Model\Config\Backend\Encrypted"/>
+                <gemini_key backend_model="Magento\Config\Model\Config\Backend\Encrypted"/>
+            </draft>
+            <bulk>
+                <enabled>0</enabled><cron_enabled>0</cron_enabled><cron_schedule>10 2 * * *</cron_schedule>
+            </bulk>
+        </kramkit_seo>
+    </default>
+</config>

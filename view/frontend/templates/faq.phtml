@@ -1,0 +1,14 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<section class="kramkit-seo-faq" aria-labelledby="kramkit-faq-title">
+    <h2 id="kramkit-faq-title"><?= $escaper->escapeHtml(__('Shopper help and answers')) ?></h2>
+    <?php foreach ($block->getData('questions') as $question => $answer): ?>
+        <details>
+            <summary><?= $escaper->escapeHtml($question) ?></summary>
+            <p><?= $escaper->escapeHtml($answer) ?></p>
+        </details>
+    <?php endforeach; ?>
+</section>
+<?= /* @noEscape */ \KramKit\SeoSuite\Plugin\FaqOutput::script((array) $block->getData('schema')) ?>

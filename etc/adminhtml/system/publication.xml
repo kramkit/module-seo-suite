@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="llms_extra" translate="label" sortOrder="190" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>File contents and delivery</label>
+        <field id="reviewed" translate="label" sortOrder="10" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>I checked what guests can see</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="section_links" translate="label" sortOrder="20" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Heading above custom links</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Publication</backend_model>
+        </field>
+        <field id="section_pages" translate="label" sortOrder="30" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Heading above page links</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Publication</backend_model>
+        </field>
+        <field id="limit_pages" translate="label" sortOrder="40" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Page entry cap</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Publication</backend_model>
+        </field>
+        <field id="section_categories" translate="label" sortOrder="50" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Heading above category links</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Publication</backend_model>
+        </field>
+        <field id="limit_categories" translate="label" sortOrder="60" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Category entry cap</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Publication</backend_model>
+        </field>
+        <field id="category_source" translate="label" sortOrder="70" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Category text for llms.txt</label>
+            <source_model>KramKit\SeoSuite\Model\Source\CategorySourceOptions</source_model>
+        </field>
+        <field id="full_category_source" translate="label" sortOrder="80" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Category text for llms-full.txt</label>
+            <source_model>KramKit\SeoSuite\Model\Source\FullCategorySourceOptions</source_model>
+        </field>
+        <field id="section_products" translate="label" sortOrder="90" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Heading above product links</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Publication</backend_model>
+        </field>
+        <field id="limit_products" translate="label" sortOrder="100" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Product entry cap</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Publication</backend_model>
+        </field>
+        <field id="order" translate="label" sortOrder="110" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Sort product links by</label>
+            <source_model>KramKit\SeoSuite\Model\Source\OrderOptions</source_model>
+        </field>
+        <field id="product_source" translate="label" sortOrder="120" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Product text for llms.txt</label>
+            <source_model>KramKit\SeoSuite\Model\Source\ProductSourceOptions</source_model>
+        </field>
+        <field id="full_product_source" translate="label" sortOrder="130" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Product text for llms-full.txt</label>
+            <source_model>KramKit\SeoSuite\Model\Source\FullProductSourceOptions</source_model>
+        </field>
+        <field id="category_labels" translate="label" sortOrder="140" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Include Category Names for Products</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="stock_label" translate="label" sortOrder="150" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Text for unavailable items</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Publication</backend_model>
+        </field>
+        <field id="attributes" translate="label" sortOrder="160" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Public Attribute Codes for Full Document</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Publication</backend_model>
+        </field>
+        <field id="fallback" translate="label" sortOrder="170" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Allow Description Fallback</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="summary" translate="label" sortOrder="180" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Characters per summary in llms.txt</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Publication</backend_model>
+        </field>
+        <field id="full_summary" translate="label" sortOrder="190" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Characters per summary in llms-full.txt</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Publication</backend_model>
+        </field>
+        <field id="header" translate="label" sortOrder="200" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Advertise Documents in HTTP Link</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="sitemap" translate="label" sortOrder="210" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>List Documents in XML Sitemap</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="jsonld" translate="label" sortOrder="220" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>List Documents in JSON-LD</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="gzip" translate="label" sortOrder="230" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Enable Gzip for Supported Clients</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="on_change" translate="label" sortOrder="240" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Rebuild when catalog data changes</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="interval" translate="label" sortOrder="250" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Minutes between rebuilds</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Publication</backend_model>
+        </field>
+        <field id="cron_schedule" translate="label" type="text" sortOrder="260" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Document Refresh Cron Schedule</label>
+            <backend_model>KramKit\SeoSuite\Model\Draft\ConfigBackend</backend_model>
+        </field>
+        <field id="retention" translate="label" sortOrder="270" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Days to keep traffic records</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Publication</backend_model>
+        </field>
+    </group>
+</include>

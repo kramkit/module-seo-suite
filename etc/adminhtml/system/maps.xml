@@ -1,0 +1,327 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="sitemap" translate="label" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Store directory and XML feeds</label>
+        <field id="html" translate="label" type="select" sortOrder="10"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Publish a directory for visitors</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="html_title" translate="label" type="text" sortOrder="20"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Sitemap Title</label>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="html_description" translate="label" type="text" sortOrder="30"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Search snippet for the directory</label>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="html_keywords" translate="label" type="text" sortOrder="40"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Directory keywords</label>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="html_sort" translate="label" type="select" sortOrder="50"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Sort Sitemap Links By</label>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+            <source_model>KramKit\SeoSuite\Model\Sitemap\SortOptions</source_model>
+        </field>
+        <field id="html_links" translate="label comment" type="textarea" sortOrder="60"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Custom directory entries</label>
+            <comment>One URL | label per line. Store-relative and absolute HTTP or HTTPS URLs are supported.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="html_stores" translate="label" type="select" sortOrder="70"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Link to Other Store Views</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="html_show_pages" translate="label" type="select" sortOrder="80"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>List links to CMS pages</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="html_exclude_pages" translate="label comment" type="textarea" sortOrder="90"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>HTML Content Page IDs to Exclude</label>
+            <comment>Separate IDs with commas or spaces.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="html_show_categories" translate="label" type="select" sortOrder="100"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>List category links</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="html_depth" translate="label comment" type="text" sortOrder="110"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Category levels to list</label>
+            <comment>0 shows all depths. Direct children of the store root are depth 1.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="html_exclude_categories" translate="label comment" type="textarea" sortOrder="120"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>HTML Category IDs to Exclude</label>
+            <comment>Separate IDs with commas or spaces.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="html_show_products" translate="label" type="select" sortOrder="130"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>List product links</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="html_exclude_products" translate="label comment" type="textarea" sortOrder="140"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>HTML Product IDs to Exclude</label>
+            <comment>Separate IDs with commas or spaces.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="xml" translate="label" type="select" sortOrder="150"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Extend Magento XML Sitemap</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="extra" translate="label comment" type="textarea" sortOrder="160"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Extra URLs for crawlers</label>
+            <comment>One store-relative path per line. Exclusions take precedence.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="extra_changefreq" translate="label" type="select" sortOrder="170"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Change Frequency for Additional XML URLs</label>
+            <source_model>KramKit\SeoSuite\Model\Sitemap\AdditionalFrequencyOptions</source_model>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="extra_priority" translate="label comment" type="text" sortOrder="180"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Priority for Additional XML URLs</label>
+            <comment>Leave blank to use 0.5. The sitemap writes one decimal place.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="exclude" translate="label comment" type="textarea" sortOrder="190"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>XML Paths to Exclude</label>
+            <comment>One exact store-relative path per line. Use / for the storefront homepage.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="xml_exclude_pages" translate="label comment" type="textarea" sortOrder="200"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>XML Content Page IDs to Exclude</label>
+            <comment>Separate IDs with commas or spaces.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="xml_exclude_categories" translate="label comment" type="textarea" sortOrder="210"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>XML Category IDs to Exclude</label>
+            <comment>Separate IDs with commas or spaces.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="xml_category_images" translate="label" type="select" sortOrder="220"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Attach images to category entries</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="xml_exclude_products" translate="label comment" type="textarea" sortOrder="230"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>XML Product IDs to Exclude</label>
+            <comment>Separate IDs with commas or spaces.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="xml_only_salable" translate="label comment" type="select" sortOrder="240"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Exclude Unavailable Products from XML</label>
+            <comment>Only list items shoppers can buy on this website.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="xml_blog_aheadworks" translate="label" type="select" sortOrder="250"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Aheadworks posts in the XML feed</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="xml_blog_mageplaza" translate="label" type="select" sortOrder="260"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Mageplaza posts in the XML feed</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="xml_blog_mirasvit" translate="label" type="select" sortOrder="270"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Mirasvit posts in the XML feed</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="xml_rich" translate="label" type="select" sortOrder="280"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Enable Rich XML Export</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="xml_rich_video" translate="label" type="select" sortOrder="290"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Add Product Videos to Rich XML Export</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="xml_rich_hreflang" translate="label" type="select" sortOrder="300"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Add Hreflang to Rich XML Export</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="xml_stylesheet" translate="label" type="select" sortOrder="310"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Apply a Browser Stylesheet to Rich XML</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="xml_rich_publish" translate="label comment" type="select" sortOrder="320"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Publish Rich XML Sitemap</label>
+            <comment>Publish a validated file under the media sitemap directory for this store view.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="xml_rich_remote" translate="label comment" type="select" sortOrder="330"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Publish Rich Sitemap to Magento Remote Storage</label>
+            <comment>Check that the media URL reaches the remote file before publishing.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="xml_rich_refresh_hours" translate="label comment" type="text" sortOrder="340"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Rich Sitemap Refresh Interval in Hours</label>
+            <comment>Leave blank for 24 hours. Enter 0 to publish manually only.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+    </group>
+    <group id="llms" translate="label" sortOrder="180" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>AI files</label>
+        <field id="enabled" translate="label" type="select" sortOrder="10"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Publish llms.txt</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="title" translate="label" type="text" sortOrder="20"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Heading at the top of each file</label>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="intro" translate="label" type="textarea" sortOrder="30"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Introduction</label>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="contact" translate="label" type="text" sortOrder="40"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Public Contact Information</label>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="links" translate="label comment" type="textarea" sortOrder="50"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Manual Links</label>
+            <comment>One store-relative URL | label per line.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="links_only" translate="label" type="select" sortOrder="60"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Use Only Manual Links</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="footer" translate="label comment" type="textarea" sortOrder="70"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Closing text in Markdown</label>
+            <comment>This content is published verbatim.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="full" translate="label" type="select" sortOrder="80"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Offer the expanded file (llms-full.txt)</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="full_image" translate="label" type="select" sortOrder="90"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Show Product Image URL in the Full Document</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="full_sku" translate="label" type="select" sortOrder="100"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Show SKU in the Full Document</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="full_availability" translate="label" type="select" sortOrder="110"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Show Salability in the Full Document</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="full_price" translate="label comment" type="select" sortOrder="120"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Show Indexed Guest Price in the Full Document</label>
+            <comment>The amount uses the website base currency and excludes storefront display adjustments.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="manifest" translate="label" type="select" sortOrder="130"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Publish LLMS Manifest</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="limit" translate="label comment" type="text" sortOrder="140"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Maximum Entries per Automatic Section</label>
+            <comment>Enter a value from 1 to 1000.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="pages" translate="label" type="select" sortOrder="150"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Include Content Pages</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="exclude_pages" translate="label comment" type="textarea" sortOrder="160"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Content Page IDs to Exclude</label>
+            <comment>Separate IDs with commas or spaces.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="categories" translate="label" type="select" sortOrder="170"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Include Categories</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="exclude_categories" translate="label comment" type="textarea" sortOrder="180"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Category IDs to Exclude</label>
+            <comment>Separate IDs with commas or spaces.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="products" translate="label" type="select" sortOrder="190"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>List items from the catalog</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="only_salable" translate="label" type="select" sortOrder="200"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Exclude Unavailable Products</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="exclude_products" translate="label comment" type="textarea" sortOrder="210"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Product IDs to Exclude</label>
+            <comment>Separate IDs with commas or spaces.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="refresh_hours" translate="label comment" type="text" sortOrder="220"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Refresh Interval in Hours</label>
+            <comment>Enter a value from 1 to 168.</comment>
+            <backend_model>KramKit\SeoSuite\Model\Sitemap\ConfigBackend</backend_model>
+        </field>
+        <field id="statistics" translate="label comment" type="select" sortOrder="230"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Count Requests for LLMS Documents</label>
+            <comment>Stores aggregate counts without IP addresses or raw user agent strings.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="robots" translate="label comment" type="select" sortOrder="240"
+               showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Mention Published Documents in Robots.txt</label>
+            <comment>Point readers to these files in robots.txt comments.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+    </group>
+</include>

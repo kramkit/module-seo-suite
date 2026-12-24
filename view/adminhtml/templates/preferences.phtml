@@ -1,0 +1,27 @@
+<?php
+/** @var \Magento\Framework\Escaper $escaper */
+$topics = [
+    'general audit' => __('Start here'),
+    'product category filtered cms home landing_profiles faq' => __('Page content'),
+    'indexing address urls languages links sitemap' => __('URLs and indexing'),
+    'markup markup_advanced llms llms_extra' => __('Structured data and AI'),
+    'draft bulk bulk_notifications extensions' => __('Automation'),
+    '*' => __('All settings')
+];
+?>
+<section class="kk-panel kk-search" hidden data-mage-init='{"KramKit_SeoSuite/js/preferences":{}}'>
+    <div role="group" class="kk-pills" aria-label="<?= $escaper->escapeHtmlAttr(__('Store rules')) ?>">
+        <?php foreach ($topics as $groups => $text): ?>
+            <button type="button" aria-pressed="false" data-groups="<?= $escaper->escapeHtmlAttr($groups) ?>">
+                <?= $escaper->escapeHtml($text) ?>
+            </button>
+        <?php endforeach ?>
+    </div>
+    <label for="kk-find"><?= $escaper->escapeHtml(__('Find a setting')) ?></label>
+    <div class="kk-toolbar">
+        <input id="kk-find" type="search" class="admin__control-text" maxlength="120" autocomplete="off" aria-controls="kk-matches">
+        <button type="button" class="action-secondary" data-clear><?= $escaper->escapeHtml(__('Clear')) ?></button>
+    </div>
+    <p role="status" data-empty hidden><?= $escaper->escapeHtml(__('No results match these filters.')) ?></p>
+    <div id="kk-matches"></div>
+</section>

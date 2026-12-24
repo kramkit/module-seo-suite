@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="address" translate="label" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Canonical Paths and Hierarchy</label>
+        <field id="product" translate="label" sortOrder="10" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Preferred product URL format</label>
+            <source_model>KramKit\SeoSuite\Model\Source\ProductOptions</source_model>
+        </field>
+        <field id="parents" translate="label" sortOrder="20" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Parent Types (configurable, grouped, bundle)</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Address</backend_model>
+        </field>
+        <field id="domain" translate="label" sortOrder="30" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>External Canonical Base URL</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Address</backend_model>
+        </field>
+        <field id="slash" translate="label" sortOrder="40" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Slash at the end of a URL</label>
+            <source_model>KramKit\SeoSuite\Model\Source\SlashOptions</source_model>
+        </field>
+        <field id="home" translate="label" sortOrder="50" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Home Page Slash</label>
+            <source_model>KramKit\SeoSuite\Model\Source\HomeOptions</source_model>
+        </field>
+        <field id="cms" translate="label" sortOrder="60" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>CMS Hierarchy URL Source</label>
+            <source_model>KramKit\SeoSuite\Model\Source\CmsOptions</source_model>
+        </field>
+        <field id="preference" translate="label" sortOrder="70" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Hierarchy Path Preference</label>
+            <source_model>KramKit\SeoSuite\Model\Source\PreferenceOptions</source_model>
+        </field>
+        <field id="cms_paths" translate="label" sortOrder="80" type="textarea" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Additional CMS Paths by Page ID (JSON)</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Address</backend_model>
+        </field>
+        <field id="redirect" translate="label" sortOrder="90" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Redirect Alternative Catalog and CMS Paths</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="ignore" translate="label" sortOrder="100" type="textarea" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Omit Canonical for Paths (one mask per line)</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Address</backend_model>
+        </field>
+        <field id="filtered" translate="label" sortOrder="110" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Single-Value Filter Canonical</label>
+            <source_model>KramKit\SeoSuite\Model\Source\FilteredOptions</source_model>
+        </field>
+        <field id="multiple" translate="label" sortOrder="120" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Multi-Value Filter Canonical</label>
+            <source_model>KramKit\SeoSuite\Model\Source\MultipleOptions</source_model>
+        </field>
+        <field id="language_types" translate="label" sortOrder="130" type="textarea" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Allowed Page Types by Store Code (JSON)</label>
+            <backend_model>KramKit\SeoSuite\Model\Config\Address</backend_model>
+        </field>
+    </group>
+</include>

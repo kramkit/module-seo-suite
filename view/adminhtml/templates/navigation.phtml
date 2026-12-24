@@ -1,0 +1,12 @@
+<?php
+/** @var \KramKit\SeoSuite\Block\Adminhtml\Navigation $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<nav class="kk-switch" aria-label="<?= $escaper->escapeHtmlAttr(__('KramKit SEO Suite')) ?>">
+    <span class="kk-stamp" aria-hidden="true"><i></i><i></i><i></i></span>
+    <?php foreach ($block->links() as $link): ?>
+        <a href="<?= $escaper->escapeUrl($link['url']) ?>" <?= $link['current'] ? 'aria-current="page"' : '' ?>>
+            <?= $escaper->escapeHtml($link['label']) ?>
+        </a>
+    <?php endforeach ?>
+</nav>

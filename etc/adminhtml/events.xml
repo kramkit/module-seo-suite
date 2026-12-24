@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="admin_system_config_changed_section_kramkit_seo">
+        <observer name="kramkit_seo_refresh" instance="KramKit\SeoSuite\Observer\RefreshPages"/>
+    </event>
+    <event name="catalog_product_save_after">
+        <observer name="kramkit_faq_assignments" instance="KramKit\SeoSuite\Observer\Faq\SaveAssignments"/>
+    </event>
+    <event name="catalog_category_save_after">
+        <observer name="kramkit_faq_assignments" instance="KramKit\SeoSuite\Observer\Faq\SaveAssignments"/>
+    </event>
+    <event name="cms_page_save_after">
+        <observer name="kramkit_faq_assignments" instance="KramKit\SeoSuite\Observer\Faq\SaveAssignments"/>
+    </event>
+    <event name="backend_auth_user_login_success">
+        <observer name="kramkit_extension_notices" instance="KramKit\SeoSuite\Model\Extensions\Notices"/>
+    </event>
+    <event name="layout_load_before">
+        <observer name="kramkit_seo_preferences" instance="KramKit\SeoSuite\Observer\SettingsPage"/>
+    </event>
+</config>

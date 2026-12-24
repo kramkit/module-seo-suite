@@ -1,0 +1,101 @@
+type Query {
+    kramkitSeo(entity: KramKitSeoEntity!, id: Int!, page: Int! = 1, filters: [KramKitSeoFilter!]): KramKitSeoPage
+        @resolver(class: "KramKit\\SeoSuite\\Model\\Resolver\\Page")
+        @cache(cacheable: false)
+    kramkitSeoRoute(path: String!): KramKitSeoPage
+        @resolver(class: "KramKit\\SeoSuite\\Model\\Resolver\\Page")
+        @cache(cacheable: false)
+    kramkitSeoFaq(search: String = "", group: Int = 0, page: Int! = 1): KramKitSeoQuestions!
+        @resolver(class: "KramKit\\SeoSuite\\Model\\Resolver\\Directory")
+        @cache(cacheable: false)
+    kramkitSeoDocuments: [String!]!
+        @resolver(class: "KramKit\\SeoSuite\\Model\\Resolver\\Directory")
+        @cache(cacheable: false)
+    kramkitSeoSitemap(section: KramKitSeoSection!, page: Int! = 1): KramKitSeoListing
+        @resolver(class: "KramKit\\SeoSuite\\Model\\Resolver\\Sitemap")
+        @cache(cacheable: false)
+}
+
+enum KramKitSeoEntity {
+    PRODUCT
+    CATEGORY
+    CMS
+}
+
+enum KramKitSeoSection {
+    CATEGORIES
+    PRODUCTS
+    PAGES
+}
+
+type KramKitSeoPage {
+    title: String!
+    description: String!
+    keywords: String!
+    heading: String!
+    robots: String!
+    json_ld: String!
+    social: [KramKitSeoProperty!]!
+    questions: [KramKitSeoQuestion!]!
+    breadcrumbs: [KramKitSeoLink!]!
+    cms_block: String
+    image_alt: String
+    canonical: String
+    alternates: [KramKitSeoAlternate!]!
+}
+
+type KramKitSeoAlternate {
+    language: String!
+    url: String!
+}
+
+type KramKitSeoListing {
+    current_page: Int!
+    total_pages: Int!
+    items: [KramKitSeoLink!]!
+}
+
+type KramKitSeoLink {
+    title: String!
+    url: String!
+}
+
+interface CategoryInterface {
+    kramkit_seo: KramKitSeoPage @resolver(class: "KramKit\\SeoSuite\\Model\\Resolver\\Page")
+}
+
+interface ProductInterface {
+    kramkit_seo: KramKitSeoPage @resolver(class: "KramKit\\SeoSuite\\Model\\Resolver\\Page")
+}
+
+type CmsPage {
+    kramkit_seo: KramKitSeoPage @resolver(class: "KramKit\\SeoSuite\\Model\\Resolver\\Page")
+}
+
+input KramKitSeoFilter {
+    code: String!
+    value: String!
+}
+
+type KramKitSeoProperty {
+    name: String!
+    value: String!
+}
+
+type KramKitSeoQuestions {
+    questions: [KramKitSeoQuestion!]!
+    has_next: Boolean!
+}
+
+type KramKitSeoQuestion {
+    question_id: Int!
+    question: String!
+    group_title: String!
+    answer: String!
+    answers: [KramKitSeoAnswer!]!
+}
+
+type KramKitSeoAnswer {
+    id: Int!
+    text: String!
+}

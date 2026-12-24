@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="kramkitseo_navigation"/>
+    <body>
+        <referenceContainer name="content">
+            <block name="kramkit.seo.preferences" class="Magento\Backend\Block\Template"
+                   before="system.config.edit"
+                   template="KramKit_SeoSuite::preferences.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

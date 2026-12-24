@@ -1,0 +1,58 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \KramKit\SeoSuite\Block\Faq\Landing $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$groups = $block->groups();
+$page = $block->page();
+?>
+<div class="kramkit-seo-page kramkit-seo-faq-page">
+    <?php if ($groups !== [] || $block->feature('search')): ?>
+        <form class="kramkit-seo-filters" method="get" action="<?= $escaper->escapeUrl($block->getUrl(
+            'kramkitseo/faq/index',
+            ['_nosid' => true]
+        )) ?>">
+            <?php if ($block->feature('search')): ?>
+                <div class="kramkit-seo-field kramkit-seo-field-search">
+                    <label for="faq-search"><?= $escaper->escapeHtml(__('Search Questions and Answers')) ?></label>
+                    <input type="search" id="faq-search" name="q" maxlength="100"
+                           value="<?= $escaper->escapeHtmlAttr($block->search()) ?>">
+                </div>
+            <?php endif ?>
+            <?php if ($groups !== []): ?>
+                <div class="kramkit-seo-field">
+                    <label for="faq-group"><?= $escaper->escapeHtml(__('FAQ Block')) ?></label>
+                    <select name="group" id="faq-group">
+                        <option value="0"><?= $escaper->escapeHtml(__('All FAQ Blocks')) ?></option>
+                        <?php foreach ($groups as $group): ?>
+                            <option value="<?= (int) $group['group_id'] ?>" <?= $block->group() === (int) $group['group_id'] ? 'selected' : '' ?>>
+                                <?= $escaper->escapeHtml($group['title']) ?>
+                            </option>
+                        <?php endforeach ?>
+                    </select>
+                </div>
+            <?php endif ?>
+            <button class="kramkit-seo-submit" type="submit"><?= $escaper->escapeHtml(__('Show Questions')) ?></button>
+        </form>
+    <?php endif ?>
+    <?php if ($page['questions'] === []): ?>
+        <p class="kramkit-seo-empty"><?= $escaper->escapeHtml(__('No matching questions.')) ?></p>
+    <?php endif ?>
+    <?= /* @noEscape */ $block->fetchView($block->getTemplateFile('KramKit_SeoSuite::faq/accordion.phtml')) ?>
+    <?php if ($block->pageNumber() > 1 || $page['has_next']): ?>
+        <nav class="kramkit-seo-pagination" aria-label="<?= $escaper->escapeHtmlAttr(__('FAQ Pages')) ?>">
+            <?php if ($block->pageNumber() > 1): ?>
+                <a href="<?= $escaper->escapeUrl($block->pageUrl($block->pageNumber() - 1)) ?>">
+                    <?= $escaper->escapeHtml(__('Previous')) ?>
+                </a>
+            <?php endif ?>
+            <?php if ($page['has_next']): ?>
+                <a href="<?= $escaper->escapeUrl($block->pageUrl($block->pageNumber() + 1)) ?>">
+                    <?= $escaper->escapeHtml(__('Next')) ?>
+                </a>
+            <?php endif ?>
+        </nav>
+    <?php endif ?>
+</div>

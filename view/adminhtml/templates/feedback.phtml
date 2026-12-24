@@ -1,0 +1,51 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \KramKit\SeoSuite\Block\Adminhtml\Feedback $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$recipient = $block->recipient();
+$submit = $block->getUrl('kramkitseo/feedback/submit');
+?>
+<p><a href="<?= $escaper->escapeUrl($block->getUrl('adminhtml/system_config/edit', ['section' => 'kramkit_seo'])) ?>">
+    <?= $escaper->escapeHtml(__('KramKit SEO Suite')) ?>
+</a></p>
+<form method="post" action="<?= $escaper->escapeUrl($submit) ?>">
+    <?= $block->getBlockHtml('formkey') ?>
+    <button type="submit" name="operation" value="refresh">
+        <?= $escaper->escapeHtml(__('Refresh Approved Notices')) ?>
+    </button>
+</form>
+<hr>
+<?php if ($recipient === ''): ?>
+    <p><?= $escaper->escapeHtml(__('Set an extension feedback recipient in the default configuration to enable sending.')) ?></p>
+<?php else: ?>
+    <form method="post" action="<?= $escaper->escapeUrl($submit) ?>" class="admin__fieldset">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="recipient" value="<?= $escaper->escapeHtmlAttr($recipient) ?>">
+        <p><label><?= $escaper->escapeHtml(__('Extension and Version')) ?>
+            <select name="extension" class="admin__control-select" required>
+                <?php foreach ($block->installed() as $name => $item): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($name) ?>">
+                        <?= $escaper->escapeHtml($name . ' ' . $item['version']) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </label></p>
+        <p><label><?= $escaper->escapeHtml(__('Rating (1 to 5)')) ?>
+            <input type="number" class="admin__control-text" min="1" max="5" name="rating" required>
+        </label></p>
+        <p><label><?= $escaper->escapeHtml(__('Contact Email')) ?>
+            <input type="email" class="admin__control-text" name="contact" required>
+        </label></p>
+        <p><label><?= $escaper->escapeHtml(__('Feedback')) ?>
+            <textarea class="admin__control-textarea" name="feedback" rows="6" maxlength="3000" required></textarea>
+        </label></p>
+        <p><label><input type="checkbox" name="confirm" value="1" required>
+            <?= $escaper->escapeHtml(__('Send these details to %1 using the store mail service.', $recipient)) ?>
+        </label></p>
+        <button type="submit" class="action-primary" name="operation" value="send">
+            <?= $escaper->escapeHtml(__('Send Feedback')) ?>
+        </button>
+    </form>
+<?php endif; ?>

@@ -1,0 +1,20 @@
+{
+    "links/external_hosts": "example.org",
+    "links/keep_sources": "1",
+    "links/advanced_redirects": "/kk-external | external:https://example.org/seo | 302 | 50 | | | 1\n/kk-denied | external:https://unlisted.example.org/ | 301 | 40 | | | 1\nproduct:kk-fixture-trail-amber-narrow | /kramkit-trail.html | 301 | 30 | | | 0",
+    "markup_advanced/pages": "{\"category\":{\"enabled\":true,\"items\":true,\"limit\":6}}",
+    "markup_advanced/site": "{\"name\": \"Trail Store\", \"fb_app_id\": \"12345678\"}",
+    "markup_advanced/shipping": "{\"enabled\":true,\"countries\":[\"GB\"],\"cost\":5}",
+    "markup_advanced/returns": "{\"enabled\": true, \"countries\": [\"GB\"], \"days\": 14, \"methods\": [\"mail\"], \"fees\": \"free\", \"policy\": \"finite\"}",
+    "markup_advanced/analytics": "{\"enabled\":true,\"product\":{\"enabled\":true,\"selector\":\".description\",\"action\":\"click\"}}",
+    "llms_extra/sitemap": "1",
+    "faq/enabled": "1",
+    "faq/schema": "1",
+    "faq/search": "1",
+    "faq/landing": "1",
+    "llms_extra/header": "1",
+    "llms_extra/jsonld": "1",
+    "llms_extra/gzip": "1",
+    "markup_advanced/breadcrumbs": "1",
+    "markup/social_product": "1"
+}

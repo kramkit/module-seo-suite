@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\View\Layout">
+        <plugin name="kramkit_seo_faq_output" type="KramKit\SeoSuite\Plugin\FaqOutput"/>
+    </type>
+    <type name="Magento\Framework\View\Result\Page">
+        <plugin name="kramkit_seo_page" type="KramKit\SeoSuite\Plugin\Page" sortOrder="100"/>
+    </type>
+    <type name="Magento\Framework\App\FrontController">
+        <plugin name="kramkit_seo_slash" type="KramKit\SeoSuite\Plugin\Url\Slash" sortOrder="64"/>
+        <plugin name="kramkit_seo_friendly_dispatch" type="KramKit\SeoSuite\Plugin\Url\Dispatch" sortOrder="65"/>
+        <plugin name="kramkit_seo_redirect" type="KramKit\SeoSuite\Plugin\Link\Redirect" sortOrder="60"/>
+    </type>
+    <type name="Magento\Catalog\Helper\Output">
+        <plugin name="kramkit_seo_catalog" type="KramKit\SeoSuite\Plugin\Link\Catalog"/>
+    </type>
+    <type name="Magento\Cms\Block\Page">
+        <plugin name="kramkit_seo_cms_page" type="KramKit\SeoSuite\Plugin\Link\Cms"/>
+    </type>
+    <type name="Magento\Cms\Block\Block">
+        <plugin name="kramkit_seo_cms_block" type="KramKit\SeoSuite\Plugin\Link\Cms"/>
+    </type>
+    <type name="Magento\Cms\Block\BlockByIdentifier">
+        <plugin name="kramkit_seo_cms_identifier" type="KramKit\SeoSuite\Plugin\Link\Cms"/>
+    </type>
+    <type name="Magento\Cms\Block\Widget\Block">
+        <plugin name="kramkit_seo_cms_widget" type="KramKit\SeoSuite\Plugin\Link\Cms"/>
+    </type>
+    <type name="Magento\Framework\App\RouterList">
+        <arguments>
+            <argument name="routerList" xsi:type="array">
+                <item name="kramkit_seo_llms" xsi:type="array">
+                    <item name="class" xsi:type="string">KramKit\SeoSuite\Model\Llms\Router</item>
+                    <item name="disabled" xsi:type="boolean">false</item>
+                    <item name="sortOrder" xsi:type="string">25</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Robots\Model\Robots">
+        <plugin name="kramkit_seo_llms_robots" type="KramKit\SeoSuite\Model\Llms\Robots"/>
+    </type>
+    <type name="Magento\Catalog\Model\Layer\Filter\Item">
+        <plugin name="kramkit_seo_url_0" type="KramKit\SeoSuite\Plugin\Url\Links"/>
+    </type>
+    <type name="Magento\Theme\Block\Html\Pager">
+        <plugin name="kramkit_seo_url_1" type="KramKit\SeoSuite\Plugin\Url\Links"/>
+    </type>
+    <type name="Magento\Catalog\Block\Product\ProductList\Toolbar">
+        <plugin name="kramkit_seo_url_2" type="KramKit\SeoSuite\Plugin\Url\Links"/>
+    </type>
+    <type name="Magento\Swatches\Block\LayeredNavigation\RenderLayered">
+        <plugin name="kramkit_seo_url_3" type="KramKit\SeoSuite\Plugin\Url\Links"/>
+    </type>
+    <type name="Magento\Catalog\Helper\Data">
+        <plugin name="kramkit_seo_url_4" type="KramKit\SeoSuite\Plugin\Url\Breadcrumbs"/>
+    </type>
+    <type name="Magento\Theme\Block\Html\Breadcrumbs">
+        <plugin name="kramkit_seo_url_5" type="KramKit\SeoSuite\Plugin\Url\BreadcrumbBlock"/>
+    </type>
+    <type name="Magento\UrlRewrite\Model\StoreSwitcher\RewriteUrl">
+        <plugin name="kramkit_seo_store_switch" type="KramKit\SeoSuite\Plugin\Url\StoreSwitch" sortOrder="5"/>
+    </type>
+    <type name="Magento\Framework\View\Page\Title">
+        <plugin name="kramkit_seo_title" type="KramKit\SeoSuite\Plugin\Title"/>
+    </type>
+    <type name="Magento\Framework\View\Page\Config\Renderer">
+        <plugin name="kramkit_seo_markup_0" type="KramKit\SeoSuite\Plugin\Markup\BodyAttributes"/>
+    </type>
+    <type name="Magento\Review\Block\Product\ReviewRenderer">
+        <plugin name="kramkit_seo_markup_1" type="KramKit\SeoSuite\Plugin\Markup\ReviewSummary"/>
+    </type>
+    <type name="Magento\Review\Block\Product\View">
+        <plugin name="kramkit_seo_markup_2" type="KramKit\SeoSuite\Plugin\Markup\ReviewSummary"/>
+    </type>
+    <type name="KramKit\SeoSuite\Plugin\Link\Redirect">
+        <arguments>
+            <argument name="retained" xsi:type="object">KramKit\SeoSuite\Observer\PreserveSource</argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,246 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="kramkit_seo_deleted_redirect" resource="default" engine="innodb" comment="Retired Storefront Paths">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store"/>
+        <column xsi:type="varchar" name="request_path" length="255" nullable="false" comment="Original Request Path"/>
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" default="0" comment="Category"/>
+        <column xsi:type="int" name="fallback_category_id" unsigned="true" nullable="false" default="0" comment="Fallback Category"/>
+        <column xsi:type="datetime" name="expires_at" nullable="false" comment="Expiry UTC"/>
+        <column xsi:type="smallint" name="is_active" unsigned="true" nullable="false" default="1" comment="Enabled"/>
+        <column xsi:type="int" name="override_category_id" unsigned="true" nullable="false" default="0" comment="Manual Destination Category"/>
+        <column xsi:type="int" name="hit_count" unsigned="true" nullable="false" default="0" comment="Redirect Responses"/>
+        <column xsi:type="datetime" name="last_hit_at" nullable="true" comment="Last Redirect UTC"/>
+        <column xsi:type="varchar" name="revision" length="32" nullable="false" default="" comment="Edit Revision"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="store_id"/>
+            <column name="request_path"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_SEO_DELETED_REDIRECT_STORE_ID_STORE_STORE_ID" table="kramkit_seo_deleted_redirect" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="KRAMKIT_SEO_DELETED_REDIRECT_STORE_ID_EXPIRES_AT" indexType="btree">
+            <column name="store_id"/>
+            <column name="expires_at"/>
+        </index>
+    </table>
+    <table name="kramkit_seo_draft" resource="default" engine="innodb" comment="SEO Content Review Queue">
+        <column xsi:type="int" name="draft_id" identity="true" unsigned="true" nullable="false" comment="Draft ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store"/>
+        <column xsi:type="varchar" name="entity_type" length="16" nullable="false" comment="Entity Type"/>
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" comment="Entity"/>
+        <column xsi:type="varchar" name="field" length="64" nullable="false" comment="Field"/>
+        <column xsi:type="varchar" name="operation" length="16" nullable="false" comment="Operation"/>
+        <column xsi:type="varchar" name="status" length="16" nullable="false" comment="Status"/>
+        <column xsi:type="varchar" name="provider" length="16" nullable="false" comment="Provider"/>
+        <column xsi:type="varchar" name="model" length="96" nullable="false" comment="Requested Model"/>
+        <column xsi:type="smallint" name="attempts" unsigned="true" nullable="false" default="0" comment="Request Count"/>
+        <column xsi:type="text" name="source_text" nullable="true" comment="Original Value"/>
+        <column xsi:type="mediumtext" name="suggestions" nullable="true" comment="Text Options"/>
+        <column xsi:type="varchar" name="message" length="255" nullable="true" comment="Review or Error Status"/>
+        <column xsi:type="datetime" name="next_at" nullable="false" comment="Next Attempt UTC"/>
+        <column xsi:type="datetime" name="created_at" nullable="false" comment="Created UTC"/>
+        <column xsi:type="datetime" name="updated_at" nullable="false" comment="Updated UTC"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="draft_id"/></constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_SEO_DRAFT_STORE_ID_STORE_STORE_ID" table="kramkit_seo_draft" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="KRAMKIT_SEO_DRAFT_STATUS_NEXT_AT" indexType="btree"><column name="status"/><column name="next_at"/></index>
+    </table>
+    <table name="cms_page" resource="default" engine="innodb">
+        <column xsi:type="varchar" name="kramkit_seo_robots" length="32" nullable="true" comment="Meta Robots"/>
+        <column xsi:type="varchar" name="kramkit_seo_canonical" length="255" nullable="true" comment="Canonical URL"/>
+        <column xsi:type="varchar" name="kramkit_seo_exclude" length="64" nullable="true" comment="SEO Exclusions"/>
+    </table>
+    <table name="kramkit_seo_faq_entry" resource="default" engine="innodb" comment="Reusable FAQ Questions and Answers">
+        <column xsi:type="int" name="entry_id" unsigned="true" nullable="false" identity="true" comment="Entry ID"/>
+        <column xsi:type="varchar" name="kind" length="10" nullable="false" comment="Entry Kind"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Visibility Scope"/>
+        <column xsi:type="text" name="content" nullable="false" comment="Default Plain Text"/>
+        <column xsi:type="varchar" name="status" length="12" nullable="false" default="inactive" comment="Entry Status"/>
+        <column xsi:type="smallint" name="submitted" unsigned="true" nullable="false" default="0" comment="Customer Submission"/>
+        <column xsi:type="varchar" name="target_type" length="12" nullable="true" comment="Submission Context Type"/>
+        <column xsi:type="varchar" name="target_value" length="255" nullable="true" comment="Submission Context"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="entry_id"/></constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_FAQ_ENTRY_STORE" table="kramkit_seo_faq_entry" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="KRAMKIT_FAQ_ENTRY_KIND_STATUS" indexType="btree"><column name="kind"/><column name="status"/></index>
+        <index referenceId="KRAMKIT_FAQ_ENTRY_STORE_SUBMITTED_CREATED" indexType="btree"><column name="store_id"/><column name="submitted"/><column name="created_at"/></index>
+    </table>
+    <table name="kramkit_seo_faq_entry_value" resource="default" engine="innodb" comment="Store FAQ Entry Text">
+        <column xsi:type="int" name="entry_id" unsigned="true" nullable="false" comment="Entry ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="text" name="content" nullable="false" comment="Translated Plain Text"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="entry_id"/><column name="store_id"/></constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_FAQ_VALUE_ENTRY" table="kramkit_seo_faq_entry_value" column="entry_id" referenceTable="kramkit_seo_faq_entry" referenceColumn="entry_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_FAQ_VALUE_STORE" table="kramkit_seo_faq_entry_value" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_seo_faq_group" resource="default" engine="innodb" comment="FAQ Blocks">
+        <column xsi:type="int" name="group_id" unsigned="true" nullable="false" identity="true" comment="Block ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Visibility Scope"/>
+        <column xsi:type="varchar" name="title" length="255" nullable="false" comment="Block Title"/>
+        <column xsi:type="smallint" name="sort_order" unsigned="true" nullable="false" default="0" comment="Sort Order"/>
+        <column xsi:type="smallint" name="is_active" unsigned="true" nullable="false" default="0" comment="Active"/>
+        <column xsi:type="smallint" name="on_landing" unsigned="true" nullable="false" default="0" comment="Show on FAQ Landing"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="group_id"/></constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_FAQ_GROUP_STORE" table="kramkit_seo_faq_group" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_seo_faq_group_value" resource="default" engine="innodb" comment="Store FAQ Block Names">
+        <column xsi:type="int" name="group_id" unsigned="true" nullable="false" comment="Block ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="varchar" name="title" length="255" nullable="false" comment="Translated Title"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="group_id"/><column name="store_id"/></constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_FAQ_GROUP_VALUE_GROUP" table="kramkit_seo_faq_group_value" column="group_id" referenceTable="kramkit_seo_faq_group" referenceColumn="group_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_FAQ_GROUP_VALUE_STORE" table="kramkit_seo_faq_group_value" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_seo_faq_item" resource="default" engine="innodb" comment="Questions and Answers in FAQ Blocks">
+        <!-- Each row is one ordered answer in a block. The same question can belong to several blocks. -->
+        <column name="group_id" xsi:type="int" unsigned="true" nullable="false" comment="Block ID"/>
+        <column name="question_id" xsi:type="int" unsigned="true" nullable="false" comment="Question ID"/>
+        <column name="answer_id" xsi:type="int" unsigned="true" nullable="false" comment="Answer ID"/>
+        <column name="sort_order" xsi:type="smallint" unsigned="true" nullable="false" default="0" comment="Sort Order"/>
+        <column name="is_active" xsi:type="smallint" unsigned="true" nullable="false" default="1" comment="Active"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="group_id"/><column name="question_id"/><column name="answer_id"/></constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_FAQ_ITEM_GROUP" table="kramkit_seo_faq_item" column="group_id" referenceTable="kramkit_seo_faq_group" referenceColumn="group_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_FAQ_ITEM_QUESTION" table="kramkit_seo_faq_item" column="question_id" referenceTable="kramkit_seo_faq_entry" referenceColumn="entry_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_FAQ_ITEM_ANSWER" table="kramkit_seo_faq_item" column="answer_id" referenceTable="kramkit_seo_faq_entry" referenceColumn="entry_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_seo_faq_target" resource="default" engine="innodb" comment="FAQ Block Storefront Assignments">
+        <column xsi:type="int" name="group_id" unsigned="true" nullable="false" comment="Block ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Assignment Store"/>
+        <column xsi:type="varchar" name="target_type" length="12" nullable="false" comment="Page Type"/>
+        <column xsi:type="varchar" name="target_value" length="255" nullable="false" comment="Entity ID or Store Path"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="group_id"/><column name="store_id"/><column name="target_type"/><column name="target_value"/></constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_FAQ_TARGET_GROUP" table="kramkit_seo_faq_target" column="group_id" referenceTable="kramkit_seo_faq_group" referenceColumn="group_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_FAQ_TARGET_STORE" table="kramkit_seo_faq_target" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="KRAMKIT_FAQ_TARGET_LOOKUP" indexType="btree"><column name="target_type"/><column name="target_value"/><column name="store_id"/></index>
+    </table>
+    <table name="kramkit_seo_faq_vote" resource="default" engine="innodb" comment="FAQ Answer Helpfulness Votes">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="int" name="answer_id" unsigned="true" nullable="false" comment="Answer ID"/>
+        <column xsi:type="varchar" name="voter_key" length="64" nullable="false" comment="Anonymous Vote Key"/>
+        <column xsi:type="smallint" name="helpful" unsigned="true" nullable="false" comment="Helpful Vote"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="store_id"/><column name="answer_id"/><column name="voter_key"/></constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_FAQ_VOTE_STORE" table="kramkit_seo_faq_vote" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_FAQ_VOTE_ANSWER" table="kramkit_seo_faq_vote" column="answer_id" referenceTable="kramkit_seo_faq_entry" referenceColumn="entry_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_seo_publication" resource="default" engine="innodb" comment="Storefront Documents">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store"/>
+        <column xsi:type="varchar" name="version_id" length="32" nullable="false" comment="Publication ID"/>
+        <column xsi:type="varchar" name="file_name" length="64" nullable="false" comment="Document"/>
+        <column xsi:type="int" name="sequence" unsigned="true" nullable="false" comment="Chunk"/>
+        <column xsi:type="blob" name="contents" nullable="false" comment="Chunk Data"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="store_id"/><column name="version_id"/><column name="file_name"/><column name="sequence"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_SEO_PUB_STORE" table="kramkit_seo_publication" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_seo_publication_state" resource="default" engine="innodb" comment="Document Publication Versions">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store"/>
+        <column xsi:type="text" name="current_data" nullable="true" comment="Current Version"/>
+        <column xsi:type="text" name="previous_data" nullable="true" comment="Prior Version"/>
+        <column xsi:type="varchar" name="pending" length="32" nullable="true" comment="Pending Update Token"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="store_id"/></constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_SEO_PUB_STATE_STORE" table="kramkit_seo_publication_state" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_seo_redirect_source" resource="default" engine="innodb" comment="Manual Redirect Sources">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store"/>
+        <column xsi:type="varchar" name="request_path" length="255" nullable="false" comment="Original Request Path"/>
+        <column xsi:type="varchar" name="selector" length="255" nullable="false" comment="Source Selector"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="store_id"/>
+            <column name="request_path"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_SEO_REDIRECT_SOURCE_STORE_ID_STORE_STORE_ID" table="kramkit_seo_redirect_source" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_seo_impact_scan" resource="default" engine="innodb" comment="Private Rule Preview Scans">
+        <column xsi:type="int" name="scan_id" unsigned="true" nullable="false" identity="true" comment="Scan ID"/>
+        <column xsi:type="varchar" name="scan_token" length="64" nullable="false" comment="Hashed Scan Token"/>
+        <column xsi:type="int" name="user_id" unsigned="true" nullable="false" comment="Admin User ID or Zero for CLI"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store View ID"/>
+        <column xsi:type="varchar" name="signature" length="64" nullable="false" comment="Rule and Scope Fingerprint"/>
+        <column xsi:type="smallint" name="section" unsigned="true" nullable="false" default="0" comment="Current Page Type"/>
+        <column xsi:type="int" name="cursor_id" unsigned="true" nullable="false" default="0" comment="Last Entity ID"/>
+        <column xsi:type="bigint" name="checked" unsigned="true" nullable="false" default="0" comment="Scanned Pages"/>
+        <column xsi:type="datetime" name="expires_at" nullable="false" comment="Expiry UTC"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="scan_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="KRAMKIT_SEO_IMPACT_SCAN_SCAN_TOKEN">
+            <column name="scan_token"/>
+        </constraint>
+        <index referenceId="KRAMKIT_SEO_IMPACT_SCAN_EXPIRES_AT" indexType="btree">
+            <column name="expires_at"/>
+        </index>
+    </table>
+    <table name="kramkit_seo_impact_value" resource="default" engine="innodb" comment="Expiring Storefront Comparison Values">
+        <column xsi:type="int" name="scan_id" unsigned="true" nullable="false" comment="Scan ID"/>
+        <column xsi:type="varchar" name="entity_type" length="12" nullable="false" comment="Entity Type"/>
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" comment="Entity ID"/>
+        <column xsi:type="varchar" name="field_name" length="16" nullable="false" comment="Compared Field"/>
+        <column xsi:type="varchar" name="digest" length="64" nullable="false" comment="Normalized Value Fingerprint"/>
+        <column xsi:type="varchar" name="sample" length="160" nullable="false" comment="Display Excerpt"/>
+        <column xsi:type="text" name="request_path" nullable="false" comment="Store Relative Path"/>
+        <column xsi:type="int" name="group_size" unsigned="true" nullable="false" default="1" comment="Matching Page Count"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="scan_id"/>
+            <column name="entity_type"/>
+            <column name="entity_id"/>
+            <column name="field_name"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_SEO_IMPACT_VALUE_SCAN_ID_KRAMKIT_SEO_IMPACT_SCAN_SCAN_ID" table="kramkit_seo_impact_value" column="scan_id" referenceTable="kramkit_seo_impact_scan" referenceColumn="scan_id" onDelete="CASCADE"/>
+        <index referenceId="KRAMKIT_SEO_IMPACT_VALUE_SCAN_ID_FIELD_NAME_DIGEST" indexType="btree">
+            <column name="scan_id"/>
+            <column name="field_name"/>
+            <column name="digest"/>
+        </index>
+    </table>
+    <table name="kramkit_seo_repair_run" resource="default" engine="innodb" comment="Duplicate Repair Plan History">
+        <column xsi:type="varchar" name="plan_key" length="32" nullable="false" comment="Private Plan ID"/>
+        <column xsi:type="int" name="user_id" unsigned="true" nullable="false" comment="Admin User ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store View ID"/>
+        <column xsi:type="varchar" name="status" length="16" nullable="false" comment="Plan State"/>
+        <column xsi:type="int" name="items" unsigned="true" nullable="false" comment="Page Count"/>
+        <column xsi:type="mediumtext" name="context" nullable="true" comment="Background Repair Settings and Cursor"/>
+        <column xsi:type="int" name="revision" unsigned="true" nullable="false" default="0" comment="Checkpoint Revision"/>
+        <column xsi:type="bigint" name="checked" unsigned="true" nullable="false" default="0" comment="Pages Processed in Phase"/>
+        <column xsi:type="int" name="applied" unsigned="true" nullable="false" default="0" comment="Outstanding Changes"/>
+        <column xsi:type="int" name="restored" unsigned="true" nullable="false" default="0" comment="Changes Restored"/>
+        <column xsi:type="varchar" name="fingerprint" length="64" nullable="false" comment="Reviewed Plan Fingerprint"/>
+        <column xsi:type="datetime" name="updated_at" nullable="false" comment="Last Operation UTC"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="plan_key"/>
+        </constraint>
+        <index referenceId="KRAMKIT_SEO_REPAIR_RUN_USER_ID_UPDATED_AT" indexType="btree">
+            <column name="user_id"/>
+            <column name="updated_at"/>
+        </index>
+        <index referenceId="KRAMKIT_SEO_REPAIR_RUN_STATUS_UPDATED_AT" indexType="btree">
+            <column name="status"/>
+            <column name="updated_at"/>
+        </index>
+    </table>
+    <table name="kramkit_seo_repair_page" resource="default" engine="innodb" comment="Repair Candidates and Reviewed Changes">
+        <column xsi:type="varchar" name="plan_key" length="32" nullable="false" comment="Plan ID"/>
+        <column xsi:type="bigint" name="ordinal" unsigned="true" nullable="false" comment="Catalog Sequence"/>
+        <column xsi:type="int" name="position" unsigned="true" nullable="true" comment="Change Sequence"/>
+        <column xsi:type="mediumtext" name="payload" nullable="false" comment="Scoped Metadata Snapshot"/>
+        <column xsi:type="varchar" name="checksum" length="64" nullable="false" comment="Snapshot Fingerprint"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="plan_key"/>
+            <column name="ordinal"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="KRAMKIT_SEO_REPAIR_PAGE_PLAN_KEY_POSITION">
+            <column name="plan_key"/>
+            <column name="position"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_SEO_REPAIR_PAGE_PLAN_KEY_KRAMKIT_SEO_REPAIR_RUN_PLAN_KEY" table="kramkit_seo_repair_page" column="plan_key" referenceTable="kramkit_seo_repair_run" referenceColumn="plan_key" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_seo_repair_value" resource="default" engine="innodb" comment="Duplicate Groups and Reserved Suggestions">
+        <column xsi:type="varchar" name="plan_key" length="32" nullable="false" comment="Plan ID"/>
+        <column xsi:type="varchar" name="digest" length="64" nullable="false" comment="Normalized Value Fingerprint"/>
+        <column xsi:type="bigint" name="hits" unsigned="true" nullable="false" comment="Pages with Value"/>
+        <column xsi:type="bigint" name="keeper" unsigned="true" nullable="false" comment="First Eligible Page or Zero for Protected"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="plan_key"/>
+            <column name="digest"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_SEO_REPAIR_VALUE_PLAN_KEY_KRAMKIT_SEO_REPAIR_RUN_PLAN_KEY" table="kramkit_seo_repair_value" column="plan_key" referenceTable="kramkit_seo_repair_run" referenceColumn="plan_key" onDelete="CASCADE"/>
+    </table>
+</schema>

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="KramKit_SeoSuite::css/workspace.css"/>
+    </head>
+    <body>
+        <attribute name="class" value="kkseo-workspace"/>
+        <referenceContainer name="content">
+            <block class="KramKit\SeoSuite\Block\Adminhtml\Navigation" before="-" name="kramkit.seo.navigation"
+                   template="KramKit_SeoSuite::navigation.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

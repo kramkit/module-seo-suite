@@ -1,0 +1,357 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="kramkit" translate="label" sortOrder="510"><label>KramKit</label></tab>
+        <section id="kramkit_seo" translate="label" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>KramKit SEO Suite</label>
+            <tab>kramkit</tab>
+            <resource>KramKit_SeoSuite::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Storefront</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable KramKit SEO Suite</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="rules" translate="label comment" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Page Rules</label>
+                    <frontend_model>KramKit\SeoSuite\Block\Adminhtml\RuleEditor</frontend_model>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <comment>Highest priority first. Example: [{"path":"/sale","title":"Offers at {store}","robots":"INDEX,FOLLOW"}]</comment>
+                </field>
+                <field id="overwrite" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Replace Existing Metadata</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="exact_title" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Omit Magento Prefix and Suffix for Generated Titles</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="exact_actions" translate="label comment" type="textarea" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Actions without Title Prefix or Suffix</label>
+                    <comment>One full Magento action per line, for example catalog_category_view.</comment>
+                </field>
+                <field id="title_limit" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Title Character Limit</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+                <field id="description_limit" translate="label" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Description Character Limit</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+            </group>
+            <group id="product" translate="label" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Product page defaults</label>
+                <field id="h1" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Heading shown on the page</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+                <field id="title" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Search result title</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <comment>Use {name}, {store}, {sku}, {filters}, {page}, {attr.brand} or [[ — {page}]]. Empty fields keep Magento output.</comment>
+                </field>
+                <field id="description" translate="label" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Search snippet text</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+                <field id="keywords" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Keyword list</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+            </group>
+            <group id="category" translate="label" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Category page defaults</label>
+                <field id="h1" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Heading shown on the page</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+                <field id="title" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Search result title</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <comment>Use {name}, {store}, {sku}, {filters}, {page}, {attr.brand} or [[ — {page}]]. Empty fields keep Magento output.</comment>
+                </field>
+                <field id="description" translate="label" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Search snippet text</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+                <field id="keywords" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Keyword list</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+            </group>
+            <group id="filtered" translate="label" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Pages with active filters</label>
+                <field id="h1" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Heading shown on the page</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+                <field id="title" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Search result title</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <comment>Use {name}, {store}, {sku}, {filters}, {page}, {attr.brand} or [[ — {page}]]. Empty fields keep Magento output.</comment>
+                </field>
+                <field id="description" translate="label" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Search snippet text</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+                <field id="keywords" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Keyword list</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+            </group>
+            <group id="cms" translate="label" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Content pages</label>
+                <field id="h1" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Heading shown on the page</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+                <field id="title" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Search result title</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <comment>Use {name}, {store}, {sku}, {filters}, {page}, {attr.brand} or [[ — {page}]]. Empty fields keep Magento output.</comment>
+                </field>
+                <field id="description" translate="label" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Search snippet text</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+                <field id="keywords" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Keyword list</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+            </group>
+            <group id="home" translate="label" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Store homepage</label>
+                <field id="h1" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Heading shown on the page</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+                <field id="title" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Search result title</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <comment>Use {name}, {store}, {sku}, {filters}, {page}, {attr.brand} or [[ — {page}]]. Empty fields keep Magento output.</comment>
+                </field>
+                <field id="description" translate="label" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Search snippet text</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+                <field id="keywords" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Keyword list</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+            </group>
+            <group id="indexing" translate="label" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Indexing and Canonical URLs</label>
+                <field id="canonical" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Manage Canonical URLs</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="target_store" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Canonical Store View Code</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+                <field id="parent" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Prefer Visible Configurable Parent</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="pager" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Include Page Number in Canonical</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="adjacent" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Add Previous and Next Links</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="suppress" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Remove Canonical on NOINDEX Pages</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="search" translate="label" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Set NOINDEX, FOLLOW for Search Results</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="patterns" translate="label comment" type="textarea" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Robots by Path (JSON)</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <comment>First match wins. Example: {"/sale/*":"NOINDEX,FOLLOW"}</comment>
+                </field>
+                <field id="action_robots" translate="label comment" type="textarea" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Robots by Storefront Action</label>
+                    <comment>JSON keyed by full action name. Only NOINDEX directives are accepted for additional routes.</comment>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Directives</backend_model>
+                </field>
+                <field id="filters" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Manage Filtered Categories</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="self" translate="label" type="select" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Keep Applied Filters in Canonical</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="filter_match" translate="label comment" type="select" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Multiple Filter Rule Matching</label>
+                    <comment>Exact combinations win. A specific option precedes a wildcard at equal priority.</comment>
+                    <source_model>KramKit\SeoSuite\Model\Source\FilterMatching</source_model>
+                </field>
+                <field id="filter_robots" translate="label comment" type="textarea" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Robots by Attribute</label>
+                    <comment>JSON keyed by filter code. Use * as a fallback and append [] to match multiple selected options.</comment>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Directives</backend_model>
+                </field>
+                <field id="threshold" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>NOINDEX from This Many Filter Attributes</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+                <field id="multiple" translate="label" type="select" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>NOINDEX for Multiple Values of One Filter</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="languages" translate="label" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Language Alternatives</label>
+                <field id="website" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Restrict Automatic Links to This Website</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="stores" translate="label comment" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Store Codes by Language (JSON)</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <comment>Use the same mapping on all stores. Example: {"en-US":"default","en-GB":"gb","x-default":"default"}</comment>
+                </field>
+                <field id="cms_id" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Match CMS Pages by ID Instead of Identifier</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="groups" translate="label comment" type="textarea" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Explicit URL Groups (JSON)</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <comment>Example: [{"en-US":"https://example.com/","en-GB":"https://example.org/","x-default":"https://example.com/"}]</comment>
+                </field>
+            </group>
+            <group id="markup" translate="label" sortOrder="160" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Structured Data and Social Cards</label>
+                <field id="website" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>WebSite and Organization JSON-LD</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="seller" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Organization Name</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+                <field id="organization" translate="label comment" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Organization Details (JSON)</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <comment>Public contact information, address, logo and social profiles.</comment>
+                </field>
+                <field id="pages" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Category and CMS JSON-LD</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="faq" translate="label comment" type="textarea" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Visible Questions by Path (JSON)</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <comment>Example: {"/sale":{"When does it end?":"Sunday"}}</comment>
+                </field>
+                <field id="product" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Product JSON-LD</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="attributes" translate="label comment" type="textarea" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Catalog fields for product markup (JSON)</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <comment>Example: {"brand":"manufacturer","gtin":"ean","color":"color","size":"size"}</comment>
+                </field>
+                <field id="measurement" translate="label" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Measurement Units by Property (JSON)</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+                <field id="variants" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Include Configurable Variants</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="reviews" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Include Approved Ratings and Reviews</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="returns" translate="label comment" type="textarea" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Returns and refunds (JSON)</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <comment>Use schema.org MerchantReturnPolicy properties.</comment>
+                </field>
+                <field id="shipping" translate="label comment" type="textarea" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Delivery terms for offers (JSON)</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <comment>Use schema.org OfferShippingDetails properties.</comment>
+                </field>
+                <field id="price_expiry" translate="label" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Use the Active Special Price End Date</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="identifiers" translate="label" type="select" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Use Product Category and Related Products</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="og" translate="label" type="select" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Open Graph for Categories and CMS</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="social_product" translate="label" type="select" sortOrder="160" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Use Page Metadata for Product Open Graph</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="twitter" translate="label" type="select" sortOrder="170" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Share previews on X</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="handle" translate="label" type="text" sortOrder="180" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Social Account (@name)</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+                <field id="gallery" translate="label" type="select" sortOrder="190" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Use All Product Gallery Images</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="image" translate="label" type="text" sortOrder="200" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Fallback Image URL</label>
+                    <backend_model>KramKit\SeoSuite\Model\Config\Backend</backend_model>
+                </field>
+            </group>
+            <include path="KramKit_SeoSuite::system/maps.xml"/>
+            <include path="KramKit_SeoSuite::system/links.xml"/>
+            <include path="KramKit_SeoSuite::system/content.xml"/>
+            <include path="KramKit_SeoSuite::system/urls.xml"/>
+            <include path="KramKit_SeoSuite::system/audit.xml"/>
+            <include path="KramKit_SeoSuite::system/notifications.xml"/>
+            <include path="KramKit_SeoSuite::system/address.xml"/>
+            <include path="KramKit_SeoSuite::system/publication.xml"/>
+            <include path="KramKit_SeoSuite::system/faq.xml"/>
+            <include path="KramKit_SeoSuite::system/landing_profiles.xml"/>
+            <include path="KramKit_SeoSuite::system/markup.xml"/>
+            <include path="KramKit_SeoSuite::system/extensions.xml"/>
+        </section>
+    </system>
+</config>

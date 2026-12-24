@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="KramKit_SeoSuite::suite" title="KramKit SEO Suite" module="KramKit_SeoSuite" sortOrder="85" parent="Magento_Backend::marketing" resource="KramKit_SeoSuite::suite"/>
+        <add id="KramKit_SeoSuite::overview" title="Store overview" module="KramKit_SeoSuite" sortOrder="5" parent="KramKit_SeoSuite::suite" action="kramkitseo/overview/index" resource="KramKit_SeoSuite::audit"/>
+        <add id="KramKit_SeoSuite::audit" title="Page checks" module="KramKit_SeoSuite" sortOrder="10" parent="KramKit_SeoSuite::suite" action="kramkitseo/audit/index" resource="KramKit_SeoSuite::audit"/>
+        <add id="KramKit_SeoSuite::config" title="Store rules" module="KramKit_SeoSuite" sortOrder="90" parent="KramKit_SeoSuite::suite" action="adminhtml/system_config/edit/section/kramkit_seo" resource="KramKit_SeoSuite::config"/>
+        <add id="KramKit_SeoSuite::draft" title="Writing queue" module="KramKit_SeoSuite" sortOrder="20" parent="KramKit_SeoSuite::suite" action="kramkitseo/draft/index" resource="KramKit_SeoSuite::draft"/>
+        <add id="KramKit_SeoSuite::templates" title="Bulk changes" module="KramKit_SeoSuite" sortOrder="15" parent="KramKit_SeoSuite::suite" action="kramkitseo/templates/index" resource="KramKit_SeoSuite::templates"/>
+        <add id="KramKit_SeoSuite::faq" title="Help library" module="KramKit_SeoSuite" sortOrder="25" parent="KramKit_SeoSuite::suite" action="kramkitseo/faq/index" resource="KramKit_SeoSuite::faq"/>
+        <add id="KramKit_SeoSuite::llms" title="AI files" module="KramKit_SeoSuite" sortOrder="30" parent="KramKit_SeoSuite::suite" action="kramkitseo/llms/index" resource="KramKit_SeoSuite::llms"/>
+        <add id="KramKit_SeoSuite::retired" title="Retired product URLs" module="KramKit_SeoSuite" sortOrder="35" parent="KramKit_SeoSuite::suite" action="kramkitseo/retired/index" resource="KramKit_SeoSuite::retired"/>
+    </menu>
+</config>

@@ -1,0 +1,315 @@
+<?php
+
+declare(strict_types=1);
+
+use KramKit\SeoSuite\Block\Adminhtml\Templates;
+use KramKit\SeoSuite\Model\Bulk\Fields;
+
+/** @var Templates $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$plan = $block->plan();
+$planKey = $block->planKey();
+$update = $block->getUrl('kramkitseo/templates/update');
+$index = $block->getUrl('kramkitseo/templates/index');
+$formKey = $block->getFormKey();
+$selectedStore = (int) ($plan['store_id'] ?? $block->getRequest()->getParam('store', 0));
+$repair = is_array($plan['repair'] ?? null) ? $plan['repair'] : null;
+$progress = is_array($plan['progress'] ?? null) ? $plan['progress'] : null;
+$state = $progress['status'] ?? ($repair !== null ? $block->repairState($planKey) : '');
+$active = $progress !== null && in_array($state, ['scanning', 'planning', 'verifying', 'applying', 'restoring'], true);
+$canRestore = $progress !== null && ($state === 'applied' || (in_array($state, ['paused', 'failed'], true)
+    && $progress['applied'] > 0 && in_array($progress['phase'], ['applying', 'restoring'], true)));
+$stateLabels = ['preview' => __('Preview'), 'applied' => __('Applied'), 'restored' => __('Restored'), 'scanning' => __('Scanning'), 'planning' => __('Preparing preview'),
+    'verifying' => __('Checking changes'), 'applying' => __('Applying changes'), 'restoring' => __('Restoring values'),
+    'paused' => __('Paused'), 'failed' => __('Failed')];
+$repairFields = ['title' => __('Search result title'), 'description' => __('Description'), 'h1' => __('Heading')];
+$repairOpen = $repair === null && $block->getRequest()->getParam('repair') === '1';
+$types = ['product' => __('Product page'), 'category' => __('Category'), 'cms' => __('CMS Page'), 'home' => __('Home Page')];
+?>
+<?php if ($block->canAudit()): ?>
+<?php
+$params = $repair ?? [];
+$request = $block->getRequest();
+$get = static function (string $key, string $fallback = '') use ($params, $request): string {
+    $value = $params[$key] ?? $request->getParam($key, $fallback);
+    return is_string($value) ? $value : $fallback;
+};
+$selectedField = $get('field');
+$fields = $params['fields'] ?? ($selectedField !== '' ? [$selectedField] : ['title', 'description', 'h1']);
+$targets = $get('targets');
+$selected = $request->getParam('selected');
+if ($repair === null && is_array($selected) && $selected) {
+    $targets = implode(',', array_map(static fn ($item) => is_string($item) ? $item : '?', $selected));
+}
+?>
+<details class="kk-fold" <?= $repairOpen ? 'open' : '' ?>>
+    <summary><?= $escaper->escapeHtml(__('Fix duplicate metadata')) ?></summary>
+    <p><?= $escaper->escapeHtml(__('One original remains in each group. Shared CMS pages and rule-controlled values are skipped. Review changes before applying.')) ?></p>
+    <form method="post" action="<?= $escaper->escapeUrl($update) ?>">
+        <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>">
+        <input type="hidden" name="operation" value="repair">
+        <div class="admin__fieldset kk-repair-fields">
+            <label for="repair-store"><?= $escaper->escapeHtml(__('Selected store view')) ?></label>
+            <select id="repair-store" name="store" class="admin__control-select" required>
+                <?php foreach ($block->stores() as $store): ?>
+                    <option value="<?= (int) $store->getId() ?>" <?= (int) $store->getId() === $selectedStore ? 'selected' : '' ?>><?= $escaper->escapeHtml($store->getName() . ' [' . $store->getCode() . ']') ?></option>
+                <?php endforeach ?>
+            </select>
+            <label for="repair-type"><?= $escaper->escapeHtml(__('Kind of page')) ?></label>
+            <select id="repair-type" name="type" class="admin__control-select">
+                <option value=""><?= $escaper->escapeHtml(__('All types')) ?></option>
+                <?php foreach (array_intersect_key($types, array_flip(['product', 'category', 'cms'])) as $type => $label): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($type) ?>" <?= $get('type') === $type ? 'selected' : '' ?>><?= $escaper->escapeHtml($label) ?></option>
+                <?php endforeach ?>
+            </select>
+            <label for="repair-ids"><?= $escaper->escapeHtml(__('Entity IDs')) ?></label>
+            <input id="repair-ids" name="ids" class="admin__control-text" value="<?= $escaper->escapeHtmlAttr($get('ids')) ?>" placeholder="12, 24">
+            <p><?= $escaper->escapeHtml(__('For IDs, select one page type. Leave empty to include all matching pages.')) ?></p>
+            <?php if ($targets !== ''): ?>
+                <label for="repair-targets"><?= $escaper->escapeHtml(__('Selected pages')) ?></label>
+                <input id="repair-targets" name="targets" class="admin__control-text" value="<?= $escaper->escapeHtmlAttr($targets) ?>">
+            <?php endif ?>
+            <label for="repair-search"><?= $escaper->escapeHtml(__('Search')) ?></label>
+            <input id="repair-search" name="q" class="admin__control-text" value="<?= $escaper->escapeHtmlAttr($get('q')) ?>">
+            <fieldset>
+                <legend><?= $escaper->escapeHtml(__('Fields to fix')) ?></legend>
+                <?php foreach (['title' => __('Search result title'), 'description' => __('Description'), 'h1' => __('Heading')] as $value => $label): ?>
+                    <label><input type="checkbox" name="fields[]" value="<?= $escaper->escapeHtmlAttr($value) ?>" <?= in_array($value, $fields, true) ? 'checked' : '' ?>> <?= $escaper->escapeHtml($label) ?></label>
+                <?php endforeach ?>
+            </fieldset>
+            <label for="repair-source"><?= $escaper->escapeHtml(__('Compare values')) ?></label>
+            <select id="repair-source" name="source" class="admin__control-select">
+                <option value="stored" <?= $get('source', 'stored') === 'stored' ? 'selected' : '' ?>><?= $escaper->escapeHtml(__('Stored metadata')) ?></option>
+                <option value="effective" <?= $get('source') === 'effective' ? 'selected' : '' ?>><?= $escaper->escapeHtml(__('Values with saved rules')) ?></option>
+            </select>
+            <label for="repair-strategy"><?= $escaper->escapeHtml(__('Suggestion method')) ?></label>
+            <select id="repair-strategy" name="strategy" class="admin__control-select">
+                <option value="name" <?= $get('strategy', 'name') === 'name' ? 'selected' : '' ?>><?= $escaper->escapeHtml(__('Add page name')) ?></option>
+                <option value="identifier" <?= $get('strategy') === 'identifier' ? 'selected' : '' ?>><?= $escaper->escapeHtml(__('Add identifier')) ?></option>
+            </select>
+            <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Preview duplicate fixes')) ?></button>
+        </div>
+    </form>
+</details>
+<?php $recent = $block->recentRepairs(); ?>
+<?php if ($recent): ?>
+<details class="kk-fold">
+    <summary><?= $escaper->escapeHtml(__('Recent repair plans')) ?></summary>
+    <ul>
+        <?php foreach ($recent as $entry): ?>
+            <li><a href="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/templates/index', ['plan' => $entry['plan_key']])) ?>"><?= $escaper->escapeHtml($entry['plan_key']) ?></a>
+                · <?= $escaper->escapeHtml(__('Store')) ?> <?= (int) $entry['store_id'] ?>
+                · <?= $escaper->escapeHtml($stateLabels[$entry['status']] ?? (string) $entry['status']) ?> · <?= (int) $entry['items'] ?>
+                · <?= $escaper->escapeHtml((string) $entry['updated_at']) ?></li>
+        <?php endforeach ?>
+    </ul>
+</details>
+<?php endif ?>
+
+<?php endif ?>
+<details class="kk-fold" <?= !$repairOpen && $repair === null ? 'open' : '' ?>><summary><?= $escaper->escapeHtml(__('Preview Template Changes')) ?></summary>
+<form method="post" action="<?= $escaper->escapeUrl($update) ?>">
+    <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>">
+    <input type="hidden" name="operation" value="preview">
+    <div class="admin__fieldset kk-fields kk-planner">
+        <div class="admin__field">
+            <label for="seo-plan-store" class="admin__field-label"><?= $escaper->escapeHtml(__('Selected store view')) ?></label>
+            <div class="admin__field-control">
+                <select id="seo-plan-store" name="store" class="admin__control-select" required>
+                    <?php foreach ($block->stores() as $store): ?>
+                        <option value="<?= (int) $store->getId() ?>" <?= (int) $store->getId() === $selectedStore ? 'selected' : '' ?>>
+                            <?= $escaper->escapeHtml($store->getName() . ' [' . $store->getCode() . ']') ?>
+                        </option>
+                    <?php endforeach ?>
+                </select>
+            </div>
+        </div>
+        <div class="admin__field">
+            <label for="seo-plan-type" class="admin__field-label"><?= $escaper->escapeHtml(__('Kind of page')) ?></label>
+            <div class="admin__field-control">
+                <select id="seo-plan-type" name="type" class="admin__control-select">
+                    <option value=""><?= $escaper->escapeHtml(__('All types')) ?></option>
+                    <?php foreach ($types as $type => $label): ?>
+                        <option value="<?= $escaper->escapeHtmlAttr($type) ?>"><?= $escaper->escapeHtml($label) ?></option>
+                    <?php endforeach ?>
+                </select>
+            </div>
+        </div>
+        <div class="admin__field">
+            <label for="seo-plan-ids" class="admin__field-label"><?= $escaper->escapeHtml(__('Entity IDs')) ?></label>
+            <div class="admin__field-control">
+                <input id="seo-plan-ids" name="ids" class="admin__control-text" type="text" placeholder="12, 24">
+            </div>
+        </div>
+        <div class="admin__field">
+            <label for="seo-plan-set" class="admin__field-label"><?= $escaper->escapeHtml(__('Product Attribute Set ID')) ?></label>
+            <div class="admin__field-control">
+                <input id="seo-plan-set" name="attribute_set" type="number" min="1" class="admin__control-text">
+            </div>
+        </div>
+        <div class="admin__field">
+            <div class="admin__field-control">
+                <label><input name="fill_only" value="1" type="checkbox">
+                    <?= $escaper->escapeHtml(__('Fill empty saved values only')) ?>
+                </label>
+            </div>
+        </div>
+        <div class="admin__field">
+            <div class="admin__field-control">
+                <label><input name="allow_shared_cms" value="1" type="checkbox">
+                    <?= $escaper->escapeHtml(__('Include CMS content shared across store views')) ?>
+                </label>
+            </div>
+        </div>
+        <?php if ($block->canWrite()): ?>
+            <div class="admin__field">
+                <div class="admin__field-control">
+                    <label><input name="include_content" value="1" type="checkbox">
+                        <?= $escaper->escapeHtml(__('Include body text, short descriptions and image labels')) ?>
+                    </label>
+                </div>
+            </div>
+            <div class="admin__field">
+                <div class="admin__field-control">
+                    <label><input name="include_urls" value="1" type="checkbox">
+                        <?= $escaper->escapeHtml(__('Include URL key changes')) ?>
+                    </label>
+                </div>
+            </div>
+        <?php endif ?>
+        <div class="admin__field">
+            <div class="admin__field-control">
+                <button class="action-primary" type="submit"><?= $escaper->escapeHtml(__('Preview Template Changes')) ?></button>
+            </div>
+        </div>
+    </div>
+</form>
+</details>
+<details class="kk-fold" <?= $planKey !== '' ? 'open' : '' ?>>
+<summary><?= $escaper->escapeHtml(__('Open Plan')) ?></summary>
+<form class="kk-toolbar" method="get" action="<?= $escaper->escapeUrl($index) ?>">
+    <label for="seo-plan-key"><?= $escaper->escapeHtml(__('Saved Plan ID')) ?></label>
+    <input id="seo-plan-key" name="plan" class="admin__control-text" type="text"
+           value="<?= $escaper->escapeHtmlAttr($planKey) ?>" pattern="[a-f0-9]{32}" maxlength="32" required>
+    <button class="action-secondary" type="submit"><?= $escaper->escapeHtml(__('Open Plan')) ?></button>
+</form>
+</details>
+<?php if ($planKey !== '' && $plan === null): ?>
+    <div class="message message-notice"><?= $escaper->escapeHtml(__('No saved template plan matches this ID.')) ?></div>
+<?php endif ?>
+<?php if ($plan !== null): ?>
+    <?php if ($repair !== null): ?>
+        <p><?= $escaper->escapeHtml(__('Plan ID')) ?>: <?= $escaper->escapeHtml($planKey) ?> · <?= $escaper->escapeHtml(__('Status')) ?>: <?= $escaper->escapeHtml($stateLabels[$state] ?? $state) ?></p>
+        <?php if ($progress !== null): ?>
+            <section class="kk-repair-progress" aria-live="polite"
+                <?php if ($active): ?>
+                    data-mage-init='{"KramKit_SeoSuite/js/repair-progress":{}}'
+                    data-status="<?= $escaper->escapeHtmlAttr($state) ?>"
+                    data-url="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/templates/progress', ['plan' => $planKey])) ?>"
+                <?php endif ?>>
+                <?php if ($active): ?>
+                    <p><?= $escaper->escapeHtml(__('Magento cron runs this task in the background. You can close this page.')) ?></p>
+                <?php endif ?>
+                <p data-role="processed"><?= $escaper->escapeHtml($progress['label']) ?></p>
+                <?php if ((int) $progress['total'] > 0): ?>
+                    <progress value="<?= min((int) $progress['checked'], (int) $progress['total']) ?>" max="<?= (int) $progress['total'] ?>"></progress>
+                <?php elseif ($active): ?><progress></progress><?php endif ?>
+                <p data-role="counts"><?= $escaper->escapeHtml($progress['counts']) ?></p>
+                <?php if ($progress['warning']): ?><p class="message message-warning"><?= $escaper->escapeHtml(__('The values were saved, but cache refresh failed.')) ?></p><?php endif ?>
+                <?php if ($state === 'preview' && !$progress['items']): ?><p><?= $escaper->escapeHtml(__('No duplicates can be changed safely in this selection.')) ?></p><?php endif ?>
+                <?php if ($progress['error'] !== ''): ?><p class="message message-error"><?= $escaper->escapeHtml($progress['error']) ?></p><?php endif ?>
+                <a href="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/templates/index', ['plan' => $planKey])) ?>"><?= $escaper->escapeHtml(__('Refresh progress')) ?></a>
+            </section>
+        <?php endif ?>
+        <p><?= $escaper->escapeHtml(__('Kept: %1. Skipped: %2.', $repair['kept'] ?? 0, $repair['skipped'] ?? 0)) ?></p>
+        <?php if (!empty($repair['more'])): ?><p><?= $escaper->escapeHtml(__('More matches remain. Create another plan after applying this one.')) ?></p><?php endif ?>
+        <p><a href="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/audit/index', ['store' => $plan['store_id'], 'issue' => 'duplicate'])) ?>"><?= $escaper->escapeHtml(__('Review duplicate findings')) ?></a></p>
+    <?php endif ?>
+    <p>
+        <?= $escaper->escapeHtml(__('Store: %1. Items: %2.', $plan['store_code'], ($progress !== null ? (int) $progress['items'] : count($plan['rows'])))) ?>
+        <?= $escaper->escapeHtml((string) ($plan['created_at'] ?? '')) ?>
+    </p>
+    <?php if ($progress === null || in_array($state, ['preview', 'applied', 'restored'], true)): ?>
+    <p>
+        <a class="action-secondary"
+           href="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/templates/export', ['plan' => $planKey])) ?>">
+            <?= $escaper->escapeHtml(__('Download Preview CSV')) ?>
+        </a>
+    </p>
+    <?php endif ?>
+    <?php if ($plan['rows'] !== []): ?>
+        <?php if ($repair === null && count($plan['rows']) > 25): ?>
+            <p><?= $escaper->escapeHtml(__('Showing the first 25 items. The CSV contains the full plan.')) ?></p>
+        <?php endif ?>
+        <div class="admin__data-grid-wrap">
+            <table class="data-grid">
+                <thead>
+                    <tr>
+                        <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Item')) ?></th>
+                        <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Template Field')) ?></th>
+                        <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Current Value at Preview')) ?></th>
+                        <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml(__('Proposed Value')) ?></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach (($repair !== null ? $plan['rows'] : array_slice($plan['rows'], 0, 25)) as $row): ?>
+                        <?php
+                        $changes = [];
+                        foreach ($row['after'] as $field => $value) {
+                            $changes[$field] = [$row['before'][$field]['value'], $value];
+                        }
+                        foreach ($row['gallery'] ?? [] as $image) {
+                            $changes[Fields::galleryField($image['id'], $image['file'])] = [$image['before']['value'], $image['after']];
+                        }
+                        ?>
+                        <?php foreach ($changes as $field => [$previous, $value]): ?>
+                            <tr>
+                                <th scope="row">
+                                    <?= $escaper->escapeHtml($types[$row['type']]) ?> #<?= (int) $row['id'] ?>
+                                    <?php if ($repair !== null): ?><small><?= $escaper->escapeHtml($row['path'] ?? '') ?></small><?php endif ?>
+                                    <?php if ($row['shared']): ?>
+                                        <small><?= $escaper->escapeHtml(__('Shared CMS page')) ?></small>
+                                    <?php endif ?>
+                                </th>
+                                <td><?= $escaper->escapeHtml($repair !== null ? ($repairFields[$field] ?? $field) : $field) ?></td>
+                                <td><?= $escaper->escapeHtml((string) $previous) ?>
+                                    <?php if ($repair !== null && isset($row['effective'][$field]) && $row['effective'][$field] !== $previous): ?>
+                                        <br><small><?= $escaper->escapeHtml(__('Effective value')) ?>: <?= $escaper->escapeHtml($row['effective'][$field]) ?></small>
+                                    <?php endif ?>
+                                </td>
+                                <td><?= $escaper->escapeHtml($value) ?></td>
+                            </tr>
+                        <?php endforeach ?>
+                    <?php endforeach ?>
+                </tbody>
+            </table>
+        </div>
+        <?php if ($progress !== null && (int) $progress['pages'] > 1): ?>
+            <nav class="kk-toolbar" aria-label="<?= $escaper->escapeHtmlAttr(__('Preview pages')) ?>">
+                <?php if ((int) $progress['page'] > 1): ?><a href="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/templates/index', ['plan' => $planKey, 'p' => (int) $progress['page'] - 1])) ?>"><?= $escaper->escapeHtml(__('Previous')) ?></a><?php endif ?>
+                <?= $escaper->escapeHtml(__('Page %1 of %2', (int) $progress['page'], (int) $progress['pages'])) ?>
+                <?php if ((int) $progress['page'] < (int) $progress['pages']): ?><a href="<?= $escaper->escapeUrl($block->getUrl('kramkitseo/templates/index', ['plan' => $planKey, 'p' => (int) $progress['page'] + 1])) ?>"><?= $escaper->escapeHtml(__('Next')) ?></a><?php endif ?>
+            </nav>
+        <?php endif ?>
+    <?php endif ?>
+        <?php if (($block->canWrite() && ($progress !== null || $plan['rows'] !== []))
+            || in_array($progress['phase'] ?? '', ['scanning', 'planning'], true)): ?>
+            <form method="post" action="<?= $escaper->escapeUrl($update) ?>">
+                <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>">
+                <input type="hidden" name="plan" value="<?= $escaper->escapeHtmlAttr($planKey) ?>">
+                <?php if ($repair === null || ($state === 'preview' && ($progress === null || (int) $progress['items'] > 0))): ?>
+                <button type="submit" class="action-primary" name="operation" value="apply">
+                    <?= $escaper->escapeHtml(__('Apply Saved Plan')) ?>
+                </button>
+                <?php endif ?>
+                <?php if ($repair === null || ($progress === null && $state === 'applied') || $canRestore): ?>
+                <button type="submit" class="action-secondary" name="operation" value="restore">
+                    <?= $escaper->escapeHtml(__('Restore Values from This Plan')) ?>
+                </button>
+                <?php endif ?>
+                <?php if ($active): ?><button type="submit" class="action-secondary" name="operation" value="pause"><?= $escaper->escapeHtml(__('Pause')) ?></button><?php endif ?>
+                <?php if ($progress !== null && in_array($state, ['paused', 'failed'], true) && $progress['phase'] !== 'restoring'): ?><button type="submit" class="action-secondary" name="operation" value="resume"><?= $escaper->escapeHtml(__('Resume')) ?></button><?php endif ?>
+            </form>
+        <?php endif ?>
+<?php endif ?>

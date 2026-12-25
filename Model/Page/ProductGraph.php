@@ -27,17 +27,22 @@ final class ProductGraph
         private readonly Pictures $pictures,
         private readonly Offer $offers,
         private readonly ReviewFactory $reviews,
-        private readonly CollectionFactory $collection
+        private readonly CollectionFactory $collection,
+        private readonly array $publicCatalog = []
     ) {
     }
 
     public function build(Product $product, Store $store, string $url, string $image, ?string $organization = null): array
     {
         $storeId = (int) $store->getId();
+        $action = $this->publicAction($product, $store);
+        if ($action === 'hide' || $action === 'price') {
+            return [];
+        }
         $profile = $this->options->get('product', $storeId);
         $mapping = ($profile['attributes'] ?? []) + Rules::decode($this->config->value('markup/attributes', $storeId), false);
         $image = $this->pictures->forEntity($product, $store, $profile['image'] ?? 'base', $image);
-        $result = $this->item($product, $store, $url, $image, $mapping, $profile, true, $organization);
+        $result = $this->item($product, $store, $url, $image, $mapping, $profile, $action === 'allow', $organization);
 
         if ($this->config->flag('markup/gallery', $storeId)) {
             $images = array_filter(array_unique([$image, ...$this->pictures->gallery($product)]));
@@ -54,7 +59,9 @@ final class ProductGraph
                     ->addFieldToFilter('path', ['like' => '1/' . (int) $store->getRootCategoryId() . '/%'])
                     ->addAttributeToSelect('name')->setOrder('entity_id', 'ASC')->setPageSize(1)->getFirstItem()
                 : $this->data->category($product, $store);
-            if ($category && $category->getId()) {
+            if ($category && $category->getId()
+                && !($this->publicCatalog['policy'] ?? null)?->categoryHidden((int) $category->getId(), $storeId)
+            ) {
                 $result['category'] = Text::clean((string) $category->getName());
             }
         }
@@ -66,7 +73,7 @@ final class ProductGraph
             $result += $this->ratings($product, $storeId, $profile);
         }
 
-        if ($product->getTypeId() === Configurable::TYPE_CODE && $this->config->flag('markup/variants', $storeId)) {
+        if ($action === 'allow' && $product->getTypeId() === Configurable::TYPE_CODE && $this->config->flag('markup/variants', $storeId)) {
             $result = $this->variants($result, $product, $store, $url, $image, $mapping, $profile, $organization);
         }
         return $result;
@@ -80,9 +87,18 @@ final class ProductGraph
         bool $includeOffers,
         ?string $organization = null
     ): array {
+        $action = $this->publicAction($product, $store);
+        if ($action === 'hide' || $action === 'price') {
+            return [];
+        }
         $image = $this->pictures->forEntity($product, $store, $imageMode);
         $profile = $this->options->get('product', (int) $store->getId());
-        return $this->item($product, $store, $url, $image, [], $profile, $includeOffers, $organization);
+        return $this->item($product, $store, $url, $image, [], $profile, $includeOffers && $action === 'allow', $organization);
+    }
+
+    private function publicAction(Product $product, Store $store): string
+    {
+        return ($this->publicCatalog['policy'] ?? null)?->action((int) $product->getId(), (int) $store->getId()) ?? 'allow';
     }
 
     private function variants(
@@ -111,7 +127,8 @@ final class ProductGraph
         $variants = $dimensions = $offers = $seen = [];
         $truncated = false;
         foreach ($type->getUsedProducts($product) as $child) {
-            if ((int) $child->getStatus() !== 1) {
+            $action = $this->publicAction($child, $store);
+            if ((int) $child->getStatus() !== 1 || $action === 'hide' || $action === 'price') {
                 continue;
             }
 
@@ -167,7 +184,7 @@ final class ProductGraph
                 $this->pictures->forEntity($child, $store, $profile['image'] ?? 'base', $image),
                 $mapping,
                 $profile,
-                true,
+                $action === 'allow',
                 $organization
             );
             if ($extra !== []) {
@@ -316,7 +333,7 @@ final class ProductGraph
         foreach ($related as $item) {
             $url = (string) $item->getProductUrl();
             $name = Text::clean((string) $item->getName());
-            if ($name !== '' && Rules::validUrl($url, true, false)) {
+            if ($name !== '' && Rules::validUrl($url, true, false) && $this->publicAction($item, $store) !== 'hide') {
                 $result['isRelatedTo'][] = ['@type' => 'Product', 'url' => $url, 'name' => $name];
             }
         }

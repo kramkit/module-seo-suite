@@ -302,7 +302,7 @@ final class Page
         }
         if ($extra['replace_product_og']) {
             $layout->unsetElement('opengraph.general');
-            if (in_array($entity->getTypeId(), ['simple', 'virtual', 'downloadable'], true)
+            if ($extra['public_offer'] && in_array($entity->getTypeId(), ['simple', 'virtual', 'downloadable'], true)
                 && $entity->getCanShowPrice() !== false && $layout->getBlock('head.additional')) {
                 $price = $entity->getPriceInfo()->getPrice('final_price')->getAmount()->getValue();
                 if (is_numeric($price) && is_finite((float) $price) && $price >= 0) {

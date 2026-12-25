@@ -13,6 +13,7 @@ use KramKit\SeoSuite\Model\Page\Markup\Options;
 use KramKit\SeoSuite\Model\Page\Markup\Pictures;
 use KramKit\SeoSuite\Model\Page\Markup\Social;
 use KramKit\SeoSuite\Model\Page\Markup\StructuredRules;
+use Magento\Catalog\Model\Category;
 use Magento\Catalog\Model\Product;
 use Magento\Framework\DataObject;
 use Magento\Framework\View\Page\Config as Head;
@@ -29,7 +30,8 @@ final class Markup
         private readonly Social $social,
         private readonly Breadcrumbs $breadcrumbs,
         private readonly Analytics $analytics,
-        private readonly Microdata $microdata
+        private readonly Microdata $microdata,
+        private readonly array $publicCatalog = []
     ) {
     }
 
@@ -67,7 +69,11 @@ final class Markup
             $data['image']
         );
         unset($data['title'], $data['description'], $data['image'], $data['url']);
-        return $data + $cards + ['analytics' => $this->analytics->settings($store, $ctx)];
+        $action = $entity instanceof Product ? $this->publicAction($entity, (int) $store->getId()) : 'allow';
+        return $data + $cards + [
+            'analytics' => $this->analytics->settings($store, $ctx),
+            'public_offer' => $action === 'allow',
+        ];
     }
 
     /** Head-independent graph for GraphQL and other consumers of the current storefront entity. */
@@ -142,7 +148,11 @@ final class Markup
         $url = Breadcrumbs::publicUrl($url) ? explode('#', $url, 2)[0] : $base;
         $json = $faq = [];
         $productGraph = $productGroup = $breadcrumbGraph = false;
-        if ($base === '' || $url === '') {
+        $action = $entity instanceof Product ? $this->publicAction($entity, $storeId) : 'allow';
+        if ($base === '' || $url === '' || $action === 'hide' || $action === 'price'
+            || ($entity instanceof Category
+                && ($this->publicCatalog['policy'] ?? null)?->categoryHidden((int) $entity->getId(), $storeId))
+        ) {
             return ['json' => [], 'faq' => [], 'product_graph' => false, 'product_group' => false, 'breadcrumb_graph' => false]
                 + compact('title', 'description', 'image', 'url');
         }
@@ -152,6 +162,16 @@ final class Markup
         $crumbs = $this->config->flag('markup_advanced/breadcrumbs', $storeId)
             ? $this->breadcrumbs->node($store, $ctx, $title, $url, $base)
             : null;
+        if ($crumbs !== null && isset($this->publicCatalog['urls'])) {
+            $links = [];
+            foreach ($crumbs['itemListElement'] as $crumb) {
+                if ($this->publicCatalog['urls']->allows($crumb['item'], $storeId)) {
+                    $crumb['position'] = count($links) + 1;
+                    $links[] = $crumb;
+                }
+            }
+            $crumbs = count($links) < 2 ? null : array_replace($crumbs, ['itemListElement' => $links]);
+        }
         $website = $business['website'];
 
         $productSchema = match ($ctx['product_schema'] ?? '') {
@@ -161,12 +181,14 @@ final class Markup
         };
         if ($entity instanceof Product && $productSchema) {
             $item = $this->products->build($entity, $store, $url, $image, $business['seller']);
-            $productGroup = $item['@type'] === 'ProductGroup';
-            $preparedId = $ctx['product_id'] ?? null;
-            $productGraph = $productGroup
-                ? $url . '#product-group'
-                : (is_string($preparedId) && Breadcrumbs::publicUrl($preparedId) ? $preparedId : $url . '#product');
-            $json[] = ['@id' => $productGraph] + $item;
+            if ($item !== []) {
+                $productGroup = $item['@type'] === 'ProductGroup';
+                $preparedId = $ctx['product_id'] ?? null;
+                $productGraph = $productGroup
+                    ? $url . '#product-group'
+                    : (is_string($preparedId) && Breadcrumbs::publicUrl($preparedId) ? $preparedId : $url . '#product');
+                $json[] = ['@id' => $productGraph] + $item;
+            }
         }
 
         $profile = $this->pageProfile($storeId, $type);
@@ -210,7 +232,7 @@ final class Markup
         }
 
         $rules = $this->options->get('structured_rules', $storeId);
-        if ($rules) {
+        if ($rules && $action === 'allow') {
             $json = StructuredRules::apply($json, $rules, $type, (string) ($ctx['path'] ?? '/'), [
                 'title' => $title, 'description' => $description, 'url' => $url, 'image' => $image,
                 'store' => (string) $store->getName(), 'sku' => $entity instanceof Product ? (string) $entity->getSku() : '',
@@ -219,6 +241,11 @@ final class Markup
 
         return ['product_graph' => $productGraph, 'product_group' => $productGroup, 'breadcrumb_graph' => $breadcrumbGraph]
             + compact('json', 'faq', 'title', 'description', 'image', 'url');
+    }
+
+    private function publicAction(Product $product, int $storeId): string
+    {
+        return ($this->publicCatalog['policy'] ?? null)?->action((int) $product->getId(), $storeId) ?? 'allow';
     }
 
     private function listing(mixed $products, Store $store, array $profile, string $url, ?string $seller): ?array

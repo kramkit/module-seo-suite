@@ -33,11 +33,18 @@ final class Alternates
         private readonly CmsHierarchy $hierarchy,
         private readonly Policy $policy,
         private readonly \Magento\Framework\App\Config\ScopeConfigInterface $scope,
-        private readonly ProductConditions $conditions
+        private readonly ProductConditions $conditions,
+        private readonly array $publicCatalog = []
     ) {
     }
 
     public function main(array $ctx, Store $current, string $own): string
+    {
+        $url = $this->mainUrl($ctx, $current, $own);
+        return ($this->publicCatalog['links'] ?? null)?->afterMain($this, $url, $ctx, $current, $own) ?? $url;
+    }
+
+    private function mainUrl(array $ctx, Store $current, string $own): string
     {
         $id = (int) $current->getId();
         $code = $this->config->value('indexing/target_store', $id);
@@ -80,6 +87,12 @@ final class Alternates
     }
 
     public function links(array $ctx, Store $current, string $own): array
+    {
+        $links = $this->alternateLinks($ctx, $current, $own);
+        return ($this->publicCatalog['links'] ?? null)?->afterLinks($this, $links, $ctx, $current) ?? $links;
+    }
+
+    private function alternateLinks(array $ctx, Store $current, string $own): array
     {
         $id = (int) $current->getId();
         if (!$this->accepts($id, $current->getCode(), $ctx['type'])) {

@@ -4,16 +4,17 @@ KramKit SEO Suite is a Magento Open Source module for metadata, canonical and al
 
 ## Installation
 
-Verified with Magento Open Source 2.4.9, PHP 8.4, Hyvä, and Luma. See `composer.json` for dependency versions. Start with a test copy and a database backup. Use one installation method.
+Version `1.0.0-rc.1` is the first numbered release candidate. Local verification used Magento Open Source 2.4.9, PHP 8.4, Hyvä, and Luma. See the [changelog](CHANGELOG.md) and `composer.json`. Start with a staging copy and a database backup. Use one installation method.
 
 **ZIP.** Extract the archive to `app/code/KramKit/SeoSuite`. Verify that `registration.php` is directly inside that directory. Confirm that dependencies such as MSI, GraphQL, Review, Sitemap, and Swatches are installed.
 
-**Composer.** For a local package, extract the files outside `app/code`, for example to `packages/KramKit_SeoSuite`. Run these commands from the Magento root.
+**Composer.** Install the exact release candidate from the Magento root.
 
 ~~~bash
-composer config repositories.kramkit-seo '{"type":"path","url":"packages/KramKit_SeoSuite","options":{"symlink":false,"versions":{"kramkit/module-seo-suite":"dev-main"}}}'
-composer require kramkit/module-seo-suite:dev-main
+composer require kramkit/module-seo-suite:1.0.0-rc.1
 ~~~
+
+To test a local copy of the matching release, extract it outside `app/code` and configure a Composer path repository before running the same requirement.
 
 Follow Magento's usual deployment procedure for your installed themes and locales. This example deploys US English in production mode.
 
